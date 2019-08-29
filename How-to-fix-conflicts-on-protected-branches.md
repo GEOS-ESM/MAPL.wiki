@@ -22,7 +22,7 @@ but these instructions are a bit terse. They miss some things you might forget t
 # Clone the repository and get the branches locally
 First we get the code and make sure we have the two branches we want (`master` and `develop`) locally.
 ```
-$ git clone git://github.com/GEOS-ESM/MAPL.git
+$ git clone git@github.com:GEOS-ESM/MAPL.git
 $ cd MAPL
 $ git checkout master
 $ git checkout develop
