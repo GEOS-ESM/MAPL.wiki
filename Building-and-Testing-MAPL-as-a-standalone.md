@@ -30,7 +30,24 @@ Note 1:  The one dependency that could be eliminated here is FLAP.   It is only 
 
 Note 2:  We are assuming that MPI is available in the desired computing environment and offer no instructions for building and installing MPI.
 
-## Build and install pFUnit
+## Baselibs All-in-One
+
+To build a needed-libraries-only version of Baselibs, you can do the following:
+```
+git clone https://github.com/mathomp4/ESMA-Baselibs-MAPL.git Baselibs
+cd Baselibs
+mkdir build
+cd build
+cmake ..
+make -jN install
+```
+This will build everything including ESMF (branch: `master`). The system will attempt to autodetect `ESMF_COMPILER` and `ESMF_COMM`, though you can pass them in. The system will also try and create an installation directory parallel to `build` with a name built from `ESMF_COMM` and `ESMF_COMPILER`, though this can be overridden with `-DCMAKE_INSTALL_PREFIX=<path>`.
+
+**Note** The `cmake` step above must be done on a machine with internet access as it downloads/clones the needed libraries. 
+
+## Separate Libraries
+
+### Build and install pFUnit
 pFUnit has several of the same dependencies as MAPL and will automatically install:  gFTL, gFTL-shared, and fArgParse.
 
 0. Set environment so that cmake can automatically find compilers and MPI
@@ -66,11 +83,11 @@ You should now have the following subdirs in ```<install-dir>```:
 
 (Note that the version numbers here may be out of date.)
 
-## Build and install HDF
-## Build and install netCDF
-## Build and install netCDF-F  (Fortran interfaces)
-## Build and install ESMF
-## Build and install FLAP
+### Build and install HDF
+### Build and install netCDF
+### Build and install netCDF-F  (Fortran interfaces)
+### Build and install ESMF
+### Build and install FLAP
 
 # Building and testing MAPL
 
