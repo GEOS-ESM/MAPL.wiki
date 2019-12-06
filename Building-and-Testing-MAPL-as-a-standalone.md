@@ -9,14 +9,26 @@ MAPL 2.0 has the following dependencies:
     * NetCDF
         * HDF
 * NetCDF-Fortran
+    * NetCDF
+      * HDF
+* FLAP
+* ESMA_cmake
+* ecbuild
 * gFTL         (support for generic programming)
 * gFTL-shared  (common containers)
 
-Testing 
-* fArgParse    (command line processing for testing framework)
-* pFUnit       (Unit testing framework)
 
-Note - we are assuming that MPI is available in the desired computing environment and offer no instructions for building and installing MPI.
+
+
+Testing 
+* pFUnit       (Unit testing framework)
+    * fArgParse    (command line processing for testing framework)
+    * gFTL
+    * gFTL-shared
+
+Note 1:  The one dependency that could be eliminated here is FLAP.   It is only used in drivers for MAPL, and not in the unit tests.   We also expect to replace FLAP with fArgParse in the future, which adds no complexity as it is already being used by the testing framework.
+
+Note 2:  We are assuming that MPI is available in the desired computing environment and offer no instructions for building and installing MPI.
 
 ## Build and install pFUnit
 pFUnit has several of the same dependencies as MAPL and will automatically install:  gFTL, gFTL-shared, and fArgParse.
@@ -58,7 +70,7 @@ You should now have the following subdirs in ```<install-dir>```:
 ## Build and install netCDF
 ## Build and install netCDF-F  (Fortran interfaces)
 ## Build and install ESMF
-
+## Build and install FLAP
 
 # Building and testing MAPL
 
