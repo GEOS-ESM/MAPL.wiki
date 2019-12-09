@@ -45,51 +45,7 @@ This will build everything including ESMF (branch: `master`). The system will at
 
 **Note** The `cmake` step above must be done on a machine with internet access as it downloads/clones the needed libraries. 
 
-## Separate Libraries
-
-### Build and install pFUnit
-pFUnit has several of the same dependencies as MAPL and will automatically install:  gFTL, gFTL-shared, and fArgParse.
-
-0. Set environment so that cmake can automatically find compilers and MPI
-   ```script
-   $ export FC=...
-   $ export CC=...
-   $ export MPIF90=...
-   $ export MPICC=...
-   ```
-1. Clone pFUnit
-    ```script
-     $  git@github.com:Goddard-Fortran-Ecosystem/pFUnit.git
-    ```
-2. Create a build directory
-   ```script
-      $ mkdir <build-dir>
-      $ cd <build-dir>
-   ```
-3. Choose an install location and configure cmake:
-   ```script
-   $ cmake -DCMAKE_INSTALL_PREFIX=<install-dir> ../pFUnit
-   ```
-4. Build and install pFUnit
-   ```script
-   $ make -j install
-   ```
-
-You should now have the following subdirs in ```<install-dir>```:
-* PFUNIT-4.0
-* GFTL-1.1
-* GFTL_SHARED-1.0
-* FARGPARSE-0.9
-
-(Note that the version numbers here may be out of date.)
-
-### Build and install HDF
-### Build and install netCDF
-### Build and install netCDF-F  (Fortran interfaces)
-### Build and install ESMF
-### Build and install FLAP
-
-# Building and testing MAPL
+# Build MAPL
 
 1. Clone MAPL
     ```script
