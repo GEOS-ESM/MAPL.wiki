@@ -32,14 +32,28 @@ Note 2:  We are assuming that MPI is available in the desired computing environm
 
 ## Baselibs All-in-One
 
+### Environment variables
+
+Set the following environment variables for your chosen compilers:
+
+Compilers:
+```script
+$ export FC=...
+$ export CC=...
+$ export CXX=...
+```
+
+Then, be certain that the MPI wrappers (mpif90/mpifort/..., mpicc, mpicxx) are in your path.
+
+### Configure, build, and test
 To build a needed-libraries-only version of Baselibs, you can do the following:
 ```
-git clone https://github.com/mathomp4/ESMA-Baselibs-MAPL.git Baselibs
-cd Baselibs
-mkdir build
-cd build
-cmake ..
-make -jN install
+$ git clone https://github.com/mathomp4/ESMA-Baselibs-MAPL.git Baselibs
+$ cd Baselibs
+$ mkdir build
+$ cd build
+$ cmake .. -DCMAKE_Fortran_Compiler=<...> -DCMake_CC_Compiler=<...>
+$ make -jN install
 ```
 This will build everything including ESMF (branch: `master`). The system will attempt to autodetect `ESMF_COMPILER` and `ESMF_COMM`, though you can pass them in. The system will also try and create an installation directory parallel to `build` with a name built from `ESMF_COMM` and `ESMF_COMPILER`, though this can be overridden with `-DCMAKE_INSTALL_PREFIX=<path>`.
 
