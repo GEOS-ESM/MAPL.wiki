@@ -57,7 +57,7 @@ $ make -jN install
 ```
 This will build everything including ESMF (branch: `master`). The system will attempt to autodetect `ESMF_COMPILER` and `ESMF_COMM`, though you can pass them in. The system will also try and create an installation directory parallel to `build` with a name built from `ESMF_COMM` and `ESMF_COMPILER`, though this can be overridden with `-DCMAKE_INSTALL_PREFIX=<path>`.
 
-**Note** The `cmake` step above must be done on a machine with internet access as it downloads/clones the needed libraries. 
+**Note:** The `cmake` step above must be done on a machine with internet access as it downloads/clones the needed libraries. 
 
 # Build MAPL
 
@@ -80,7 +80,7 @@ This will build everything including ESMF (branch: `master`). The system will at
    $ make -j tests
    $ ctest -V
 
-**Note 1** These changes currently only work on the `develop` branch of MAPL.   Soon the `master` branch will be updated.
+**Note 1:** These changes currently only work on the `develop` branch of MAPL.   Soon the `master` branch will be updated.
 
-**Note 2** The `cmake` step above must be done on a machine with internet access as it downloads/clones the needed libraries.
+**Note 2:** The `cmake` step above must be done on a machine with internet access as it downloads/clones the needed libraries.
 
