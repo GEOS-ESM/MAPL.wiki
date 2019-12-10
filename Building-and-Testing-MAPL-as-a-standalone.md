@@ -82,5 +82,5 @@ This will build everything including ESMF (branch: `master`). The system will at
 
 **Note 1** These changes currently only work on the `develop` branch of MAPL.   Soon the `master` branch will be updated.
 
-**Note** The `cmake` step above must be done on a machine with internet access as it downloads/clones the needed libraries.
+**Note 2** The `cmake` step above must be done on a machine with internet access as it downloads/clones the needed libraries.
 
