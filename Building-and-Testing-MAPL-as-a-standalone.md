@@ -52,12 +52,15 @@ $ git clone https://github.com/mathomp4/ESMA-Baselibs-MAPL.git Baselibs
 $ cd Baselibs
 $ mkdir build
 $ cd build
-$ cmake .. -DCMAKE_Fortran_Compiler=<...> -DCMake_CC_Compiler=<...>
+$ cmake .. -DCMAKE_Fortran_COMPILER=<...> -DCMAKE_CC_COMPILER=<...> -DCMAKE_CXX_COMPILER=<...>
+           -DMPI_Fortran_COMPILER=<...> -DMPI_C_COMPILER=<...> -DMPI_CXX_COMPILER=<...>
 $ make -jN install
 ```
 This will build everything including ESMF (branch: `master`). The system will attempt to autodetect `ESMF_COMPILER` and `ESMF_COMM`, though you can pass them in. The system will also try and create an installation directory parallel to `build` with a name built from `ESMF_COMM` and `ESMF_COMPILER`, though this can be overridden with `-DCMAKE_INSTALL_PREFIX=<path>`.
 
-**Note:** The `cmake` step above must be done on a machine with internet access as it downloads/clones the needed libraries. 
+**Note 1:** The `cmake` step above must be done on a machine with internet access as it downloads/clones the needed libraries. 
+
+**Note 2:** On many systems, the paths to the compilers and MPI wrappers will be automatically determined by the environment. 
 
 # Build MAPL
 
