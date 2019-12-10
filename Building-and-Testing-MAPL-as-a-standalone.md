@@ -87,3 +87,6 @@ This will build everything including ESMF (branch: `master`). The system will at
 
 **Note 2:** The `cmake` step above must be done on a machine with internet access as it downloads/clones the needed libraries.
 
+**Note 3:** The `make tests` step must be done _after_ the regular make step.   This is because some dependencies are not correctly captured in the pFUnit macro used to define the tests.
+
+
