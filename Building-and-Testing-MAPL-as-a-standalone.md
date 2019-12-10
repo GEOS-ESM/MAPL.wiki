@@ -63,7 +63,7 @@ This will build everything including ESMF (branch: `master`). The system will at
 
 1. Clone MAPL
     ```script
-    $ git clone git@github.com:GEOS-ESM/MAPL.git
+    $ git clone -b develop git@github.com:GEOS-ESM/MAPL.git
     ```
 2. Create a build directory
    ```script
@@ -80,4 +80,7 @@ This will build everything including ESMF (branch: `master`). The system will at
    $ make -j tests
    $ ctest -V
 
+**Note 1** These changes currently only work on the `develop` branch of MAPL.   Soon the `master` branch will be updated.
+
+**Note** The `cmake` step above must be done on a machine with internet access as it downloads/clones the needed libraries.
 
