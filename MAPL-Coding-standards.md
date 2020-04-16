@@ -6,7 +6,10 @@
   * [Module names](#module-names)
   * [File names](#file-names)
 - [Indentation](#indentation)
-- [Fortran keywords](#fortran-keywords)
+- [Misc](#misc)
+  * [Implicit typing](#implicit-typing)
+  * [Public/private](#public-private)
+  * [Fortran keywords](#fortran-keywords)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
