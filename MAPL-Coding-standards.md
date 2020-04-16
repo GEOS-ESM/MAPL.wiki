@@ -28,6 +28,9 @@ Note that this rule can be subtle.   E.g. we use 3D arrays to represent fields, 
 type(ESMF_Field) :: humidity
 ```
 
+Constants and FPP/CPP tokens and macros should be in ALL_CAPS.  Multiword cases should use snake_case.
+
+Array and loop indices should generally have names consisting of a single character.  E.g., `i`.
 
 ### Derived type names
 
@@ -53,4 +56,30 @@ For example, the file containing the module ```MAPL_HistoryGridComp``` should be
 
 
 
-### 
+## Indentation
+
+Within executable sections of source code, block indentations of 3 characters generally works well for Fortran.  This is because the two most common block inidactors ```if``` and ```do`` are 2 characters plus a space:
+```f90
+do i = 1, IM
+   x = elements(i)
+   if (x < 0) then
+      call do_something()
+   end if
+end do
+```
+
+Other indentations should generally be just 2 characters.   E.g. module variable declarations and procedure definitions should be indented by 2 characters from the module declaration statement and contains statement.  components and procedure declarations within a derived type should also be indented by 2:
+```f90
+type :: SpecialType
+   private
+   integer :: i
+   real :: x
+contains
+   procedure :: compute_y
+end type
+```
+
+## Fortran keywords
+
+Fortran keywords should be lower case:  ```do```,```if```, ```integer```, ```contains```, ```module```, etc.
+
