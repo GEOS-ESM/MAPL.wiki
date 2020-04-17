@@ -97,7 +97,7 @@ end type
 
 ## Implicit typing
 
-Implicit typing is not allowed. Modules must use ```IMPLICIT NONE```.
+**Implicit typing is not allowed. Modules must use ```IMPLICIT NONE```.**
 
 ## Public/private
 Module entities should use the ```PRIVATE``` statement to make all contained entities private by default.    Data components of derived types should also be default private with public overrides on rare occasions where it is necessary.   Procedure declarations in a derived type (type-bound procedures) should generally be default public to allow extensions in other modules.
@@ -123,3 +123,7 @@ module  FTL_MyModule
 
 Fortran keywords should be lower case:  ```do```,```if```, ```integer```, ```contains```, ```module```, etc.
 
+
+## Array constructors
+
+Use "[ ... ]"  instead of "(/ ... /)".   Saves characters and is much easier to read.  And familar from other languages to boot.
