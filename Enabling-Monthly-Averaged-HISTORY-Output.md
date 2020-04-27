@@ -1,5 +1,3 @@
-Some instructions on how to enable the HISTORY Monthly-Averaged Output
-
 # Basic info
 
 The time averaging is activated by adding a keyword `monthly` to the collections you want to be time averaged. Also the `mode` for these collections should be set to `time-averaged`. The averaging begins at midnight of each month, continues to accumulate until the beginning of the next month (again at 0z). Every time step is accumulated.
