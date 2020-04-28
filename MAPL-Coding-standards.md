@@ -10,6 +10,8 @@
   * [Implicit typing](#implicit-typing)
   * [Public/private](#public-private)
   * [Fortran keywords](#fortran-keywords)
+  * [Array constructors](#array-constructors)
+  * [Error handling](#error-handling)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
