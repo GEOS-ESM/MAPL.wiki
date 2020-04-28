@@ -127,3 +127,9 @@ Fortran keywords should be lower case:  ```do```,```if```, ```integer```, ```con
 ## Array constructors
 
 Use "[ ... ]"  instead of "(/ ... /)".   Saves characters and is much easier to read.  And familar from other languages to boot.
+
+## Error handling
+
+If a procedure has any error conditions, it should be a subroutine rather than a function.
+
+Structure constructors (which are implemented as functions) must not have any error conditions.   This is especially important in the context of polymorphism where implicit allocation on the client side (which then fails) results in missing the return code.     
