@@ -20,7 +20,7 @@
 
 ## Procedure names
 
-Procedure names should generally be verbs and in camel_case.  E.g.,  ```get_next_token()```.
+Procedure names should generally be verbs and in snake_case.  E.g.,  ```get_next_token()```.
 
 ## Variable names
 
