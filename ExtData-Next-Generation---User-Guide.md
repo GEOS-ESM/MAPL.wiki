@@ -26,5 +26,14 @@ subconfigs:
 Each file is parsed recursively to master list of datasets and rules internally.
 ## Dataset Section
 This section defines a list of datasets that can be used by the rules. This allows multiple rules to use the dataset. By dataset we mean a file or files representing a time series of data. In addition to the user may specify a valid time range for the files. This is currently necessary to either extrapolate or persist data outside of the dataset as the the component needs to know this information to make decisions. In the future this functionality to detect this may be added but since this requires disk access it is faster if you the user just tell it, after all you took the time to make the data so you had to know this in the first place! 
+```
+data_sets:
+   dataset1:
+     - file_template:
+     - file_reference_time:
+     - file_frequency:
+     - valid_range:
+```
+
 ## Rules
 ## Derived Rules
