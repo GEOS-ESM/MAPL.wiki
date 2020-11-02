@@ -16,10 +16,12 @@ The input file may contain a list of other files that may be specified with the 
 
 or
 
-```subconfigs:
+```
+subconfigs:
    - file1
    - file2
-   - file3```
+   - file3
+```
 
 ## Dataset Section
 ## Rules
