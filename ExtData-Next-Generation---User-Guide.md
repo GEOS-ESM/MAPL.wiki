@@ -12,14 +12,14 @@ The primary difference from the user perspective is as follows:
 The input file for ExtDataNG uses the YAML format, using the yaFyaml library for parsing in Fortran. The input format consists of the following sections.
 ## Configuration File List
 The input file may contain a list of other files that may be specified with the subconfigs keyword that specifies a list.
-`subconfigs: [file1, file2, file3] `
+```subconfigs: [file1, file2, file3] ```
 
 or
 
-`subconfigs:
+```subconfigs:
    - file1
    - file2
-   - file3`
+   - file3```
 
 ## Dataset Section
 ## Rules
