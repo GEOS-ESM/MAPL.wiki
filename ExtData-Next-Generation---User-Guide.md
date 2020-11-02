@@ -13,12 +13,14 @@ The input file for ExtDataNG uses the YAML format, using the yaFyaml library for
 ## Configuration File List
 The input file may contain a list of other files that may be specified with the subconfigs keyword that specifies a list.
 `subconfigs: [file1, file2, file3] `
+
 or
-``subconfigs:
+
+`subconfigs:
    - file1
    - file2
-   - file3
-``
+   - file3`
+
 ## Dataset Section
 ## Rules
 ## Derived Rules
