@@ -36,4 +36,19 @@ data_sets:
 ```
 
 ## Rules
+```
+rules:
+   variable:
+      - file_template_key:
+      - file_var:
+      - extrap:
+      - scaling:
+      - shift:
+      - time_interpolation:
+      - regrid_method:
+      - update_reff_time:
+      - update_freq:
+      - update_offset:
+      - source_time: 
+```
 ## Derived Rules
