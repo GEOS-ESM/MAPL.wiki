@@ -9,7 +9,7 @@ The primary difference from the user perspective is as follows:
 * Rather than concatenating files to a master file that is sequentially parsed, each input file can itself have a list of other input files that get recursively parsed internally into a master list of dataset and rules for filling the input fields to the component.
 
 # Configuration File
-The input file for ExtDataNG uses the YAML format, using the yaFyaml library for parsing in Fortran. The input format consists of the following sections.
+The input file for ExtDataNG uses the YAML format, using the yaFyaml library for parsing in Fortran. The yaFyaml parser supports both flow and block sytles. The input format consists of the following sections.
 ## Configuration File List
 The input file may contain a list of other files that may be specified with the subconfigs keyword that specifies a list.
 ```subconfigs: [file1, file2, file3] ```
