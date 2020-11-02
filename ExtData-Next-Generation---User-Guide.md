@@ -31,25 +31,26 @@ This section defines a list of datasets that can be used by the rules. This allo
 data_sets:
    dataset1:
      - file_template:
-     - file_reference_time:
-     - file_frequency:
-     - valid_range:
+     - file_reference_time: optional,
+     - file_frequency: optional, 
+     - valid_range: optional, 
 ```
 
 ## Rules
+The rules sections consists of a key/value mapping where the key is the name of the import to be filled and the value is the list of options for that key.
 ```
 rules:
    variable:
       - file_template_key:
       - file_var:
-      - extrap:
-      - scaling:
-      - shift:
-      - time_interpolation:
-      - regrid_method:
-      - update_reff_time:
-      - update_freq:
-      - update_offset:
-      - source_time: 
+      - extrap: optional, 
+      - scaling: optional, 
+      - shift: optional,
+      - time_interpolation: optional,
+      - regrid_method: optional,
+      - update_reff_time: optional,
+      - update_freq: optional,
+      - update_offset: optional,
+      - source_time: optional,
 ```
 ## Derived Rules
