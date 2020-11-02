@@ -23,7 +23,7 @@ subconfigs:
    - file3
 ```
 
-Each file is parse recursively to master list of datasets and rules internally.
+Each file is parsed recursively to master list of datasets and rules internally.
 ## Dataset Section
 ## Rules
 ## Derived Rules
