@@ -56,4 +56,7 @@ rules:
       - update_offset: optional, character string 
       - source_time: optional, character string
 ```
+* file_template_key - name of the dataset to use
+* file_var - name of the variable in the dataset
+* extrap - how to handle extrapolation outside of dataset, options "none", "clim" (treat first or last year of the 
 ## Derived Rules
