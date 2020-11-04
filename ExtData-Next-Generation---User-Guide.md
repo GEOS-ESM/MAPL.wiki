@@ -9,6 +9,9 @@ The primary difference from the user perspective is as follows:
 * The input file will use the YAML format rather than the ESMF config format with a more clear and logical format.
 * Rather than concatenating files to a master file that is sequentially parsed, each input file can itself have a list of other input files that get recursively parsed internally into a master list of dataset and rules for filling the input fields to the component.
 
+# General function of ExtData
+ExtData is a MAPL component that receives a list of fields. It then has a list of rules to fill those fields from a time varying sequence of files which is assumes contains no gaps. Each time it runs it runs, based on the rules it first checks if the user wants me to try to update the field at the current time, if so it fills it generally either from the last value in the past or interpolation to the current time, transforming the external data to the application grid if needed.
+
 # Configuration File
 The input file for ExtDataNG uses the YAML format, using the yaFyaml library for parsing in Fortran. The yaFyaml parser supports both flow and block styles. Note that many of the keywords are optional. If so the that will be noted along with the default in this document. Finally any options that represent time or time intervals will use the ISO 8601 time standard. For times this is something like 2000-01-01T21:00:00 and for time duration this is something like P1Y1M1DT1D1M0S. The input format consists of the following sections.
 ## Configuration File List
