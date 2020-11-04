@@ -71,7 +71,7 @@ rules:
 Vector handling - sometimes ExtData might get a pair of fields that represent of vector pair and should be treated as such when regridding for example. This can be specified by specify a rule like this:
 ```
 rules:
-  U;V [file_template_key: dataset1, file_var: U;V]
+  U;V: [file_template_key: dataset1, file_var: U;V]
 ```
 The key is to put the two components in a single rule with the 2 names separated by a semi-colon, likewise with the file_var. These are broken apart during parsing but when regridding both components will be treated as a vector the first variable being treated as the east-west component.
 ## Derived Rules
