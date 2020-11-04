@@ -36,9 +36,9 @@ data_sets:
      - valid_range: optional, character string
 ```
 * file_template - grads style character string specifying the file template path for the dataset
-* file_reference_time - optional ISO time. This is used in conjunction with file frequency if the dataset frequency and reference time from that can't be specified by the application start time + the tokens in the template
-* file_frequency - optional IOS time duration
-* valid_range - character string of form "IOS time 1,ISO time 2" specify the valid range of times for the dataset. You are telling the application that you should. Be able to find a valid file on disk by applying any time between that range to the template. This is only needed if you with to perform some option that extrapolates outside of the range of the data.
+* file_reference_time - optional ISO time. This is used in conjunction with file frequency if the dataset frequency and reference time from that can't be specified by the application start time + the tokens in the template. By default this is the start time of the application.
+* file_frequency - optional IOS time duration used to specify frequency of the dataset. By default this is "guessed" from the file template based on the right most token.
+* valid_range - character string of form "IOS time 1,ISO time 2" specify the valid range of times for the dataset. You are telling the application that you should be able to find a valid file on disk by applying any time between that range to the template (within the constraints of the reference time and reference frequency of course). This is only needed if you with to perform some option that extrapolates outside of the range of the data.
 ## Rules
 The rules sections consists of a key/value mapping where the key is the name of the import to be filled and the value is the list of options for that key.
 ```
@@ -49,7 +49,7 @@ rules:
       - extrap: optional, character string
       - scaling: optional, real number
       - shift: optional, real number
-      - time_interpolation: optional, character string
+      - time_interpolation: optional, logical
       - regrid_method: optional, character string
       - update_reff_time: optional, character string
       - update_freq: optional, character string
@@ -58,5 +58,15 @@ rules:
 ```
 * file_template_key - name of the dataset to use
 * file_var - name of the variable in the dataset
-* extrap - how to handle extrapolation outside of dataset, options "none", "clim" (treat first or last year of the 
+* extrap - how to handle extrapolation outside of dataset, options "none" (default), "clim" (treat first or last year of the dataset as a climatology), "persist_closest" (simply persist the closest value if outside of the dataset, obviously this turns off time interpolation)
+* scaling - scaling parameter to apply to the field i.e. 2.0
+* shift - shift to apply to the field, i.e. 2.0
+* time_interpolation - logical, apply time interpolation (default true) or if false, persist last value in the past
+* regrid_method - regridding method, options "REGRID_METHOD_BILINEAR", "REGRID_METHOD_CONSERVE", "REGRID_METHOD_VOTE", "REGRID_METHOD_FRAETION;value"
+* update_reff_time - Reference time used in conjunction with frequency to determine when the pointer is updated, by default this is the application start time.
+* update_frequency - ISO time duration, the frequency that the pointer will be updated, default is every time ExtData runs
+* update_offset - ISO time duration representing an offset applied to the current time when updating the pointer.
+* source_time - restrict usage of dataset to this time range specified as "IOS time 1,ISO time 2", if outside of this range use the rules for extrapolation outside of dataset. Example use would be to use a single year from a multiple year dataset as climatology.
+
+Vector handling - add something here
 ## Derived Rules
