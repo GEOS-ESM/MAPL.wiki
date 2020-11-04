@@ -10,7 +10,7 @@ The primary difference from the user perspective is as follows:
 * Rather than concatenating files to a master file that is sequentially parsed, each input file can itself have a list of other input files that get recursively parsed internally into a master list of dataset and rules for filling the input fields to the component.
 
 # Configuration File
-The input file for ExtDataNG uses the YAML format, using the yaFyaml library for parsing in Fortran. The yaFyaml parser supports both flow and block styles. Note that many of the keywords are optional. If so the that will be noted along with the default in this document. Finally any options that represent time or time intervals will use the ISO 8601 time standard. The input format consists of the following sections.
+The input file for ExtDataNG uses the YAML format, using the yaFyaml library for parsing in Fortran. The yaFyaml parser supports both flow and block styles. Note that many of the keywords are optional. If so the that will be noted along with the default in this document. Finally any options that represent time or time intervals will use the ISO 8601 time standard. For times this is something like 2000-01-01T21:00:00 and for time duration this is something like P1Y1M1DT1D1M0S. The input format consists of the following sections.
 ## Configuration File List
 The input file may contain a list of other files that may be specified with the subconfigs keyword that specifies a list.
 ```subconfigs: [file1, file2, file3] ```
@@ -35,7 +35,10 @@ data_sets:
      - file_frequency: optional, character string
      - valid_range: optional, character string
 ```
-
+* file_template - grads style character string specifying the file template path for the dataset
+* file_reference_time - optional ISO time. This is used in conjunction with file frequency if the dataset frequency and reference time from that can't be specified by the application start time + the tokens in the template
+* file_frequency - optional IOS time duration
+* valid_range - character string of form "IOS time 1,ISO time 2" specify the valid range of times for the dataset. You are telling the application that you should. Be able to find a valid file on disk by applying any time between that range to the template. This is only needed if you with to perform some option that extrapolates outside of the range of the data.
 ## Rules
 The rules sections consists of a key/value mapping where the key is the name of the import to be filled and the value is the list of options for that key.
 ```
