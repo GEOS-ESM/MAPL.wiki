@@ -8,6 +8,8 @@ This is an overview of the new ExtData Next Generation component (ExtDataNG). Th
 The primary difference from the user perspective is as follows:
 * The input file will use the YAML format rather than the ESMF config format with a more clear and logical format.
 * Rather than concatenating files to a master file that is sequentially parsed, each input file can itself have a list of other input files that get recursively parsed internally into a master list of dataset and rules for filling the input fields to the component.
+
+# Possible New Future Functionality
 * Hope to support new options such as allowing different file templates for different time periods. Right now this is handled at a scripting level and awkward. The new design should make this easier. Note not implemented, just putting there here as reminder for myself.
 
 # General function of ExtData
