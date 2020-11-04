@@ -10,7 +10,7 @@ The primary difference from the user perspective is as follows:
 * Rather than concatenating files to a master file that is sequentially parsed, each input file can itself have a list of other input files that get recursively parsed internally into a master list of dataset and rules for filling the input fields to the component.
 
 # General function of ExtData
-ExtData is a MAPL component that receives a list of fields. It then has a list of rules to fill those fields from a time varying sequence of files which is assumes contains no gaps. Each time it runs it runs, based on the rules it first checks if the user wants me to try to update the field at the current time, if so it fills it generally either from the last value in the past or interpolation to the current time, transforming the external data to the application grid if needed. It also has options in cases when the time may fall outside of the dataset such as persisting the closest value either in the future or past or using the closet full year of data as a climatology.
+ExtData is a MAPL component that can provide data from external files. The component receives a list of fields. It then has a list of rules to fill those fields from a time varying sequence of files which is assumes contains no gaps. Each time it runs it runs, based on the rules it first checks if the user wants me to try to update the field at the current time, if so it fills it generally either from the last value in the past or interpolation to the current time, transforming the external data to the application grid if needed. It also has options in cases when the time may fall outside of the dataset such as persisting the closest value either in the future or past or using the closest  FULL year of data as a climatology.
 
 # Configuration File
 The input file for ExtDataNG uses the YAML format, using the yaFyaml library for parsing in Fortran. The yaFyaml parser supports both flow and block styles. Note that many of the keywords are optional. If so the that will be noted along with the default in this document. Finally any options that represent time or time intervals will use the ISO 8601 time standard. For times this is something like 2000-01-01T21:00:00 and for time duration this is something like P1Y1M1DT1D1M0S. The input format consists of the following sections.
@@ -61,7 +61,7 @@ rules:
 ```
 * file_template_key - name of the dataset to use
 * file_var - name of the variable in the dataset
-* extrap - how to handle extrapolation outside of dataset, options "none" (default), "clim" (treat first or last year of the dataset as a climatology), "persist_closest" (simply persist the closest value if outside of the dataset, obviously this turns off time interpolation)
+* extrap - how to handle extrapolation outside of dataset, options "none" (default), "clim" (treat first or last FULL year of the dataset as a climatology), "persist_closest" (simply persist the closest value if outside of the dataset, obviously this turns off time interpolation)
 * scaling - scaling parameter to apply to the field i.e. 2.0
 * shift - shift to apply to the field, i.e. 2.0
 * time_interpolation - logical, apply time interpolation (default true) or if false, persist last value in the past
