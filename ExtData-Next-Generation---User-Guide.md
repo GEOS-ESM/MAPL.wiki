@@ -63,14 +63,14 @@ rules:
 * file_template_key - name of the dataset to use
 * file_var - name of the variable in the dataset
 * extrap - how to handle extrapolation outside of dataset, options "none" (default), "clim" (treat first or last FULL year of the dataset as a climatology), "persist_closest" (simply persist the closest value if outside of the dataset, obviously this turns off time interpolation)
-* scaling - scaling parameter to apply to the field i.e. 2.0
-* shift - shift to apply to the field, i.e. 2.0
+* scaling - scaling parameter to apply to the field i.e. 2.0, default none
+* shift - shift to apply to the field, i.e. 2.0, default none
 * time_interpolation - logical, apply time interpolation (default true) or if false, persist last value in the past
-* regrid_method - regridding method, options "REGRID_METHOD_BILINEAR", "REGRID_METHOD_CONSERVE", "REGRID_METHOD_VOTE", "REGRID_METHOD_FRAETION;value"
+* regrid_method - regridding method, options "REGRID_METHOD_BILINEAR", "REGRID_METHOD_CONSERVE", "REGRID_METHOD_VOTE", "REGRID_METHOD_FRAETION;value", default bilinear
 * update_reff_time - Reference time used in conjunction with frequency to determine when the pointer is updated, by default this is the application start time.
 * update_frequency - ISO time duration, the frequency that the pointer will be updated, default is every time ExtData runs
 * update_offset - ISO time duration representing an offset applied to the current time when updating the pointer.
-* source_time - restrict usage of dataset to this time range specified as "IOS time 1,ISO time 2", if outside of this range use the rules for extrapolation outside of dataset. Example use would be to use a single year from a multiple year dataset as climatology.
+* source_time - restrict usage of dataset to this time range specified as "IOS time 1,ISO time 2", if outside of this range use the rules for extrapolation outside of dataset. Example use would be to use a single year from a multiple year dataset as climatology. Obviously this must be a subset of the valid range of data in the file.
 
 Vector handling - sometimes ExtData might get a pair of fields that represent of vector pair and should be treated as such when regridding for example. This can be specified by specify a rule like this:
 ```
