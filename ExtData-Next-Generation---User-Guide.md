@@ -37,10 +37,10 @@ This section defines a list of datasets that can be used by the rules. This allo
 ```
 data_sets:
    dataset1:
-     - file_template: character string
-     - file_reference_time: optional, character string
-     - file_frequency: optional, character string
-     - valid_range: optional, character string
+      file_template: character string
+      file_reference_time: optional, character string
+      file_frequency: optional, character string
+      valid_range: optional, character string
 ```
 * file_template - grads style character string specifying the file template path for the dataset
 * file_reference_time - optional ISO time. This is used in conjunction with file frequency if the dataset frequency and reference time from that can't be specified by the application start time + the tokens in the template. By default this is the start time of the application.
@@ -51,17 +51,17 @@ The rules sections consists of a key/value mapping where the key is the name of 
 ```
 rules:
    variable_name_in_field:
-      - file_template_key: character string
-      - file_var: character string
-      - extrap: optional, character string
-      - scaling: optional, real number
-      - shift: optional, real number
-      - time_interpolation: optional, logical
-      - regrid_method: optional, character string
-      - update_reff_time: optional, character string
-      - update_freq: optional, character string
-      - update_offset: optional, character string 
-      - source_time: optional, character string
+      file_template_key: character string
+      file_var: character string
+      extrap: optional, character string
+      scaling: optional, real number
+      shift: optional, real number
+      time_interpolation: optional, logical
+      regrid_method: optional, character string
+      update_reff_time: optional, character string
+      update_freq: optional, character string
+      update_offset: optional, character string 
+      source_time: optional, character string
 ```
 * file_template_key - name of the dataset to use
 * file_var - name of the variable in the dataset
@@ -78,7 +78,7 @@ rules:
 Vector handling - sometimes ExtData might get a pair of fields that represent of vector pair and should be treated as such when regridding for example. This can be specified by specify a rule like this:
 ```
 rules:
-  U;V: [file_template_key: dataset1, file_var: U;V]
+  U;V: {file_template_key: dataset1, file_var: U;V}
 ```
 The key is to put the two components in a single rule with the 2 names separated by a semi-colon, likewise with the file_var. These are broken apart during parsing but when regridding both components will be treated as a vector the first variable being treated as the east-west component.
 ## Derived Rules
