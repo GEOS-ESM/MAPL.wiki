@@ -69,7 +69,7 @@ rules:
 * scaling - scaling parameter to apply to the field i.e. 2.0, default none
 * shift - shift to apply to the field, i.e. 2.0, default none
 * time_interpolation - logical, apply time interpolation (default true) or if false, persist last value in the past
-* regrid_method - regridding method, options "REGRID_METHOD_BILINEAR", "REGRID_METHOD_CONSERVE", "REGRID_METHOD_VOTE", "REGRID_METHOD_FRAETION;value", default bilinear
+* regrid_method - regridding method, options "BILINEAR", "CONSERVE", "VOTE", "FRACTION;value", default bilinear
 * update_reff_time - Reference time used in conjunction with frequency to determine when the pointer is updated, by default this is the application start time.
 * update_frequency - ISO time duration, the frequency that the pointer will be updated, default is every time ExtData runs
 * update_offset - ISO time duration representing an offset applied to the current time when updating the pointer.
