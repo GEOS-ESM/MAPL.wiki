@@ -52,7 +52,7 @@ The rules sections consists of a key/value mapping where the key is the name of 
 rules:
    variable_name_in_field:
       file_key: character string
-      file_var: character string
+      var: character string
       extrap: optional, character string
       scale: optional, real number
       shift: optional, real number
@@ -64,7 +64,7 @@ rules:
       source_time: optional, character string
 ```
 * file_key - name of the dataset to use
-* file_var - name of the variable in the dataset
+* var - name of the variable in the dataset
 * extrap - how to handle extrapolation outside of dataset, options "none" (default, if no data found that is bounded by the dataset fail), "clim" (treat first or last FULL year of the dataset as a climatology), "persist_closest" (simply persist the closest value if outside of the dataset, obviously this turns off time interpolation)
 * scale - scaling parameter to apply to the field i.e. 2.0, default none
 * shift - shift to apply to the field, i.e. 2.0, default none
