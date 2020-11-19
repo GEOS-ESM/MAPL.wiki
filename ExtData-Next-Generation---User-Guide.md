@@ -37,9 +37,9 @@ This section defines a list of datasets that can be used by the rules. This allo
 ```
 data_sets:
    dataset1:
-      file_template: character string
-      file_reference_time: optional, character string
-      file_frequency: optional, character string
+      template: character string
+      ref_time: optional, character string
+      freq: optional, character string
       valid_range: optional, character string
 ```
 * file_template - grads style character string specifying the file template path for the dataset
@@ -51,27 +51,27 @@ The rules sections consists of a key/value mapping where the key is the name of 
 ```
 rules:
    variable_name_in_field:
-      file_template_key: character string
+      file_key: character string
       file_var: character string
       extrap: optional, character string
-      scaling: optional, real number
+      scale: optional, real number
       shift: optional, real number
-      time_interpolation: optional, logical
-      regrid_method: optional, character string
-      update_reff_time: optional, character string
-      update_freq: optional, character string
-      update_offset: optional, character string 
+      tinterp: optional, logical
+      regrid: optional, character string
+      upd_ref_time: optional, character string
+      upd_freq: optional, character string
+      upd_offset: optional, character string 
       source_time: optional, character string
 ```
-* file_template_key - name of the dataset to use
+* file_key - name of the dataset to use
 * file_var - name of the variable in the dataset
 * extrap - how to handle extrapolation outside of dataset, options "none" (default, if no data found that is bounded by the dataset fail), "clim" (treat first or last FULL year of the dataset as a climatology), "persist_closest" (simply persist the closest value if outside of the dataset, obviously this turns off time interpolation)
-* scaling - scaling parameter to apply to the field i.e. 2.0, default none
+* scale - scaling parameter to apply to the field i.e. 2.0, default none
 * shift - shift to apply to the field, i.e. 2.0, default none
-* time_interpolation - logical, apply time interpolation (default true) or if false, persist last value in the past
-* regrid_method - regridding method, options "BILINEAR", "CONSERVE", "VOTE", "FRACTION;value", default bilinear
-* update_reff_time - Reference time used in conjunction with frequency to determine when the pointer is updated, by default this is the application start time.
-* update_frequency - ISO time duration, the frequency that the pointer will be updated, default is every time ExtData runs
+* tinterp - logical, apply time interpolation (default true) or if false, persist last value in the past
+* regrid - regridding method, options "BILINEAR", "CONSERVE", "VOTE", "FRACTION;value", default bilinear
+* update_ref_time - Reference time used in conjunction with frequency to determine when the pointer is updated, by default this is the application start time.
+* update_freq - ISO time duration, the frequency that the pointer will be updated, default is every time ExtData runs
 * update_offset - ISO time duration representing an offset applied to the current time when updating the pointer.
 * source_time - restrict usage of dataset to this time range specified as "IOS time 1,ISO time 2", if outside of this range use the rules for extrapolation outside of dataset. Example use would be to use a single year from a multiple year dataset as climatology. Obviously this must be a subset of the valid range of data in the file.
 
