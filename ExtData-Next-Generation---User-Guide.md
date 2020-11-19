@@ -37,7 +37,7 @@ This section defines a list of datasets that can be used by the rules. This allo
 ```
 data_sets:
    dataset1:
-      template: character string
+      tmpl: character string
       ref_time: optional, character string
       freq: optional, character string
       valid_range: optional, character string
@@ -70,9 +70,9 @@ rules:
 * shift - shift to apply to the field, i.e. 2.0, default none
 * tinterp - logical, apply time interpolation (default true) or if false, persist last value in the past
 * regrid - regridding method, options "BILINEAR", "CONSERVE", "VOTE", "FRACTION;value", default bilinear
-* update_ref_time - Reference time used in conjunction with frequency to determine when the pointer is updated, by default this is the application start time.
-* update_freq - ISO time duration, the frequency that the pointer will be updated, default is every time ExtData runs
-* update_offset - ISO time duration representing an offset applied to the current time when updating the pointer.
+* upd_ref_time - Reference time used in conjunction with frequency to determine when the pointer is updated, by default this is the application start time.
+* upd_freq - ISO time duration, the frequency that the pointer will be updated, default is every time ExtData runs
+* upd_offset - ISO time duration representing an offset applied to the current time when updating the pointer.
 * source_time - restrict usage of dataset to this time range specified as "IOS time 1,ISO time 2", if outside of this range use the rules for extrapolation outside of dataset. Example use would be to use a single year from a multiple year dataset as climatology. Obviously this must be a subset of the valid range of data in the file.
 
 Vector handling - sometimes ExtData might get a pair of fields that represent of vector pair and should be treated as such when regridding for example. This can be specified by specify a rule like this:
