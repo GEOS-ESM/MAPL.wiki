@@ -1,0 +1,19 @@
+# Overview
+Regrid_Util.x is a utility program built with MAPL. It has the ability to regrid file created by the MAPL IO layer (newCFIO+pFIO) to any lat-lon, cubed-sphere, or a tripolar grid. Behind the scene it uses ESMF to perform the regridding. It is entirely driven by command line options.
+By default it runs on 6 processors which is the minimum needed if the input or output is on a cubed-sphere grid.
+If both the input and output are lat-lon or tripolar, it can be run on a single processor. In that case you must explicitly pass nx/ny to the program to override the defaults. The minimum arguments are -i, -o, -ogrid
+# Command line options
+* -i input file
+* -o output file
+* -ogrid encoding of the output grid name, see section on grid names
+* -nx x decomposition to use for the decomposition of the target grid
+* -ny y decomposition to use for the decomposition of the target grid
+* -t date and time to select if the file contains multiple time slices (for example 20000415 210000)
+* -method regridding method options are "bilinear", "conservative", "conservative2", "patch"
+
+# Grid Names
+The grid name used in ogrid follows the following conventions:
+For lat-lon grid it will be of the form poleim_worldxjm_world-dateline (i.e. PC360x181-DC) where the pole is either PC or PE and dateline is DE or DC 
+For cubed sphere the name will look like PEcube_sizexcubesize*6-CF (i.e. PE180x1080-CF for a c180 cubed sphere grid)
+For tripolar it will look like PE720x410-TM
+
