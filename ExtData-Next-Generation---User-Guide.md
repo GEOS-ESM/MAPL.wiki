@@ -62,6 +62,7 @@ rules:
       upd_freq: optional, character string
       upd_offset: optional, character string 
       source_time: optional, character string
+      opts: optional, character
 ```
 * file_key - name of the dataset to use
 * var - name of the variable in the dataset
@@ -74,6 +75,7 @@ rules:
 * upd_freq - ISO time duration, the frequency that the pointer will be updated, default is every time ExtData runs
 * upd_offset - ISO time duration representing an offset applied to the current time when updating the pointer.
 * source_time - restrict usage of dataset to this time range specified as "IOS time 1,ISO time 2", if outside of this range use the rules for extrapolation outside of dataset. Example use would be to use a single year from a multiple year dataset as climatology. Obviously this must be a subset of the valid range of data in the file.
+* opts - set of rules options that override the ones defined in the current rule. Useful if you have a group of the same options that will be reused between rules
 
 Vector handling - sometimes ExtData might get a pair of fields that represent of vector pair and should be treated as such when regridding for example. This can be specified by specify a rule like this:
 ```
