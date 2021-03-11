@@ -60,7 +60,7 @@ The [`FieldEntryMap`](https://github.com/GEOS-ESM/MAPL/blob/feature/wjamieson/Hi
 
 For the purposes of the NUOPC cap, I needed to introduce a collection of all fields that History TNG will need to write across all active collections. Thus I wrapped a `FieldEntryMap` inside a class to form the [`FieldRegistry`](https://github.com/GEOS-ESM/MAPL/blob/feature/wjamieson/History_TNG/gridcomps/History_TNG/FieldRegistry.F90). The field registry handles all the configurable portions of History TNG which requires special behavior by the NUOPC cap. This primarily is advertising and realizing all the fields that GEOS needs to export into NUOPC for the current history configuration.
 
-### Field Groups
+### Groups
 @tclune noted that History really needed a notion of sets of fields which could be configured in different ways for different collections, in order to reduce the duplication of information in the configuration file. This lead to the notion of a _Group_, which is a set of fields that one can define together.
 
 In order to implement this I need to break the it into a few smaller parts. First, we needed a [`FieldGroupEntry`](https://github.com/GEOS-ESM/MAPL/blob/feature/wjamieson/History_TNG/gridcomps/History_TNG/FieldGroupEntry.F90) which wraps the `FieldEntry` class together with the additional information that the History writer will need to know about the field, in this case the field's optional `alias_name`. However, more information can be included at this point. The [`FieldGroupEntryMap`](https://github.com/GEOS-ESM/MAPL/blob/feature/wjamieson/History_TNG/gridcomps/History_TNG/FieldGroupEntryMap.F90) is simply a gFTL string-`FieldGroupEntry` map. While a [`FieldGroup`](https://github.com/GEOS-ESM/MAPL/blob/feature/wjamieson/History_TNG/gridcomps/History_TNG/FieldGroup.F90) is a class to contain all the collective operations that one would want to do on a set of fields inside a _Group_.
@@ -70,3 +70,31 @@ The [`Group`](https://github.com/GEOS-ESM/MAPL/blob/feature/wjamieson/History_TN
 The layers needed to construct the `Group` class should allow enough flexibility to handle all the actions one might wish to define in history on a field or set of fields.
 
 Note that since Groups are meant to be defined outside of collections, I needed to introduce a [`GroupMap`](https://github.com/GEOS-ESM/MAPL/blob/feature/wjamieson/History_TNG/gridcomps/History_TNG/GroupMap.F90) class, which is a gFTL string-`Group` map, and then a [`GroupRegistry`](https://github.com/GEOS-ESM/MAPL/blob/feature/wjamieson/History_TNG/gridcomps/History_TNG/GroupRegistry.F90) class to wrap the map with the collective group operations (primarily reading all the groups out of the yaml file).
+
+### Collections
+In the current version of history we are primarily concerned with _collections_, which are a set of fields together with the information on how to write these fields to a file. In History TNG this is implemented by defining a collection as a list of pre-defined groups, a set of fields (defined as a group unique to the collection), and then any other necessary information for creating the file.
+
+All of this is performed by the [`Collection`](https://github.com/GEOS-ESM/MAPL/blob/feature/wjamieson/History_TNG/gridcomps/History_TNG/Collection.F90) class. Note that in particular, the yaml configuration of a collection will reuse the notation used for that of a group, but then adds additional keys to define the rest of the information needed by the collection.
+
+Note that currently, the History TNG collection contains a minimal set of information to create very simple file using the PFIO utilities. This means many features will need to be added to the `Collection` class in order to fully support all current history features. My current plan is to introduce a wrapper class for each new feature's information which will perform the necessary operations where the interface is passed up and through the `Collection` class. Currently the [`Frequency`](https://github.com/GEOS-ESM/MAPL/blob/feature/wjamieson/History_TNG/gridcomps/History_TNG/Frequency.F90) and [`Template`](https://github.com/GEOS-ESM/MAPL/blob/feature/wjamieson/History_TNG/gridcomps/History_TNG/Template.F90) classes are just wrappers on the information being read from the yaml file, the next steps will be to add methods to these classes to produce the data to configure PFIO correctly.
+
+Note that to fully define the History Configuration, I needed to introduce a [`CollectionMap`](https://github.com/GEOS-ESM/MAPL/blob/feature/wjamieson/History_TNG/gridcomps/History_TNG/CollectionMap.F90) and [`CollectionRegistry`](https://github.com/GEOS-ESM/MAPL/blob/feature/wjamieson/History_TNG/gridcomps/History_TNG/CollectionRegistry.F90) which serve the same purposes as the `GroupMap` and `GroupRegistry` classes respectively.
+
+### `HistoryConfig`
+The is [`HistoryConfig`](https://github.com/GEOS-ESM/MAPL/blob/feature/wjamieson/History_TNG/gridcomps/History_TNG/HistoryConfig.F90) class is simply the class that orchestrates reading and parsing the `History.yaml` file in order to produce the `FieldRegistry` for the NUOPC cap and a `Collection` for each of the history writer components.
+
+Notably in addition to containing a `GroupRegistry` and a `CollectionRegistry` the `HistoryConfig` also lists the `enabled` collections (the ones history will actually output). There are plans to add more options to this object including:
+1. A versioning system
+2. A list of possible grids for use in collections
+3. A list of "vertical" (non-grid dimension) defined interpolation/sampling methods for us in collections.
+4. Any other global options for all history outputs.
+
+### The `HistoryWriter`
+Currently the History Writer component has not been implemented. In theory it should be implemented in the [`HistoryWriter`](https://github.com/GEOS-ESM/MAPL/blob/feature/wjamieson/History_TNG/gridcomps/History_TNG/HistoryWriter.F90) class which should wrap a single collection generically so that it can be sub-classed to support different file writing utilities one of which being PFIO.
+
+Since ESMF has very strict interfaces, it is necessary to create a "dual" module to the `HistoryWriter` class which accesses the underlying class and then wraps the `HistoryWriter` methods in the necessary subroutines to form a proper GridComp. I intend for this to go into the [`HistoryWriter_GridComp.F90`](https://github.com/GEOS-ESM/MAPL/blob/feature/wjamieson/History_TNG/gridcomps/History_TNG/HistoryWriter_GridComp.F90) file.
+
+### The `HistoryCap`
+The [`HistoryCap`](https://github.com/GEOS-ESM/MAPL/blob/feature/wjamieson/History_TNG/gridcomps/Cap/HistoryCap.F90) class acts as the NUOPC cap for History TNG. Like the `HistoryWriter` it requires a "dual" module to handle being a "true" NUOPC cap, see [`NUOPC_HistoryCap.F90`](https://github.com/GEOS-ESM/MAPL/blob/feature/wjamieson/History_TNG/gridcomps/Cap/NUOPC_HistoryCap.F90). The `HistoryCap` implements all the necessary phases and registrations necessary to pass the fields required by a History TNG configuration out of GEOS and into NUOPC.
+
+Note that I have marked in several places some TODOs concerning ESMF 8.1.0. Once GEOS moves to ESMF 8.1.0, significant cleanup of the `HistoryCap` can occur because `NUOPC_CompSpecialize` will support specializing NUOPC to custom created `advertise` and `realize` routines, instead of the current method of carefully overriding some of the generic NUOPC initialization phases via the `NUOPC_CompSetEntryPoint` methods. These changes will ultimately be safer and easier to read. When properly introduced, the changes laid out in the `HistoryCap` TODOs will allow one to also eliminate the need for the [`NUOPCmap`](https://github.com/GEOS-ESM/MAPL/blob/feature/wjamieson/History_TNG/gridcomps/History_TNG/NUOPCmap.F90) class, which handles this careful overriding of NUOPC initialization phases.
