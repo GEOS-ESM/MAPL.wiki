@@ -31,3 +31,36 @@ Currently the project is between 50% and 60% on the basic "scooter" step. Here t
 3. Create the start of a new yaml format to configure the NUOPC cap and writer (complete).
 4. Create a standalone test program to test the current state of History TNG (partially complete).
 
+# Overview of Current state of History TNG code
+All history TNG code is currently contained on the [`feature/wjamieson/History_TNG`](https://github.com/GEOS-ESM/MAPL/tree/feature/wjamieson/History_TNG) branch of MAPL. The majority of the new code is contained in the [`gridcomps/History_TNG`](https://github.com/GEOS-ESM/MAPL/tree/feature/wjamieson/History_TNG/gridcomps/History_TNG) directory. The exceptions to this are the components of History TNG which require changes to the MAPL cap (the NUOPC cap), meaning those parts are contained within the `gridcomps/Cap`](https://github.com/GEOS-ESM/MAPL/tree/feature/wjamieson/History_TNG/gridcomps/Cap) directory.
+
+## Contents of `History_TNG` Directory
+In the `History_TNG` directory contains all the major objects that keep track of the collection configurations. In particular, I have taken care to carefully encapsulate all of the information needed by a history component so that in the future features should be both simple and have a natural home. Moreover, this approach allows the possibility of code reuse via inheritance with minimal refactoring.
+
+The class structure of History TNG is nested starting with handling individual fields all the way through handling sets of collections. The majority of the initial work for History TNG involves the introduction of NUOPC, which requires us to figure out how to pass individual fields from MAPL to NUOPC. This has lead to an initial focus on carefully handling how History TNG stores information on the fields it needs to work with.
+
+### History TNG's handling of Individual Fields
+For the "scooter" version of History TNG, it was extremely important to describe how to handle each field the History TNG will need to deal with. This is so that the NUOPC cap has enough information so that it can reach into GEOS through MAPL and extract the necessary fields for History TNG to then write to files and likewise have enough information for the History Writer to tell NUOPC which fields it needs passed to it. The primary class for describing this is the [`FieldEntry`](https://github.com/GEOS-ESM/MAPL/blob/feature/wjamieson/History_TNG/gridcomps/History_TNG/FieldEntry.F90) class.
+
+`FieldEntry` requires two primary pieces of information for a given field, namely:
+1. The MAPL short name
+2. The MAPL component name
+
+These are needed so that the NUOPC cap and MAPL can find the correct fields in MAPL in order to pass them up into NUOPC. It has more configurable information, so that one could configure the NUOPC configuration, namely:
+1. The field units (NUOPC requires that one registers the units for a field, and at the current time it is easier to let the user specify these or allow the default NUOPC unit than it was to derive this information from MAPL. Doing so was on my TODO list for future versions of History TNG. Moreover, allowing the user to specify units could allow for automatic unit conversions in History TNG.) Currently, this defaults to "`1`" if not specified.
+2. `TransferOfferGeomObject` This is a NUOPC option which allows components to agree on which component or components can specify the geometry (grid) that the field uses so that NUOPC can attempt to use its automatic re-gridding capability. Currently, this defaults to the NUOPC default which is "`will provide`".
+3. `SharePolicyField` This is a NUOPC option which allows for direct pointer sharing between components. Currently, this defaults to the NUOPC default which is "`not share`".
+4. `SharePolicyGeomObject` This is a NUOPC option which allows a field to set the geometry (grid) for another NUOPC component. Currently, this defaults to the NUOPC default which is the value `SharePolicyField` is set to.
+
+Note that the NUOPC configuration options are how NUOPC negotiates among components to allow for fields to be transferred. The NUOPC defaults will work for the current "scooter" version, but they may need to be tweaked for later versions of History TNG. Moreover, a more general NUOPC cap for all of GEOS will need to be able to individually configure all these options.
+
+`FieldEntry` contains all the methods needed to handle a single field with History TNG such as the necessary advertise and realize steps that NUOPC needs to perform in addition to other book-keeping tasks. In the future, I expect that per-field history configuration options would be implemented at this level.
+
+The [`FieldEntryMap`](https://github.com/GEOS-ESM/MAPL/blob/feature/wjamieson/History_TNG/gridcomps/History_TNG/FieldEntryMap.F90) is simply a gFTL string-`FieldEntry` map.
+
+For the purposes of the NUOPC cap, I needed to introduce a collection of all fields that History TNG will need to write across all active collections. Thus I wrapped a `FieldEntryMap` inside a class to form the [`FieldRegistry`](https://github.com/GEOS-ESM/MAPL/blob/feature/wjamieson/History_TNG/gridcomps/History_TNG/FieldRegistry.F90). The field registry handles all the configurable portions of History TNG which requires special behavior by the NUOPC cap. This primarily is advertising and realizing all the fields that GEOS needs to export into NUOPC for the current history configuration.
+
+### Field Groups
+@tclune noted that History really needed a notion of sets of fields which could be configured in different ways for different collections, in order to reduce the duplication of information in the configuration file. This lead to the notion of a _Group_, which is a set of fields that one can define together.
+
+In order to implement this I need to break the it into a few smaller parts. First, we needed a [`FieldGroupEntry`](https://github.com/GEOS-ESM/MAPL/blob/feature/wjamieson/History_TNG/gridcomps/History_TNG/FieldGroupEntry.F90) which wraps the `FieldEntry` class together with the additional information that the History writer will need to know about the field, in this case the field's optional `alias_name`. However, more information can be included at this point. The [`FieldGroupEntryMap`](https://github.com/GEOS-ESM/MAPL/blob/feature/wjamieson/History_TNG/gridcomps/History_TNG/FieldGroupEntryMap.F90
