@@ -79,7 +79,7 @@ Exports:
 ```
 * collection - name of the dataset to use
 * vname - name of the variable in the dataset
-* linear_transformation - scaling, and shift parameter to apply to the field i.e. [2.0,2.0] default none
+* linear_transformation - shift and scale parameters to apply to the field i.e. [1.0,2.0] default none, the sample shown for each value in the field being filled would be like this output(i,j)=1.0+2.0*output(i,j)
 * regrid - regridding method, options "BILINEAR", "CONSERVE", "VOTE", "FRACTION;value", default bilinear
 * sample - this is either one of the keys in the Sampling map or you can inline the sampling options. I.E. sample: sample1 or sample: {time_interpolation: false}. This is optional, if not provided uses the defaults for all
 
