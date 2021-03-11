@@ -75,7 +75,6 @@ Exports:
       linear_transformation: optional, list of 2 real number
       regrid: optional, character string
       sample: either sample label or map with sampling options, optional
-      opts: optional, character
 ```
 * collection - name of the dataset to use
 * vname - name of the variable in the dataset
