@@ -119,9 +119,9 @@ Exports:
   SU_H2O2:         {collection: mixing_su,         vname: H2O2,           sample: daily_noclim, regrid: CONSERVE}
   SU_OH:           {collection: mixing_su,         vname: OH,             sample: daily_noclim, regrid: CONSERVE}
   SU_NO3:          {collection: mixing_su,         vname: NO3,            sample: daily_noclim, regrid: CONSERVE}
-  SU_AVIATION_LTO: {collection: /dev/null,         scale: [0., 2.5]}
+  SU_AVIATION_LTO: {collection: /dev/null,         scale: [0.1, 0.0]}
   SU_AVIATION_CDS: {collection: /dev/null}
   SU_AVIATION_CRS: {collection: /dev/null}
-  pSO2_OCS:        {collection: /dev/null,         scale: [0., 2.5]}
+  pSO2_OCS:        {collection: /dev/null}
   SU_regionMask:   {collection: mask,              vname: REGION_MASK,    sample: {extrapolation: persist_closet}}
 ```
