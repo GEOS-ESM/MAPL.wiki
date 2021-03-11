@@ -31,13 +31,13 @@ subconfigs:
    - file3
 ```
 
-Each file is parsed recursively to a master list of datasets and rules internally.
-## Dataset Section
+Each file is parsed recursively to a master list of sampling parameters, collections and exports internally.
+## Collections Section
 This section defines a list of datasets that can be used by the rules. This allows multiple rules to use the dataset. By dataset we mean a file or files representing a time series of data. In addition to the user may specify a valid time range for the files. This is currently necessary to either extrapolate or persist data outside of the dataset as the the component needs to know this information to make decisions. In the future this functionality to detect this may be added but since this requires disk access it is faster if you the user just tell it, after all you took the time to make the data so you had to know this in the first place! 
 ```
-data_sets:
+Collections:
    dataset1:
-      tmpl: character string
+      template: character string
       ref_time: optional, character string
       freq: optional, character string
       valid_range: optional, character string
@@ -46,36 +46,42 @@ data_sets:
 * ref_time - optional ISO time. This is used in conjunction with file frequency if the dataset frequency and reference time from that can't be specified by the application start time + the tokens in the template. By default this is the start time of the application.
 * freq - optional IOS time duration used to specify frequency of the dataset. By default this is "guessed" from the file template based on the right most token.
 * valid_range - character string of form "IOS time 1,ISO time 2" specify the valid range of times for the dataset. You are telling the application that you should be able to find a valid file on disk by applying any time between that range to the template (within the constraints of the reference time and reference frequency of course). This is only needed if you with to perform some option that extrapolates outside of the range of the data, working on automatic detection. Right now this can be detected in limited cases (no tokens in the template), detection in general is yet to be implemented. Obviously could be expensive as there is really no way but brute forcing this without help from the user.
-## Rules
+## Samplings
+The rules sections consists of a key/value mapping where the key is a label referred to by the export and the value is the list of options that relate to temporal handling of the field, namely, when to update the Export, and how as it relates to time.
+```
+Samplings:
+   sample_label:
+      extrapolation: optional, character string
+      time_interpolation: optional, logical
+      update_reference_time: optional, character string
+      update_frequency: optional, character string
+      update_offset: optional, character string 
+      source_time: optional, character string
+```
+
+* extrapolation - how to handle extrapolation outside of dataset, options "none" (default, if no data found that is bounded by the dataset fail), "clim" (treat first or last FULL year of the dataset as a climatology), "persist_closest" (simply persist the closest value if outside of the dataset, obviously this turns off time interpolation)
+* time_interpolation - logical, apply time interpolation (default true) or if false, persist last value in the past
+* update_reference_time - Reference time used in conjunction with frequency to determine when the pointer is updated, by default this is the application start time.
+* update_frequency - ISO time duration, the frequency that the pointer will be updated, default is every time ExtData runs
+* update_offset - ISO time duration representing an offset applied to the current time when updating the pointer.
+* source_time - restrict usage of dataset to this time range specified as "IOS time 1,ISO time 2", if outside of this range use the rules for extrapolation outside of dataset. Example use would be to use a single year from a multiple year dataset as climatology. Obviously this must be a subset of the valid range of data in the file.
+## Exports
 The rules sections consists of a key/value mapping where the key is the name of the import to be filled (variable_name_in_field) and the value is the list of options for that key.
 ```
-rules:
+Exports:
    variable_name_in_field:
-      file_key: character string
-      var: character string
-      extrap: optional, character string
-      scale: optional, real number
-      shift: optional, real number
-      tinterp: optional, logical
+      colleciton: character string
+      vname: character string
+      linear_transformation: optional, list of 2 real number
       regrid: optional, character string
-      upd_ref_time: optional, character string
-      upd_freq: optional, character string
-      upd_offset: optional, character string 
-      source_time: optional, character string
+      sample: either sample label or map with sampling options, optional
       opts: optional, character
 ```
-* file_key - name of the dataset to use
-* var - name of the variable in the dataset
-* extrap - how to handle extrapolation outside of dataset, options "none" (default, if no data found that is bounded by the dataset fail), "clim" (treat first or last FULL year of the dataset as a climatology), "persist_closest" (simply persist the closest value if outside of the dataset, obviously this turns off time interpolation)
-* scale - scaling parameter to apply to the field i.e. 2.0, default none
-* shift - shift to apply to the field, i.e. 2.0, default none
-* tinterp - logical, apply time interpolation (default true) or if false, persist last value in the past
+* collection - name of the dataset to use
+* vname - name of the variable in the dataset
+* linear_transformation - scaling, and shift parameter to apply to the field i.e. [2.0,2.0] default none
 * regrid - regridding method, options "BILINEAR", "CONSERVE", "VOTE", "FRACTION;value", default bilinear
-* upd_ref_time - Reference time used in conjunction with frequency to determine when the pointer is updated, by default this is the application start time.
-* upd_freq - ISO time duration, the frequency that the pointer will be updated, default is every time ExtData runs
-* upd_offset - ISO time duration representing an offset applied to the current time when updating the pointer.
-* source_time - restrict usage of dataset to this time range specified as "IOS time 1,ISO time 2", if outside of this range use the rules for extrapolation outside of dataset. Example use would be to use a single year from a multiple year dataset as climatology. Obviously this must be a subset of the valid range of data in the file.
-* opts - set of rules options that override the ones defined in the current rule. Useful if you have a group of the same options that will be reused between rules
+* sample - this is either one of the keys in the Sampling map or you can inline the sampling options. I.E. sample: sample1 or sample: {time_interpolation: false}. This is optional, if not provided uses the defaults for all
 
 Vector handling - sometimes ExtData might get a pair of fields that represent of vector pair and should be treated as such when regridding for example. This can be specified by specify a rule like this:
 ```
@@ -84,3 +90,39 @@ rules:
 ```
 The key is to put the two components in a single rule with the 2 names separated by a semi-colon, likewise with the file_var. These are broken apart during parsing but when regridding both components will be treated as a vector the first variable being treated as the east-west component.
 ## Derived Rules
+
+## Example file
+Here is an example input file:
+```
+Samplings:
+  daily_noclim: {update_reference_time: "0" ,update_frequency: PT24H, update_offset: PT12H}
+  daily_clim:   {update_reference_time: "0" ,update_frequency: PT24H, update_offset: PT12H, extrapolation: clim}
+  persist:      {extrapolation: persist_closet}
+
+Collections:
+  qfed_su:           {template: $(PIESA)/sfc/QFED/v2.4r6/Y%y4/M%m2/qfed2.emis_so2.005.%y4%m2%d2.nc4}
+  anthro_energy:     {template: $(MERRA2)/sfc/edgar-v42.emis_so2.energy.x1152_y721.19700703T12z_20200703T00z.nc4}
+  anthro_non_energy: {template: $(MERRA2)/sfc/edgar-v42.emis_so2.non_energy.x1152_y721.19700703T12z_20200703T00z.nc4 }
+  ship_so2:          {template: $(MERRA2)/sfc/edgar-v41.emis_so2.navigation.x360_y181_t47.19750703T12z_20210703T00z.nc4}
+  ship_so4:          {template: $(MERRA2)/sfc/edgar-v41.emis_so4.navigation.x360_y181_t47.19750703T12z_20210703T00z.nc4}  aircraft_su:       {template: $(AeroCom)/L72/AeroCom.aircraft_fuel.eta.x288_y181_z72_t14.%y4.nc}
+  mixing_su:         {template: $(MERRA2)/L72/gmi_ctm_hindcast.oxidants.x144_y91_z72_t14.%y4.nc4}
+  dms_su:            {template: $(MERRA2)/sfc/DMSclim_sfcconcentration.x360_y181_t12.Lana2011.nc4}
+  mask:              {template: $(AeroCom)/sfc/ARCTAS.region_mask.x540_y361.2008.nc}
+
+Exports:
+  SU_BIOMASS:      {collection: qfed_su,           vname: biomass,        sample: daily_noclim, regrid: CONSERVE, scale: [0., 2.0]}
+  SU_ANTHROL1:     {collection: anthro_non_energy, vname: anthrol1,       sample: daily_noclim, regrid: CONSERVE}
+  SU_ANTHROL2:     {collection: anthro_energy,     vname: sanl2,          sample: daily_noclim, regrid: CONSERVE}
+  SU_SHIPSO2:      {collection: ship_so2,          vname: so2_ship,       sample: daily_noclim, regrid: CONSERVE}
+  SU_SHIPSO4:      {collection: ship_so4,          vname: so4_ship,       sample: daily_noclim, regrid: CONSERVE}
+  SU_AIRCRAFT:     {collection: aircraft_su,       vname: fuel,           sample: daily_noclim, regrid: CONSERVE}
+  SU_DMSO:         {collection: dms_su,            vname: conc,           sample: daily_clim,   regrid: CONSERVE}
+  SU_H2O2:         {collection: mixing_su,         vname: H2O2,           sample: daily_noclim, regrid: CONSERVE}
+  SU_OH:           {collection: mixing_su,         vname: OH,             sample: daily_noclim, regrid: CONSERVE}
+  SU_NO3:          {collection: mixing_su,         vname: NO3,            sample: daily_noclim, regrid: CONSERVE}
+  SU_AVIATION_LTO: {collection: /dev/null,         scale: [0., 2.5]}
+  SU_AVIATION_CDS: {collection: /dev/null}
+  SU_AVIATION_CRS: {collection: /dev/null}
+  pSO2_OCS:        {collection: /dev/null,         scale: [0., 2.5]}
+  SU_regionMask:   {collection: mask,              vname: REGION_MASK,    sample: {extrapolation: persist_closet}}
+```
