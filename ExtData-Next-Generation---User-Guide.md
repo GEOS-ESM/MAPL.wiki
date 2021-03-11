@@ -42,7 +42,7 @@ Collections:
       freq: optional, character string
       valid_range: optional, character string
 ```
-* tmpl - grads style character string specifying the file template path for the dataset
+* template - grads style character string specifying the file template path for the dataset
 * ref_time - optional ISO time. This is used in conjunction with file frequency if the dataset frequency and reference time from that can't be specified by the application start time + the tokens in the template. By default this is the start time of the application.
 * freq - optional IOS time duration used to specify frequency of the dataset. By default this is "guessed" from the file template based on the right most token.
 * valid_range - character string of form "IOS time 1,ISO time 2" specify the valid range of times for the dataset. You are telling the application that you should be able to find a valid file on disk by applying any time between that range to the template (within the constraints of the reference time and reference frequency of course). This is only needed if you with to perform some option that extrapolates outside of the range of the data, working on automatic detection. Right now this can be detected in limited cases (no tokens in the template), detection in general is yet to be implemented. Obviously could be expensive as there is really no way but brute forcing this without help from the user.
