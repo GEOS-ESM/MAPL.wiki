@@ -4,7 +4,7 @@
    * What is ESMF? What is MAPL
    * Relationship with ESMF
    * Why MAPL 
-* Introduction to MAPL features and usage within GEOS
+* Introduction to MAPL features as used within GEOS
    * Cap Creation
    * GridComp Creation
    * State (Import, Export, Internal)
