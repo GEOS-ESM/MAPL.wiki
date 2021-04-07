@@ -70,7 +70,7 @@ The rules sections consists of a key/value mapping where the key is the name of 
 ```
 Exports:
    variable_name_in_field:
-      colleciton: character string
+      collection: character string
       vname: character string
       linear_transformation: optional, list of 2 real number
       regrid: optional, character string
