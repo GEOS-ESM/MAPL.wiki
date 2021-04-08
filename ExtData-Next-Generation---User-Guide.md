@@ -89,7 +89,13 @@ Exports:
 ```
 The key is to put the two components in a single rule with the 2 names separated by a semi-colon, likewise with the file_var. These are broken apart during parsing but when regridding both components will be treated as a vector the first variable being treated as the east-west component.
 ## Derived Rules
-
+The derived entries consist of a key for the variable name to fill and two elements of the map associated with the key.
+```
+Exports:
+   variable_name_in_field:
+      expression: character string
+      sample: either sample label or map with sampling options, optional
+```
 ## Example file
 Here is an example input file:
 ```
