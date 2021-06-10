@@ -12,7 +12,7 @@ Collections: 'collection_a'
 ::
 ```
 ## Grid Labels
-The grid label section provides a list of grid definitions that may be referred to in collections. These definitions define the output grid for the collection if user wants the output regridded to a different grid than the native grid the requested field is defined on. Currently this supports Lat-Lon and Cubed-Sphere grids. Each grid has the form of grid_name.option where the grid_name is what is referred to in the collection. Below are examples of each:
+The grid label section provides a list of grid definitions that may be referred to in collections. These definitions define the output grid for the collection if user wants the output regridded to a different grid than the native grid the requested field is defined on. Currently this supports Lat-Lon and Cubed-Sphere grids. Each grid has the form of grid_name.option where the grid_name is what is referred to in the collection. Here is an example Lat-Lon definitions. The user specifies the longitudinal (IM_WORLD) size, the latitudinal (JM_WORLD) size, the pole (options PC or PE for pole edge and pole center), and the dateline options (DE or DC for dateline edge and dateline center).
 ```
 PC96x49-DC.GRID_TYPE: LatLon
 PC96x49-DC.IM_WORLD: 96
