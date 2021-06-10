@@ -21,4 +21,24 @@ PC96x49-DC.POLE: PC
 PC96x49-DC.DATELINE: DC
 PC96x49-DC.LM: 72
 ```
+Here is an example Cubed-Sphere grid:
+
 ## Collections
+```
+coll_name.template:
+coll_name.archive:
+coll_name.format:
+coll_name.frequency:
+coll_name.duration:
+coll_name.grid_label:
+coll_name.vscale:
+coll_name.vunit:
+coll_name.vvars:
+coll_name.levels:
+coll_name.ref_time:
+coll_name.end_date:
+coll_name.end_time:
+coll_name.regrid_name:
+coll_name.regrid_exch:
+coll_name.fields:
+```
