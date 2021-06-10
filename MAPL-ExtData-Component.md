@@ -17,7 +17,7 @@ the user can specify other information such as how frequently to update the data
 disk and how the data is organized. This update could be at every step, just once when starting the model run, or at a particular
 time each days. It also allows tremendous flexibility as to how the user chooses to organize the data files. MAPL_ExtDataGridCompMod also allows data to be shifted, scaled, and control what method is used to regrid the file to the application grid.
 
-#ExtData Resource File
+# ExtData Resource File
 The ExtData resource file can have 2 types of entries, a Primary Export section and a Derived Export section.The file itself is processed sequentially so that it can have any number of Primary, Derived. Each of these sections is a list of single line entries. Each entry describes how to supply a variable of a given name with data. The tables currently use %% instead of the standard :: identifiers because of an odd behaviour in ESMF.
 The first table the user can define is a PrimaryExports table. Below is an example of a PrimaryExport table. This may have as many entries as the user desires. Note that only the last entry in a line is optional.
 ```
