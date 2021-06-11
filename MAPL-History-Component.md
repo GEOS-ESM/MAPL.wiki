@@ -2,11 +2,11 @@
 The History component in the MAPL library is one of several specialized components provided by the library. History exists to write diagnostic data from the export state of a gridded component in a MAPL hierarchy. **Note, History does not handle the checkpointing of the component states for subsequent use as restarts. That is a separate code from History.** The History resource file consists of "collections" which define a group of variables and the components they can be found in that are output with identical parameters.
 
 # Input file specification
-The History resource file uses the ESMF config format. The structure is built around the concept of a collection, where a collection is a set of fields that will be written to a common file stream and processed for output with the same options. The basic History resource file consists of three sections and some option keywords that apply to the output as a whole. Note that files created will be named with the EXPID+collection_name+collection_template. The following describes the options for the resource file.
+The History resource file uses the ESMF config format. The structure is built around the concept of a collection, where a collection is a set of fields that will be written to a common file stream and processed for output with the same options. The basic History resource file consists of three sections and some option keywords that apply to the output as a whole. **Note that files created will be named with the EXPID+collection_name+collection_template.** The following describes the options for the resource file.
 ## Global Options
 The following are global options that may be set in the resource file:
 ```
-EXPID: experiment id, the files created consist of the EXPID
+EXPID: experiment id
 FileOrder: optional, sets the order of the variables in the collection in the netcdf file to alphabetical (default) and makes sure any variables that part of the metadata like lons or lats go first. If you don't want this for some reason set to "add_order" which will just put them in the order they get added to the netcdf file.
 ```
 ## Collection List
