@@ -1,9 +1,14 @@
 # Overview
-The History component in the MAPL library is one of several specialized components provided by the library. History exists to write diagnostic data from the export state of a gridded component in a MAPL hierarchy. **Note, History does not handle the checkpointing of the component states for subsequent use as restarts. That is a separate code from History.**
+The History component in the MAPL library is one of several specialized components provided by the library. History exists to write diagnostic data from the export state of a gridded component in a MAPL hierarchy. **Note, History does not handle the checkpointing of the component states for subsequent use as restarts. That is a separate code from History.** The History resource file consists of "collections" which define a group of variables and the components they can be found in that are output with identical parameters.
 
 # Input file specification
-The History resource file uses the ESMF config format. The structure is built around the concept of a collection, where a collection is a set of fields that will be written to a common file stream and processed for output with the same options. The basic History resource file consists of three sections and some option keywords that apply to the output as a whole.
-
+The History resource file uses the ESMF config format. The structure is built around the concept of a collection, where a collection is a set of fields that will be written to a common file stream and processed for output with the same options. The basic History resource file consists of three sections and some option keywords that apply to the output as a whole. Note that files created will be named with the EXPID+collection_name+collection_template. The following describes the options for the resource file.
+## Global Options
+The following are global options that may be set in the resource file:
+```
+EXPID: experiment id, the files created consist of the EXPID
+FileOrder: optional, sets the order of the variables in the collection in the netcdf file to alphabetical (default) and makes sure any variables that part of the metadata like lons or lats go first. If you don't want this for some reason set to "add_order" which will just put them in the order they get added to the netcdf file.
+ 
 ## Collection List
 The collection list specifies which collections to write. Even if the collection is defined in the rc file, unless it is here, it will not be written. The collection list is specified as follows:
 ```
@@ -25,20 +30,28 @@ Here is an example Cubed-Sphere grid:
 
 ## Collections
 ```
-coll_name.template:
-coll_name.archive:
-coll_name.format:
-coll_name.frequency:
-coll_name.duration:
-coll_name.grid_label:
+coll_name.template: grads style template that defineds time characterstics of the output file, e.g. %y4%m2%d2_%h2%n2z.nc4
+coll_name.format: output file format, 'flat' binary or 'CFIO' netcdf, optional, default 'flat'
+coll_name.frequency: time interval in HHMMSS format, frequency collection will be written
+coll_name.duration: time interval in HHMMSS format, define how long to write to the current file before creating a new file, by default duration is the freuqency for only one time will be written to each file
+coll_name.grid_label: grid definition to use for the output regridding
 coll_name.vscale:
 coll_name.vunit:
 coll_name.vvars:
 coll_name.levels:
-coll_name.ref_time:
-coll_name.end_date:
-coll_name.end_time:
+coll_name.ref_time: time in HHMMSS format, optional, reference time used in conjunction with ref_date and frequency to determine when to write, optional, default 000000
+coll_name.ref_date: date in YYYYMMDD format, optional, reference date used in conjunction with ref_time and frequency to determine when to write, optional, defaults to the date of the application clock
+coll_name.end_date: date in YYYYMMDD format, optional, turns off collection at this date, by default no end date
+coll_name.end_time: time in HHMMSS format, optional, turns off collection at this time, by default no end time
 coll_name.regrid_name:
 coll_name.regrid_exch:
 coll_name.fields:
+coll_name.monthly:
+coll_name.splitField:
+coll_name.UseRegex:
+coll_name.nbit: bit shaving, integer, optional, if not present, no bit shaving, otherwise integer, retain that many bits of the mantissa, useful for better compression
+coll_name.deflate: netcdf compression level, default 0, can be 0-9
+coll_name.chunksize: netcdf chunking, by default the chunksizes will match the dimension, 
+coll_name.conservative: use conservative regridding, default 0, 0 - bilinear, 1 - conservative
 ```
+
