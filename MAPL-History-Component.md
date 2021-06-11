@@ -32,6 +32,7 @@ Here is an example Cubed-Sphere grid:
 ```
 coll_name.template: grads style template that defineds time characterstics of the output file, e.g. %y4%m2%d2_%h2%n2z.nc4
 coll_name.format: output file format, 'flat' binary or 'CFIO' netcdf, optional, default 'flat'
+coll_name.mode: controls time output, whether to time average or write instantaneous values. Options 'instantaneous' (default) or 'time-averaged'
 coll_name.frequency: time interval in HHMMSS format, frequency collection will be written
 coll_name.duration: time interval in HHMMSS format, define how long to write to the current file before creating a new file, by default duration is the freuqency for only one time will be written to each file
 coll_name.grid_label: grid definition to use for the output regridding
@@ -45,7 +46,7 @@ coll_name.end_date: date in YYYYMMDD format, optional, turns off collection at t
 coll_name.end_time: time in HHMMSS format, optional, turns off collection at this time, by default no end time
 coll_name.regrid_name:
 coll_name.regrid_exch:
-coll_name.fields:
+coll_name.fields: Definition of the fields that make up the collection, described later
 coll_name.monthly:
 coll_name.splitField:
 coll_name.UseRegex:
@@ -54,4 +55,15 @@ coll_name.deflate: netcdf compression level, default 0, can be 0-9
 coll_name.chunksize: netcdf chunking, by default the chunksizes will match the dimension, 
 coll_name.conservative: use conservative regridding, default 0, 0 - bilinear, 1 - conservative
 ```
+The fields entry is described in more detail here as it has several options. The entry can consist of multiple lines, each of which may have two to four entries. For example:
+```
+  geosgcm_prog.fields:    'PHIS'     , 'AGCM'         ,
+                          'SLP'      , 'DYN'          ,
+                          'U;V'      , 'DYN'          ,
+                          'ZLE'      , 'DYN'          , 'H'   ,
+                          'OMEGA'    , 'DYN'          ,
+                          'Q'        , 'MOIST'        , 'QV'  ,      
+                          ::
+```
 
+# Tips for History
