@@ -65,6 +65,10 @@ The fields entry is described in more detail here as it has several options. The
                           'Q'        , 'MOIST'        , 'QV'  ,      
                           ::
 ```
-
+Each line consists of the follow:
+* name the variable in the gridded component
+* name of component the variable may be found in
+* optional alias to use in the output file
+* 
 # Tips for History
-* Unless you are interpolating to a set of levels, you can not mix variables that are defined on the center and edge in the vertical in a collection as only vertical coordinate may be defined in the output. If you want to output both center and edge variables on the native levels, you must write two collections.
+* Unless you are interpolating to a set of levels, you can not mix variables that are defined on the center and edge in the vertical in a collection as only one vertical coordinate may be defined in the output. If you want to output both center and edge variables on the native levels, you must write two collections.
