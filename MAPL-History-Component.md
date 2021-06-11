@@ -8,7 +8,7 @@ The following are global options that may be set in the resource file:
 ```
 EXPID: experiment id, the files created consist of the EXPID
 FileOrder: optional, sets the order of the variables in the collection in the netcdf file to alphabetical (default) and makes sure any variables that part of the metadata like lons or lats go first. If you don't want this for some reason set to "add_order" which will just put them in the order they get added to the netcdf file.
- 
+```
 ## Collection List
 The collection list specifies which collections to write. Even if the collection is defined in the rc file, unless it is here, it will not be written. The collection list is specified as follows:
 ```
