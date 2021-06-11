@@ -66,9 +66,12 @@ The fields entry is described in more detail here as it has several options. The
                           ::
 ```
 Each line consists of the follow:
-* name the variable in the gridded component
+* short_name of the variable in the gridded component
 * name of component the variable may be found in
-* optional alias to use in the output file
-* 
+* optional name to use in the output file in place of the short_name
+* optional modification to the coupler if time averaging. By default the coupler time averaged over the iterval, set to 'MIN' or 'MAX' if you want the minimum or maximum in the interval.
+Note that in the example above the entry with U;V. This denotes that the two variables separated by the ; represent a vector pair and if regridded to a new should should be handled accordingly.
+# Expression in History
+# Output variables in Bundles
 # Tips for History
 * Unless you are interpolating to a set of levels, you can not mix variables that are defined on the center and edge in the vertical in a collection as only one vertical coordinate may be defined in the output. If you want to output both center and edge variables on the native levels, you must write two collections.
