@@ -52,7 +52,7 @@ coll_name.splitField:
 coll_name.UseRegex:
 coll_name.nbit: bit shaving, integer, optional, if not present, no bit shaving, otherwise integer, retain that many bits of the mantissa, useful for better compression
 coll_name.deflate: netcdf compression level, default 0, can be 0-9
-coll_name.chunksize: netcdf chunking, by default the chunksizes will match the dimension, 
+coll_name.chunksize: netcdf chunking, by default the chunksizes will match the dimension, otherwise must be a list of comma separated numbers that match the number of dimensions in the output file. For example, suppose you are outputting on a 180x90 lat-lon grid, an there are 3D variables in the file, the file will have 4 dimensions, lon,lat,lev,time so you could say 90,45,1,1
 coll_name.conservative: use conservative regridding, default 0, 0 - bilinear, 1 - conservative
 ```
 The fields entry is described in more detail here as it has several options. The entry can consist of multiple lines, each of which may have two to four entries. For example:
