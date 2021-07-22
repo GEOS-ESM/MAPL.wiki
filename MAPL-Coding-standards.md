@@ -132,7 +132,7 @@ Use "[ ... ]"  instead of "(/ ... /)".   Saves characters and is much easier to 
 
 ## Error handling
 
-If a procedure has any error conditions, it should be a subroutine rather than a function.
+If a procedure has any error conditions, it should be a subroutine rather than a function.  There are notable exceptions however.  If a procedures is best expressed as a function, but requires error handling, discuss with the development team. 
 
 Structure constructors (which are implemented as functions) must not have any error conditions.   This is especially important in the context of polymorphism where implicit allocation on the client side (which then fails) results in missing the return code. 
 
