@@ -70,6 +70,12 @@ Of course if you only want one thread to do the I/O, you should instead use eith
 
 Unless you are certain that a given layer is threadsafe itself, you should surround calls with OpenMP critical sections as described above for I/O.   Ideally someone should fix said layer and then remove the critical section.    Best practice is to comment the reason for the critical section so later developers can check to see if it is no longer necessary.
 
-Notable layers which are currently not thread safe:   pFlogger (does I/o),  and timers (use global counters, at least sometimes).   Future improvements are expected to extend pFlogger and MAPL_Profiler to be thread aware.
+Notable layers which are currently not thread safe:
+
+1. pFlogger (output on shared files/units)
+2. Timers (use global counters sometimes)
+3. MAPL and ESMF GetResource on the universal (shared) config.
+
+Future improvements are expected to extend pFlogger and MAPL_Profiler to be thread safe and hopefully even thread-aware.   However, the universal config will likely remain a shared resource.    Best practice is to limit access to the initialize phase and surround in a critical section.   Setting values into a config may require an openmp barrier depending on subsequent use.
 
 
