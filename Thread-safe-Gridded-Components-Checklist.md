@@ -79,3 +79,11 @@ Notable layers which are currently not thread safe:
 Future improvements are expected to extend pFlogger and MAPL_Profiler to be thread safe and hopefully even thread-aware.   However, the universal config will likely remain a shared resource.    Best practice is to limit access to the initialize phase and surround in a critical section.   Setting values into a config may require an openmp barrier depending on subsequent use.
 
 
+## Fortran features that cannot be used within a parallel region
+
+OpenMP and Fortran evolve separately as standards.   A consequence of this is that OpenMP is generally somewhat behind the Fortran standard in terms of specifying what language features can be used within parallel regions.   
+
+### BLOCK
+
+BLOCK was introduced in F2008 and is not allowed (as of 2021-08-13) within a parallel region.   This feature is not frequently used within GEOS, and any such can readily be replaced with either inline code or changing into a module procedure or an inner procedure.
+
