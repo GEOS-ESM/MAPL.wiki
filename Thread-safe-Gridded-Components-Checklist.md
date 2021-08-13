@@ -1,0 +1,54 @@
+Subtle issues in the implementation of gridded components can cause them to be not thread-safe.   The checklist below should be examined for each gridded component:
+
+## Implicitly shared variables
+
+Thread-safe components must not use any shared variables with the possible exceptions being within `!$omp master` and `!$omp single` sections.   And while OpenMP will generally treat local variables of procedures called from within a parallel region as thread private, it cannot do this with `SAVE`d Fortran variables.
+
+### Explicitly SAVEd variables
+
+These are relatively rare in GEOS, but developers should still verify that their components do not use the SAVE attribute.
+
+### Module variables
+
+Module variables, i.e., variables declared in the specification section of a module, implicitly have the SAVE attribute.   Declaring derived types in the specification is perfectly fine and appropriate.
+
+### Variables with default initialization
+
+Fortran variables that have a default initialization, e.g.,
+```f90
+   integer ::  i = 0
+   logical :: init = .false
+   real, pointer :: q(:,:,:) => null()
+```
+also implicitly have the SAVE attribute.    The use of `null()` to initialize pointers is particularly surprising to some developers, and rather annoying as otherwise pointers start out in an undefined status.
+
+The solution is generally to delete the initialization portion of the variable declaration and instead initialize the variable at the beginning of the executable section of the procedure.  For example:
+```
+   integer ::  i
+   logical :: init
+   real, pointer :: q(:,:,:)
+
+   i = 0
+   init = .false.
+   q => null()
+```
+
+Note that this fix may not be equivalent to the original implementation.   Consider the case above where `init` was being used to ensure that some expensive operation is only performed during the first call to a procedure.   Moving that initialization to the beginning of the execution section will result in such expensive operations being performed on every invocation of that procedure.  (So what is the solution?)
+
+### Variables of derived type that has components with default initialization
+Consider the following snippet:
+```f90
+   type  MyType
+       real, pointer :: q(:,:,:) => null()
+   end type MyType
+   ...
+   type(MyType) :: var1
+   type(MyType), pointer p_var2
+   type(MyType), allocatable :: var3
+```
+Because the derived type `MyType` has a default initialized component (in this case a pointer `q` default initialized to `null()`), variables of that type also have default initialization and implicitly have the SAVE attribute.    This can be very difficult to diagnose as the type definition may be in a different file.
+
+Note that `p_var2` and `var3` in the above snippet do _not_ have the SAVE attribute.   So these provide potential workarounds when the initialization of the type itself cannot/should not be changed.
+
+
+
