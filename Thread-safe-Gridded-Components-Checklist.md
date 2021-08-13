@@ -46,9 +46,30 @@ Consider the following snippet:
    type(MyType), pointer p_var2
    type(MyType), allocatable :: var3
 ```
-Because the derived type `MyType` has a default initialized component (in this case a pointer `q` default initialized to `null()`), variables of that type also have default initialization and implicitly have the SAVE attribute.    This can be very difficult to diagnose as the type definition may be in a different file.
+Because the derived type `MyType` has a default initialized component (in this case a pointer `q` default initialized to `null()`), variables of that type also have default initialization and implicitly have the SAVE attribute.    In particular `var1` above is not thread safe.     This can be very difficult to diagnose as the type definition may be in a different file or even in an external library.
 
-Note that `p_var2` and `var3` in the above snippet do _not_ have the SAVE attribute.   So these provide potential workarounds when the initialization of the type itself cannot/should not be changed.
+Note that `p_var2` and `var3` in the above snippet do _not_ have the SAVE attribute.   So using dynamic allocation provides a potential workaround for cases where a type has a default-initialized component and/or this is unknown.
 
+## External dependencies
+
+
+Another way in which a gridded component can run afoul of thread safety is to make calls into other layers which are not themselves threadsafe. 
+
+### I/O
+The largest concern here is I/O which can call system-level libraries which are not thread safe.     Usually the solution for local I/O is to surround the print/write statements with OpenMP guards such as:
+```f90
+!$omp critical (my_print)
+   print*,...
+!$omp end critical (my_print)
+```
+**Note that it is very important to _name_ critical sections in GEOS to avoid accidental deadlock when critical sections are nested.** 
+
+Of course if you only want one thread to do the I/O, you should instead use either the `single` or `master` directives instead.  (And these do not have names.)
+
+### Other procedures
+
+Unless you are certain that a given layer is threadsafe itself, you should surround calls with OpenMP critical sections as described above for I/O.   Ideally someone should fix said layer and then remove the critical section.    Best practice is to comment the reason for the critical section so later developers can check to see if it is no longer necessary.
+
+Notable layers which are currently not thread safe:   pFlogger (does I/o),  and timers (use global counters, at least sometimes).   Future improvements are expected to extend pFlogger and MAPL_Profiler to be thread aware.
 
 
