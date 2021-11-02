@@ -10,6 +10,7 @@ If both the input and output are lat-lon or tripolar, it can be run on a single 
 * -ny y decomposition to use for the decomposition of the target grid
 * -t date and time to select if the file contains multiple time slices (for example 20000415 210000)
 * -method regridding method options are "bilinear", "conservative", "conservative2", "patch"
+* -vars specify a comma separated (no spaces!) list of variables to regrid that subset of the variables from the input file only
 
 # Grid Names
 The grid name used in ogrid follows the following conventions:
