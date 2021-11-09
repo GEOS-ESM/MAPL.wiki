@@ -73,6 +73,7 @@ Each line consists of the follow:
 Note that in the example above the entry with U;V. This denotes that the two variables separated by the ; represent a vector pair and if regridded to a new should should be handled accordingly.
 # Collection Keyword Descriptions
 * nbits: this performs "bit shaving" and sets 24-nbits of the mantissa for each value output to zero. This helps compression at the loss of some information.
+* frequency: this is the frequency to output the collection in HHMMSS format.
 # Expression in History
 # Output variables in Bundles
 # Tips for History
