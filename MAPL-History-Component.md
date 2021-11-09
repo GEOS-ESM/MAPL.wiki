@@ -71,6 +71,8 @@ Each line consists of the follow:
 * optional name to use in the output file in place of the short_name
 * optional modification to the coupler if time averaging. By default the coupler time averaged over the iterval, set to 'MIN' or 'MAX' if you want the minimum or maximum in the interval.
 Note that in the example above the entry with U;V. This denotes that the two variables separated by the ; represent a vector pair and if regridded to a new should should be handled accordingly.
+# Collection Keyword Descriptions
+* nbits: this performs "bit shaving" and sets 24-nbits of the mantissa for each value output to zero. This helps compression at the loss of some information.
 # Expression in History
 # Output variables in Bundles
 # Tips for History
