@@ -7,7 +7,8 @@ grid_identifier.option2
 .
 .
 ```
-The grid_identifier is a unique name that is passed as part of the factory interface. The factory searches for entries that are proceeded by the grid_identifier. Then there is a "." that separates the grid identifier from the keywords that are specific to each grid factory. Note each grid factory should have a GRID_TYPE keyword so that the correct grid factory can be invoked if using the MAPL_GridManager to manage multiple grids. The options for each grid factory will be enumerated in the following sections.
+The grid_identifier is a unique name that is passed as part of the factory interface. The factory searches for entries that are proceeded by the grid_identifier. Then there is a "." that separates the grid identifier from the keywords that are specific to each grid factory. Note each grid factory should have a GRID_TYPE keyword so that the correct grid factory can be invoked if using the MAPL_GridManager to manage multiple grids. GRID_TYPE can have the following values: 'LatLon', 'Cubed-Sphere', and 'Tripolar'
+The options for each grid factory will be enumerated in the following sections.
 ## Lat-Lon Grid
 ```
 * GRIDNAME: the name that will be supplied to the ESMF grid creation
@@ -22,5 +23,14 @@ The grid_identifier is a unique name that is passed as part of the factory inter
 * LAT_RANGE: min and max values of centers when defining a regional grid
 ```
 ## Cubed-Sphere
-
+```
+* GRIDNAME: the name that will be supplied to the ESMF grid creation
+* NX: size of the domain decomposition in the i direction
+* NY: size of the domain decomposition in the j direction
+* IM_WORLD: global size of the grid in the i direction
+* JM_WORLD: global size of the grid in the j direction
+* LM: size of the grid in the vertical (note that the ESFM grid is a 2-D, this is simply attached as an attribute for connivence)
+* GRIDSPEC: name of file containing the coordinates of the tripolar grid
+```
+The GRIDSPEC file supported by MAPL is of the following form:
 ## Tripolar
