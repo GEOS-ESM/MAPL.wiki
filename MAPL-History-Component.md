@@ -26,7 +26,7 @@ PC96x49-DC.POLE: PC
 PC96x49-DC.DATELINE: DC
 PC96x49-DC.LM: 72
 ```
-For a complete list of supported grid types and options for each type see the following page:
+For a complete list of supported grid types and options for each type see the following page about creating grids from an ESMF_Config (which what the History.rc file is):
 https://github.com/GEOS-ESM/MAPL/wiki/Creating-Grids-with-MAPL-Grid-Factories
 
 ## Collections
