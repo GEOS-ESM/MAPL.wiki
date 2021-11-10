@@ -77,9 +77,9 @@ Note that in the example above the entry with U;V. This denotes that the two var
 * frequency: this is the frequency to output the collection in HHMMSS format.
 * mode: 'instantaneous' (default) or 'time-averaged', either time average the fields between writes or just output the instantaneous value.
 * conservative: use conservative regridding, default 0, 0 - bilinear, 1 - conservative
-# Expression in History
-# Output variables in Bundles
 # Advanced options
+## Expression in History
+## Output variables in Bundles
 ## Splitting 4-D fields
 ## Outputting monthly data
 # Tips for History
