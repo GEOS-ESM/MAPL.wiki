@@ -79,5 +79,8 @@ Note that in the example above the entry with U;V. This denotes that the two var
 * conservative: use conservative regridding, default 0, 0 - bilinear, 1 - conservative
 # Expression in History
 # Output variables in Bundles
+# Advanced options
+## Splitting 4-D fields
+## Outputting monthly data
 # Tips for History
 * Unless you are interpolating to a set of levels, you can not mix variables that are defined on the center and edge in the vertical in a collection as only one vertical coordinate may be defined in the output. If you want to output both center and edge variables on the native levels, you must write two collections.
