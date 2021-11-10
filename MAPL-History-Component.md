@@ -29,7 +29,7 @@ PC96x49-DC.LM: 72
 For a complete list of supported grid types and options for each type see the following page about creating grids from an ESMF_Config (which what the History.rc file is):
 https://github.com/GEOS-ESM/MAPL/wiki/Creating-Grids-with-MAPL-Grid-Factories
 
-The actual grid to grid transformation is performed using ESFM and we currently support bilinear and first order conservative. For more information see:
+The actual grid to grid transformation is performed using ESMF and we currently support bilinear and first order conservative. For more information see:
 [ESMF Regridding](https://earthsystemmodeling.org/docs/release/latest/ESMF_refdoc/node3.html#SECTION03023000000000000000)
 
 ## Collections
