@@ -75,6 +75,7 @@ Note that in the example above the entry with U;V. This denotes that the two var
 * nbits: this performs "bit shaving" and sets 24-nbits of the mantissa for each value output to zero. This helps compression at the loss of some information.
 * frequency: this is the frequency to output the collection in HHMMSS format.
 * mode: 'instantaneous' (default) or 'time-averaged', either time average the fields between writes or just output the instantaneous value.
+* conservative: use conservative regridding, default 0, 0 - bilinear, 1 - conservative
 # Expression in History
 # Output variables in Bundles
 # Tips for History
