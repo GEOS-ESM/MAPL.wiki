@@ -26,7 +26,8 @@ PC96x49-DC.POLE: PC
 PC96x49-DC.DATELINE: DC
 PC96x49-DC.LM: 72
 ```
-Here is an example Cubed-Sphere grid:
+For a complete list of supported grid types and options for each type see the following page:
+https://github.com/GEOS-ESM/MAPL/wiki/Creating-Grids-with-MAPL-Grid-Factories
 
 ## Collections
 ```
