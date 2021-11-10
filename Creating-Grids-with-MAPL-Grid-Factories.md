@@ -16,5 +16,11 @@ The grid_identifier is a unique name that is passed as part of the factory inter
 * IM_WORLD: global size of the grid in the i direction
 * JM_WORLD: global size of the grid in the j direction
 * LM: size of the grid in the vertical (note that the ESFM grid is a 2-D, this is simply attached as an attribute for connivence)
-* POLE: how to handle the pole, options are 'PE', edge of the grid cell on the pole. 'PC' both the center and edge points are at the pole. 'XY' used for a regional grid
+* POLE: how to handle the pole, options are 'PE', edge of the grid cell on the pole. 'PC' both the center and edge points are at the pole. 'XY' used for a regional grid 
+* DATELINE: how to handle where edge of the grid lies. The options are 'DE' dateline is at the edge of the left-most grid cell, 'DC' dateline is at the center of the left most cell, 'GE' grenwich lies at the edge of the left-most grid cell, 'GC', grenwich lies at center of the left-most grid cell, 'XY' default region grid that is non-periodic in the i-th direction
+* LON_RANGE: min and max values of centers when defining a regional grid
+* LAT_RANGE: min and max values of centers when defining a regional grid
 ```
+## Cubed-Sphere
+
+## Tripolar
