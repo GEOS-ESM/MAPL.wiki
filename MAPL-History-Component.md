@@ -79,10 +79,12 @@ Note that in the example above the entry with U;V. This denotes that the two var
 * conservative: use conservative regridding, default 0, 0 - bilinear, 1 - conservative
 * deflate: defaults to 0, deflation level used in NetCDF
 * frequency: this is the frequency to output the collection in HHMMSS format.
+* levels: list of space separated levels to output. If no vvars option is specified these are the actual level indices in a fortran sense. For example if you specify 1 2 3 this would output the levels indexed by 1,2, and 3 in the undistributed dimension in the underlying fortran array. If vvars is specified then these are the levels that will be interpolated to and output matching the type represented by vvars. For example if ZLE is specified as vvars, for levels you could specify something like this 10 20 50 100 1000 which would be the heights in meters you want output.
 * mode: 'instantaneous' (default) or 'time-averaged', either time average the fields between writes or just output the instantaneous value.
 * nbits: this performs "bit shaving" and sets 24-nbits of the mantissa for each value output to zero. This helps compression at the loss of some information
 
 # Advanced options
+## Vertical regridding
 ## Expression in History
 ## Output variables in Bundles
 ## Splitting 4-D fields
