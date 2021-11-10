@@ -10,6 +10,7 @@ grid_identifier.option2
 The grid_identifier is a unique name that is passed as part of the factory interface. The factory searches for entries that are proceeded by the grid_identifier. Then there is a "." that separates the grid identifier from the keywords that are specific to each grid factory. Note each grid factory should have a GRID_TYPE keyword so that the correct grid factory can be invoked if using the MAPL_GridManager to manage multiple grids. GRID_TYPE can have the following values: 'LatLon', 'Cubed-Sphere', and 'Tripolar'
 The options for each grid factory will be enumerated in the following sections.
 ## Lat-Lon Grid
+Note that the Lat-Lon grid factory supports both global grids which span the full 360 degrees in longitude (periodic in this direction) and the full latitude from -90 to 90. In addition the user can create regional lat-lon grids with the LON_RANGE and LAT_RANGE keywords.
 ```
 * GRIDNAME: the name that will be supplied to the ESMF grid creation
 * NX: size of the domain decomposition in the i direction
