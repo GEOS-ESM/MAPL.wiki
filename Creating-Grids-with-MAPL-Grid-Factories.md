@@ -22,7 +22,7 @@ The options for each grid factory will be enumerated in the following sections.
 * LON_RANGE: min and max values of centers when defining a regional grid
 * LAT_RANGE: min and max values of centers when defining a regional grid
 ```
-## Cubed-Sphere
+## Tripolar
 ```
 * GRIDNAME: the name that will be supplied to the ESMF grid creation
 * NX: size of the domain decomposition in the i direction
@@ -33,4 +33,14 @@ The options for each grid factory will be enumerated in the following sections.
 * GRIDSPEC: name of file containing the coordinates of the tripolar grid
 ```
 The GRIDSPEC file supported by MAPL is of the following form:
-## Tripolar
+## Cubed-Sphere
+```
+* GRIDNAME: the name that will be supplied to the ESMF grid creation
+* CS_GRID_TYPE: defaults to 0 which is a 6 tile cubed-sphere grid
+* NX: decomposition size in x direction on a SINGLE FACE
+* NY: decomposition size in y direction on a SINGLE FACE
+* LM: see lat-lon and tripolar
+* TARGET_LON: target longitude in degrees if creating a "stretched" cubed-sphere grid
+* TARGET_LAT: target latitude in degrees if creating a "stretched" cubed-sphere grid
+* STRETCH_FACTOR: real number > 1.0 which is stretch factor if creating a "stretched" cubed-sphere grid.  sided
+```
