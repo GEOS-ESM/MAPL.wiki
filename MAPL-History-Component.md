@@ -29,6 +29,9 @@ PC96x49-DC.LM: 72
 For a complete list of supported grid types and options for each type see the following page about creating grids from an ESMF_Config (which what the History.rc file is):
 https://github.com/GEOS-ESM/MAPL/wiki/Creating-Grids-with-MAPL-Grid-Factories
 
+The actual grid to grid transformation is performed using ESFM and we currently support bilinear and first order conservative. For more information see:
+[ESMF Regridding](https://earthsystemmodeling.org/docs/release/latest/ESMF_refdoc/node3.html#SECTION03023000000000000000)
+
 ## Collections
 ```
 coll_name.template: grads style template that defineds time characterstics of the output file, e.g. %y4%m2%d2_%h2%n2z.nc4
@@ -73,10 +76,12 @@ Each line consists of the follow:
 * optional modification to the coupler if time averaging. By default the coupler time averaged over the iterval, set to 'MIN' or 'MAX' if you want the minimum or maximum in the interval.
 Note that in the example above the entry with U;V. This denotes that the two variables separated by the ; represent a vector pair and if regridded to a new should should be handled accordingly.
 # Collection Keyword Descriptions
-* nbits: this performs "bit shaving" and sets 24-nbits of the mantissa for each value output to zero. This helps compression at the loss of some information.
+* conservative: use conservative regridding, default 0, 0 - bilinear, 1 - conservative
+* deflate: defaults to 0, deflation level used in NetCDF
 * frequency: this is the frequency to output the collection in HHMMSS format.
 * mode: 'instantaneous' (default) or 'time-averaged', either time average the fields between writes or just output the instantaneous value.
-* conservative: use conservative regridding, default 0, 0 - bilinear, 1 - conservative
+* nbits: this performs "bit shaving" and sets 24-nbits of the mantissa for each value output to zero. This helps compression at the loss of some information
+
 # Advanced options
 ## Expression in History
 ## Output variables in Bundles
