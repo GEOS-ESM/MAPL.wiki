@@ -15,10 +15,15 @@ Note these were the options originally supported when the code was first written
 * -t date and time to select if the file contains multiple time slices (for example 20000415 210000)
 * -method regridding method options are "bilinear", "conservative", "conservative2", "patch"
 * -vars specify a comma separated (no spaces!) list of variables to regrid that subset of the variables from the input file only
-
+* -tp_in tripolar file for input grid is the input file is on a tripolar gird
+* -tp_out tripolar file for output grid if output grid is tripolar
+* -lon_range from v2.9.0 if the output grid is lat-lon specify make grid region on the lon direction by specify a min and max longitude 
+* -lon_range from v2.9.0 if the output grid is lat-lon specify make grid region on the lat direction by specify a min and max longitude
+* -deflate from v2.3.2 apply compression to the output file values can be 1 to 9 corresponding to the netcdf deflation level 
+* -shave from v2.3 bit shave the output by specifying the number of bits in the mantissa to retain.
 # Grid Names
 The grid name used in ogrid follows the following conventions:
-* For lat-lon grid it will be of the form poleim_worldxjm_world-dateline (i.e. PC360x181-DC) where the pole is either PC or PE (pole centered or pole edge) and dateline is DE,DC,GC,GE (dateline edge, dateline center, Grenwich center, Grenwich edge) and IM_WORLD and JM_WORLD are the size the logitudinal and latitudinal grid decomposition
+* For lat-lon grid it will be of the form poleim_worldxjm_world-dateline (i.e. PC360x181-DC) where the pole is either PC or PE (pole centered or pole edge) and dateline is DE,DC,GC,GE (dateline edge, dateline center, Grenwich center, Grenwich edge) and IM_WORLD and JM_WORLD are the size the logitudinal and latitudinal grid decomposition. Note if you want to use the lat_range and lon_range arguments then specify XY for the pole or dateline option as appropriate.
 * For cubed sphere the name will look like PEcube_sizexcubesize*6-CF (i.e. PE180x1080-CF for a c180 cubed sphere grid)
 * For tripolar it will look like PE720x410-TM, however you must supply an file containing the tripolar grid coordinates in the correct form
 
@@ -26,3 +31,4 @@ The grid name used in ogrid follows the following conventions:
 * The regridding layer we have built on top of ESMF that this code uses assumes the undefined value is that used by MAPL which is 1.0e15 (MAPL_UNDEF constant in the code). Input points that are MAPL_UNDEF do not contribute and any weights involving these points are renormalized. In other words, another undefined value is not supported.
 * If you do want to use more than 6 cores and specify an NX and NY note if going to a cubed-sphere output grid NY must be divisible by six (the cubed is decomposed such that each face has NX*NY/6 points).
 * This code in no way shape or form supports regridding of the vertical coordinate nor will it for the foreseeable future without extensive development of the MAPL library which is currently not being pursued!
+* If using the bit shaving option be careful, this helps with compression but you are throwing away information. If you have fields that varies in the last bits of the mantissa with the same exponent you lose that variation.
