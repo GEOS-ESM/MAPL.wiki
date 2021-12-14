@@ -7,8 +7,8 @@ By default it runs on 6 processors (**so mpirun it with 6 mpi tasks if not adjus
 If both the input and output are lat-lon or tripolar, it can be run on a single processor. In that case you must explicitly pass nx/ny to the program to override the defaults. **Also note if you specify NX and NY,  NX*NY must equals the number of cores used in the mpirun command.** The minimum arguments are -i, -o, -ogrid
 # Command line options
 Note these were the options originally supported when the code was first written. Additional options have been added or potentially enhanced and the version they were made available will be noted.
-* -i input file (at v2.11.0 and above you can give a list of command separate files (no spaces!) to regrid. These should all be on the same grid)
-* -o output file (at v2.11.0 and above if specifying multiple input files then correspondingly specify multiple output files)
+* -i input file (at **v2.11.0** and above you can give a list of command separate files (no spaces!) to regrid. These should all be on the same grid)
+* -o output file (at **v2.11.0** and above if specifying multiple input files then correspondingly specify multiple output files)
 * -ogrid encoding of the output grid name, see section on grid names
 * -nx x decomposition to use for the decomposition of the target grid
 * -ny y decomposition to use for the decomposition of the target grid
@@ -17,10 +17,11 @@ Note these were the options originally supported when the code was first written
 * -vars specify a comma separated (no spaces!) list of variables to regrid that subset of the variables from the input file only
 * -tp_in tripolar file for input grid is the input file is on a tripolar gird
 * -tp_out tripolar file for output grid if output grid is tripolar
-* -lon_range from v2.9.0 if the output grid is lat-lon specify make grid region on the lon direction by specify a min and max longitude 
-* -lon_range from v2.9.0 if the output grid is lat-lon specify make grid region on the lat direction by specify a min and max longitude
-* -deflate from v2.3.2 apply compression to the output file values can be 1 to 9 corresponding to the netcdf deflation level 
-* -shave from v2.3 bit shave the output by specifying the number of bits in the mantissa to retain.
+* -lon_range from **v2.9.0** if the output grid is lat-lon specify make grid region on the lon direction by specify a min and max longitude 
+* -lon_range from **v2.9.0** if the output grid is lat-lon specify make grid region on the lat direction by specify a min and max longitude
+* -deflate from **v2.3.2** apply compression to the output file values can be 1 to 9 corresponding to the netcdf deflation level. Default is not compression.
+* -shave from **v2.3** bit shave the output by specifying the number of bits in the mantissa to retain. Default no bit shaving
+
 # Grid Names
 The grid name used in ogrid follows the following conventions:
 * For lat-lon grid it will be of the form poleim_worldxjm_world-dateline (i.e. PC360x181-DC) where the pole is either PC or PE (pole centered or pole edge) and dateline is DE,DC,GC,GE (dateline edge, dateline center, Grenwich center, Grenwich edge) and IM_WORLD and JM_WORLD are the size the logitudinal and latitudinal grid decomposition. Note if you want to use the lat_range and lon_range arguments then specify XY for the pole or dateline option as appropriate.
