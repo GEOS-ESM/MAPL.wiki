@@ -20,7 +20,7 @@ Note options have been added as the program has grown beyond the initial command
 * -lon_range from **v2.9.0** if the output grid is lat-lon specify make grid region on the lon direction by specify a min and max longitude 
 * -lon_range from **v2.9.0** if the output grid is lat-lon specify make grid region on the lat direction by specify a min and max longitude
 * -deflate from **v2.3.2** apply compression to the output file values can be 1 to 9 corresponding to the netcdf deflation level. Default is not compression.
-* -shave from **v2.3.2** bit shave the output by specifying the number of bits in the mantissa to retain. Default no bit shaving
+* -shave from **v2.3.2** bit shave the output by specifying the number of bits in the mantissa to retain (a floating point single precision number has 23 bits). Default no bit shaving
 
 # Grid Names
 The grid name used in ogrid follows the following conventions:
