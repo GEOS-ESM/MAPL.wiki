@@ -17,14 +17,14 @@ Note options have been added as the program has grown beyond the initial command
 * -vars specify a comma separated (no spaces!) list of variables to regrid that subset of the variables from the input file only
 * -tp_in tripolar file for input grid is the input file is on a tripolar gird
 * -tp_out tripolar file for output grid if output grid is tripolar
-* -lon_range from **v2.9.0** if the output grid is lat-lon specify make grid region on the lon direction by specify a min and max longitude 
-* -lon_range from **v2.9.0** if the output grid is lat-lon specify make grid region on the lat direction by specify a min and max longitude
+* -lon_range from **v2.9.0** if the output grid is lat-lon specify make grid region on the lon direction by specifying a comma separate (no space!) min and max longitude in degrees
+* -lon_range from **v2.9.0** if the output grid is lat-lon specify make grid region on the lat direction by specifying a comma separated min and max longitude in degrees
 * -deflate from **v2.3.2** apply compression to the output file values can be 1 to 9 corresponding to the netcdf deflation level. Default is not compression.
 * -shave from **v2.3.2** bit shave the output by specifying the number of bits in the mantissa to retain (a floating point single precision number has 23 bits). Default no bit shaving
 
 # Grid Names
 The grid name used in ogrid follows the following conventions:
-* For lat-lon grid it will be of the form poleim_worldxjm_world-dateline (i.e. PC360x181-DC) where the pole is either PC or PE (pole centered or pole edge) and dateline is DE,DC,GC,GE (dateline edge, dateline center, Grenwich center, Grenwich edge) and IM_WORLD and JM_WORLD are the size the logitudinal and latitudinal grid decomposition. Note if you want to use the lat_range and lon_range arguments then specify XY for the pole or dateline option as appropriate.
+* For lat-lon grid it will be of the form PLEim_worldxjm_world-DATELINE (i.e. PC360x181-DC). In the case of a global lat-lon grid pole is either PC or PE (pole centered or pole edge) and dateline is DE,DC,GC,GE (dateline edge, dateline center, Grenwich center, Grenwich edge). IM_WORLD and JM_WORLD are the number of grid points in the lon and lat direction. From v2.9.0 onward a region lat-lon grid can be specified with the -lat_range and -lon_range option. Note you can specify 1 of these or both. Which every one you specify set the POLE or DATELINE (or both!) to XY. So a if you want a 180x90 regional grid from 0 to 90 in longitude and -30 to 30 in latitude use these arguments -lat_range -30,30 -lon_range 0,90 -ogrid XY180x90XY
 * For cubed sphere the name will look like PEcube_sizexcubesize*6-CF (i.e. PE180x1080-CF for a c180 cubed sphere grid)
 * For tripolar it will look like PE720x410-TM, however you must supply an file containing the tripolar grid coordinates in the correct form
 
