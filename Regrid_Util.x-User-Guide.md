@@ -17,7 +17,7 @@ If both the input and output are lat-lon or tripolar, it can be run on a single 
 
 # Grid Names
 The grid name used in ogrid follows the following conventions:
-* For lat-lon grid it will be of the form poleim_worldxjm_world-dateline (i.e. PC360x181-DC) where the pole is either PC or PE and dateline is DE or DC 
+* For lat-lon grid it will be of the form poleim_worldxjm_world-dateline (i.e. PC360x181-DC) where the pole is either PC or PE (pole centered or pole edge) and dateline is DE,DC,GC,GE (dateline edge, dateline center, Grenwich center, Grenwich edge) and IM_WORLD and JM_WORLD are the size the logitudinal and latitudinal grid decomposition
 * For cubed sphere the name will look like PEcube_sizexcubesize*6-CF (i.e. PE180x1080-CF for a c180 cubed sphere grid)
 * For tripolar it will look like PE720x410-TM, however you must supply an output file containing the tripolar grid coordinates in the correct form
 
