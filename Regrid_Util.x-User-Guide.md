@@ -6,8 +6,9 @@ Note this should be able to regrid a file produced by the History component and 
 By default it runs on 6 processors (**so mpirun it with 6 mpi tasks if not adjust nx and ny as specified later; also note at least at NCCS or NAS this must be run on a compute node**) which is the minimum needed if the input or output is on a cubed-sphere grid.
 If both the input and output are lat-lon or tripolar, it can be run on a single processor. In that case you must explicitly pass nx/ny to the program to override the defaults. **Also note if you specify NX and NY,  NX*NY must equals the number of cores used in the mpirun command.** The minimum arguments are -i, -o, -ogrid
 # Command line options
-* -i input file
-* -o output file
+Note these were the options originally supported when the code was first written. Additional options have been added or potentially enhanced and the version they were made available will be noted.
+* -i input file (at v2.11.0 and above you can give a list of command separate files (no spaces!) to regrid. These should all be on the same grid)
+* -o output file (at v2.11.0 and above if specifying multiple input files then correspondingly specify multiple output files)
 * -ogrid encoding of the output grid name, see section on grid names
 * -nx x decomposition to use for the decomposition of the target grid
 * -ny y decomposition to use for the decomposition of the target grid
