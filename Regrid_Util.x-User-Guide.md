@@ -21,3 +21,5 @@ The grid name used in ogrid follows the following conventions:
 * For cubed sphere the name will look like PEcube_sizexcubesize*6-CF (i.e. PE180x1080-CF for a c180 cubed sphere grid)
 * For tripolar it will look like PE720x410-TM, however you must supply an file containing the tripolar grid coordinates in the correct form
 
+# Other Notes
+* The regridding layer assumes the undefined value is that used by MAPL which is 1.0e15 (MAPL_UNDEF constant in the code). Input points that are MAPL_UNDEF do not contribute and any weights involving these points are renormalized.
