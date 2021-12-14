@@ -1,6 +1,6 @@
 # Overview
 Regrid_Util.x is a utility program built with MAPL. It has the ability to regrid file created by the MAPL IO layer (newCFIO+pFIO) to any lat-lon, cubed-sphere, or a tripolar grid. Behind the scene it uses ESMF to perform the regridding. It is entirely driven by command line options.
-By default it runs on 6 processors (**so mpirun it with 6 mpi tasks if not adjust nx and ny as specified lat**er) which is the minimum needed if the input or output is on a cubed-sphere grid.
+By default it runs on 6 processors (**so mpirun it with 6 mpi tasks if not adjust nx and ny as specified later**) which is the minimum needed if the input or output is on a cubed-sphere grid.
 If both the input and output are lat-lon or tripolar, it can be run on a single processor. In that case you must explicitly pass nx/ny to the program to override the defaults. Also note if you specify NX and NY,  NX*NY MUST EQUAL THE NUMBER OF CORES USED IN THE MPIRUN COMMAND. The minimum arguments are -i, -o, -ogrid
 # Command line options
 * -i input file
