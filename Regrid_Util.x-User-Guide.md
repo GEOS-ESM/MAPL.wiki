@@ -23,4 +23,4 @@ The grid name used in ogrid follows the following conventions:
 
 # Other Notes
 * The regridding layer we have built on top of ESMF that this code uses assumes the undefined value is that used by MAPL which is 1.0e15 (MAPL_UNDEF constant in the code). Input points that are MAPL_UNDEF do not contribute and any weights involving these points are renormalized. In other words, another undefined value is not supported.
-* If you do want to use more than 6 cores and specify an NX and NY note if going to a cubed-sphere output NY must be divisible by six (the cubed is decomposed such that each face has NX*NY/6 points).
+* If you do want to use more than 6 cores and specify an NX and NY note if going to a cubed-sphere output grid NY must be divisible by six (the cubed is decomposed such that each face has NX*NY/6 points).
