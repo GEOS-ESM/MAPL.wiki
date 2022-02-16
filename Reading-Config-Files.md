@@ -21,7 +21,7 @@ call ESMF_ConfigGetAttribute(config,myval,label="mykey",default=11)
 ```
 
 # VIA MAPL_GetResource
-If you are in a gridded component in the GEOS (or another model using MAPL for the hierarchy) each gridded component has an ESMF_Config that is internally stored in the gridded component. Generally if running the GEOSgcm.x this is the AGCM.rc, If you are in a gridded component the component will have an ESMF_GridComp as the first argument in the init/run/finalize. Values from this can be obtained via the MAPL_GetResource wrapper that pulls from the internally stored ESMF_Config. In the code example below I will demonstrate.
+If you are in a gridded component in the GEOS (or another model using MAPL for the hierarchy) each gridded component has an ESMF_Config that is internally stored in the gridded component. Generally if running the GEOSgcm.x this is the AGCM.rc. If you are in a gridded component the component will have an ESMF_GridComp as the first argument in the init/run/finalize. Values from this can be obtained via the MAPL_GetResource wrapper that pulls from the internally stored ESMF_Config. In the code example below I will demonstrate.
 ```
 # First if your component has not already declare an MAPL_MetaComp object
 type(MAPL_MetaComp), pointer :: MAPL
