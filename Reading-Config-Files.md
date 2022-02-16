@@ -20,5 +20,5 @@ call ESMF_ConfigFindLabel(config,"mykey",isPresent=isPresent)
 call ESMF_ConfigGetAttribute(config,myval,label="mykey",default=11)
 ```
 
-#VIA MAPL_GetResource
-
+# VIA MAPL_GetResource
+If you are in a gridded component in the GEOS (or another model using MAPL for the hierachy) each gridded component has an ESMF_Config that is internally stored in the gridded component. Values from this can be obtained via the MAPL_GetResource wrapper that pulls from the internally stored ESMF_Config. In the code example below I will demonstrate.
