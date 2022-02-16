@@ -34,4 +34,4 @@ call MAPL_GetResource(MAPL,myval,"mykey:",default=11)
 
 # Reading tables
 # Other Notes
-If you see code with i90_label, i90_loadfile do not follow that example. That is a very old interface called inpack that became the basis for the ESMF_Config. Do not use in new code.
+If you see code with i90_label, i90_loadfile do not follow that example. That is a very old library called INPAK that became the basis for the ESMF_Config. Do not use in new code.
