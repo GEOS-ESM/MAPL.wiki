@@ -1,7 +1,7 @@
 # Overview
 MAPL currently uses the ESMF config format to specify external RC files to provide input to source code at runtime. There are two ways to access this, one is directly through the ESMF API's the other is the wrappers provided by MAPL to use the config associated with a gridded component (if applicable).
 # VIA ESMF API
-If you want to directly access a config file on disk (let's call it myfile.rc) in any Fortran application using ESMF here is the method. Note that all ESMF calls have an optional return code (rc=) that you can obtain when calling and then checking.
+If you want to directly access a config file on disk (let's call it myfile.rc) in any Fortran application using ESMF here is the method. Note that all ESMF calls have an optional return code (rc=) that you can obtain when calling and then checking. Note that ESFM (and the wrapper) support retrieving integers, reals, and logicals.
 ```
 # must declare a config object
 type(ESMF_Config) :: config
@@ -21,4 +21,17 @@ call ESMF_ConfigGetAttribute(config,myval,label="mykey",default=11)
 ```
 
 # VIA MAPL_GetResource
-If you are in a gridded component in the GEOS (or another model using MAPL for the hierachy) each gridded component has an ESMF_Config that is internally stored in the gridded component. Values from this can be obtained via the MAPL_GetResource wrapper that pulls from the internally stored ESMF_Config. In the code example below I will demonstrate.
+If you are in a gridded component in the GEOS (or another model using MAPL for the hierarchy) each gridded component has an ESMF_Config that is internally stored in the gridded component. If you are in a gridded component the component will have an ESMF_GridComp as the first argument in the init/run/finalize. Values from this can be obtained via the MAPL_GetResource wrapper that pulls from the internally stored ESMF_Config. In the code example below I will demonstrate.
+```
+# First if your component has not already declare an MAPL_MetaComp object
+type(MAPL_MetaComp), pointer :: MAPL
+integer :: myval
+# Now retrieve it from the gridded component passed in which I will assume is named GC
+call MAPL_GetObjectFromGC(GC,MAPL)
+# Now you can get a value like this
+call MAPL_GetResource(MAPL,myval,"mykey:",default=11)
+```
+
+# Reading tables
+# Other Notes
+If you see code with i90_label, i90_loadfile do not follow that example. That is a very old interface called inpack that became the basis for the ESMF_Config. Do not use in new code.
