@@ -12,6 +12,8 @@
   * [Fortran keywords](#fortran-keywords)
   * [Array constructors](#array-constructors)
   * [Error handling](#error-handling)
+  * [Constants](#Constants)
+  * [Macros](#Macros)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
@@ -142,4 +144,10 @@ Structure constructors (which are implemented as functions) must not have any er
 Use  ">", "<", ">=", "<=", "==", and "/="  instead of ".gt.", ".lt.", ".ge.", ".le.", ".eq." and ".neq.".
 
 Side note:  Do not use "==" or "/=" for logical operands.  This is not standard conforming.  Correct code uses ".eqv." and ".neqv.".
+
+## Constants
+Any constants defined in code should be all in caps.
+
+## Macros
+Any preprocessor macros defined in the code should be all in caps.
     
