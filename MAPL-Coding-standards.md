@@ -146,8 +146,8 @@ Use  ">", "<", ">=", "<=", "==", and "/="  instead of ".gt.", ".lt.", ".ge.", ".
 Side note:  Do not use "==" or "/=" for logical operands.  This is not standard conforming.  Correct code uses ".eqv." and ".neqv.".
 
 ## Constants
-Any constants defined in code should be all in caps.
+The names of Fortran parameters (i.e., constants) should be in all-caps.
 
 ## Macros
-Any preprocessor macros defined in the code should be all in caps.
+Any fpp/cpp preprocessor macros defined in the code should be all in all-caps.
     
