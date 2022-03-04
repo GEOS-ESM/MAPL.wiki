@@ -9,3 +9,5 @@ MAPL now includes an logging library known as "FLOGGER"
        level: WARNING
        root_level: DEBUG
 ```
+
+# Handler Description
