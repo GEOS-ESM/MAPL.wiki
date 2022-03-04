@@ -1,5 +1,5 @@
 # Introduction
-MAPL now includes an logging library known as "FLOGGER"
+MAPL now includes an logging library known as "FPLOGGER"
 
 # Example with ExtData
 
