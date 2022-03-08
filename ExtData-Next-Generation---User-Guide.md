@@ -132,3 +132,9 @@ Exports:
   pSO2_OCS:        {collection: /dev/null}
   SU_regionMask:   {collection: mask,              vname: REGION_MASK,    sample: {extrapolation: persist_closet}}
 ```
+
+## Special Cases
+Here I will touch on some "special" cases. 
+
+* Time Invariant Data Collections
+One of those is if you have something like a region mask that does not vary in time. This can be easily
