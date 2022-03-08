@@ -134,8 +134,6 @@ Exports:
 ```
 
 ## Special Cases
-Here I will touch on some "special" cases. 
+Here I will touch on some "special" cases that may not be obvious. 
 
-* Time Invariant Data Collections
-
-One of those is if you have something like a region mask that does not vary in time. This can be easily
+* Time Invariant Data Collections: A scenario is that you have something like a region mask that does not vary in time, so you will have a single file with no tokens in the template and a single time. This can be easily handled by simply setting the extrapolation keyword to persist_closest. You do not need to specify an information like a valid time range or source time. In this trivial case it is smart enough to realize what the valid range is. And by saying setting the interpolation to persist_closet, it will just use the closet value, which is the only value!
