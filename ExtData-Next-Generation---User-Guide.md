@@ -52,11 +52,11 @@ The rules sections consists of a key/value mapping where the key is a label refe
 Samplings:
    sample_label:
       extrapolation: optional, character string
+      source_time: optional, character string
       time_interpolation: optional, logical
       update_reference_time: optional, character string
       update_frequency: optional, character string
-      update_offset: optional, character string 
-      source_time: optional, character string
+      update_offset: optional, character string      
 ```
 
 * extrapolation - how to handle extrapolation outside of dataset, options "none" (default, if no data found that is bounded by the dataset fail), "clim" (treat first or last FULL year of the dataset as a climatology), "persist_closest" (simply persist the closest value if outside of the dataset, obviously this turns off time interpolation)
