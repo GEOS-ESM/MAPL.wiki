@@ -97,3 +97,12 @@ The GNU Fortran compiler (gfortran) does not allow a `RETURN` statement from wit
 !$omp end critical
 ```
 The work around is to move `VERIFY_(STATUS)` to after `!$omp end critical`
+If the block is longer with multiple VERIFY/RC, then do
+
+```
+call first(..., rc=status)
+if (status == _SUCCESS) call second(..., rc=status)
+if (status == _SUCCESS) call third(..., rc=status)
+!$omp end critical
+_VERIFY(status)
+```
