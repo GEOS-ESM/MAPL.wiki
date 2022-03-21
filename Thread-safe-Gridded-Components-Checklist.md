@@ -90,13 +90,15 @@ BLOCK was introduced in F2008 and is not allowed (as of 2021-08-13) within a par
 ### gfortran and RETURN statement from an OpenMP block
 
 The GNU Fortran compiler (gfortran) does not allow a `RETURN` statement from within an OpenMP block. For example, the compiler complains about the implicit return statement in `VERIFY_(STATUS)`
+
 ```
 !$omp critical
    call ESMF_ConfigGetAttribute(CF, DT, Label="RUN_DT:" , RC=STATUS)
    VERIFY_(STATUS)
 !$omp end critical
 ```
-The work around is to move `VERIFY_(STATUS)` to after `!$omp end critical`
+The work around is to move `VERIFY_(STATUS)` to after `!$omp end critical`.
+
 If the block is longer with multiple VERIFY/RC, then do
 
 ```
