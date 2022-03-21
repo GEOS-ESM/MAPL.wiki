@@ -87,3 +87,11 @@ OpenMP and Fortran evolve separately as standards.   A consequence of this is th
 
 BLOCK was introduced in F2008 and is not allowed (as of 2021-08-13) within a parallel region.   This feature is not frequently used within GEOS, and any such can readily be replaced with either inline code or changing into a module procedure or an inner procedure.
 
+###
+The GNU Fortran compiler (gfortran) does not allow a `RETURN` statement from within an OpenMP block. For example, the compiler complains about the implicit return statement in `VERIFY_(STATUS)`
+```
+!$omp critical
+   call ESMF_ConfigGetAttribute(CF, DT, Label="RUN_DT:" , RC=STATUS)
+   VERIFY_(STATUS)
+!$omp end critical
+The work around is to move `VERIFY_(STATUS)` to after `!$omp end critical`
