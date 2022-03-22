@@ -74,3 +74,4 @@ Optional switches:
 ```
 
 # How to Run GEOS with an Output Server on Dedicated Resources
+When setting up an experiment using gcm_setup the script will prompt the users, asking if they want to run with an output server on dedicated resources. By default the answer is yes at C180 and above. There may be times that the defaults are insufficient and the user will need to modify the gcm_run.j script to modify the parameters used for the output server.
