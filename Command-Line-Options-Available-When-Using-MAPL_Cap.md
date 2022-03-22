@@ -1,6 +1,6 @@
 # Overview
 
-Program utilizing MAPL_Cap can use a number of command line options to customize behaviour of the program.
+Program utilizing MAPL_Cap can use a number of command line options to customize behaviour of the program. This includes options such as configuring the output server and turning on the logging from the ESMF layer. A complete list of options is given below. In addition we will discuss how to configure them to run the output server when the default options are insufficient.
 
 # Options
 ```
