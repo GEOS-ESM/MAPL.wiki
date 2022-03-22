@@ -6,9 +6,6 @@ Program utilizing MAPL_Cap can use a number of command line options to customize
 ```
 usage: /home/bmauer/swdev/models/github_10.21.0/GEOSgcm/install/bin/GEOSgcm.x  [--esmf_logtype value] [--cap_rc value] [--npes_model value] [--n_members value] [--use_sub_comm] [--comm_model value] [--prefix value] [--npes_input_server [value#1 value#2 value#3...]] [--npes_output_server [value#1 value#2 value#3...]] [--nodes_input_server [value#1 value#2 value#3...]] [--nodes_output_server [value#1 value#2 value#3...]] [--logging_config value] [--oserver_type value] [--npes_backend_pernode value] [--compress_nodes] [--fast_oclient] [--one_node_output] [--with_io_profiler] [--with_esmf_moab] [--help] [--version]
 
-GEOS AGCM
-
-
 Optional switches:
    --esmf_logtype value, value in: `none,single,multi,multi_on_error`
     default value none
@@ -75,3 +72,5 @@ Optional switches:
    --version, -v
     Print version
 ```
+
+# How to Run GEOS with an Output Server on Dedicated Resources
