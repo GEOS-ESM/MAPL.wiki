@@ -73,7 +73,7 @@ The rules sections consists of a key/value mapping where the key is the name of 
 Exports:
    variable_name_in_field:
       collection: character string
-      vname: character string
+      variable: character string
       linear_transformation: optional, list of 2 real number
       regrid: optional, character string
       sample: either sample label or map with sampling options, optional
@@ -87,7 +87,7 @@ Exports:
 Vector handling - sometimes ExtData might get a pair of fields that represent of vector pair and should be treated as such when regridding for example. This can be specified by specify a rule like this:
 ```
 Exports:
-  U;V: {collection: dataset1, vname: U;V}
+  U;V: {collection: dataset1, variable: U;V}
 ```
 The key is to put the two components in a single rule with the 2 names separated by a semi-colon, likewise with the file_var. These are broken apart during parsing but when regridding both components will be treated as a vector the first variable being treated as the east-west component.
 ## Derived Rules
@@ -118,21 +118,21 @@ Collections:
   mask:              {template: $(AeroCom)/sfc/ARCTAS.region_mask.x540_y361.2008.nc}
 
 Exports:
-  SU_BIOMASS:      {collection: qfed_su,           vname: biomass,        sample: daily_noclim, regrid: CONSERVE, scale: [0., 2.0]}
-  SU_ANTHROL1:     {collection: anthro_non_energy, vname: anthrol1,       sample: daily_noclim, regrid: CONSERVE}
-  SU_ANTHROL2:     {collection: anthro_energy,     vname: sanl2,          sample: daily_noclim, regrid: CONSERVE}
-  SU_SHIPSO2:      {collection: ship_so2,          vname: so2_ship,       sample: daily_noclim, regrid: CONSERVE}
-  SU_SHIPSO4:      {collection: ship_so4,          vname: so4_ship,       sample: daily_noclim, regrid: CONSERVE}
-  SU_AIRCRAFT:     {collection: aircraft_su,       vname: fuel,           sample: daily_noclim, regrid: CONSERVE}
-  SU_DMSO:         {collection: dms_su,            vname: conc,           sample: daily_clim,   regrid: CONSERVE}
-  SU_H2O2:         {collection: mixing_su,         vname: H2O2,           sample: daily_noclim, regrid: CONSERVE}
-  SU_OH:           {collection: mixing_su,         vname: OH,             sample: daily_noclim, regrid: CONSERVE}
-  SU_NO3:          {collection: mixing_su,         vname: NO3,            sample: daily_noclim, regrid: CONSERVE}
+  SU_BIOMASS:      {collection: qfed_su,           variable: biomass,        sample: daily_noclim, regrid: CONSERVE, scale: [0., 2.0]}
+  SU_ANTHROL1:     {collection: anthro_non_energy, variable: anthrol1,       sample: daily_noclim, regrid: CONSERVE}
+  SU_ANTHROL2:     {collection: anthro_energy,     variable: sanl2,          sample: daily_noclim, regrid: CONSERVE}
+  SU_SHIPSO2:      {collection: ship_so2,          variable: so2_ship,       sample: daily_noclim, regrid: CONSERVE}
+  SU_SHIPSO4:      {collection: ship_so4,          variable: so4_ship,       sample: daily_noclim, regrid: CONSERVE}
+  SU_AIRCRAFT:     {collection: aircraft_su,       variable: fuel,           sample: daily_noclim, regrid: CONSERVE}
+  SU_DMSO:         {collection: dms_su,            variable: conc,           sample: daily_clim,   regrid: CONSERVE}
+  SU_H2O2:         {collection: mixing_su,         variable: H2O2,           sample: daily_noclim, regrid: CONSERVE}
+  SU_OH:           {collection: mixing_su,         variable: OH,             sample: daily_noclim, regrid: CONSERVE}
+  SU_NO3:          {collection: mixing_su,         variable: NO3,            sample: daily_noclim, regrid: CONSERVE}
   SU_AVIATION_LTO: {collection: /dev/null,         scale: [0.1, 0.0]}
   SU_AVIATION_CDS: {collection: /dev/null}
   SU_AVIATION_CRS: {collection: /dev/null}
   pSO2_OCS:        {collection: /dev/null}
-  SU_regionMask:   {collection: mask,              vname: REGION_MASK,    sample: {extrapolation: persist_closet}}
+  SU_regionMask:   {collection: mask,              variable: REGION_MASK,    sample: {extrapolation: persist_closet}}
 ```
 
 ## Special Cases
