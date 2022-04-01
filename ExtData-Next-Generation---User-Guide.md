@@ -143,5 +143,17 @@ Here I will touch on some "special" cases that may not be obvious.
 ## Old to New ExtData Conversion Examples
 In this section I will go over common cases for the old ExtData and how you would express this syntactically in the new ExtData.
 
-First lets go over the easy options.
 ### Linear transformations and Regridding
+These are easy. In the old ExtData you might have a primary export entry like this
+```
+PrimaryExports%%
+myvar "m/2" N Y 0 2.0 3.0 filevar my_template
+%%
+```
+In the new syntax you would have this:
+```
+Exports:
+  myvar: {variable: filevar, collection: my_coll, regrid: CONSERVE, scale: [2.0 3.0]}
+```
+
+### How to Expression Refresh Template - Non Climatology
