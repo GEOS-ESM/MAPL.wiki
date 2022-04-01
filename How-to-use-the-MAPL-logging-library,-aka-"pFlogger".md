@@ -29,10 +29,16 @@ handler_name:
 # Loggers
 
 # Example with ExtData
-
+To get debug information from ExtData to standard out add this to the logging.yaml file
 ```
+   console:
+      class: streamhandler
+      formatter: basic
+      unit: OUTPUT_UNIT
+      level: DEBUG
+
    CAP.EXTDATA:
-       handlers: [mpi_shared]
+       handlers: [console]
        level: WARNING
        root_level: DEBUG
 ```
