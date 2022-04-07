@@ -93,7 +93,7 @@ The key is to put the two components in a single rule with the 2 names separated
 ## Derived Rules
 The derived entries consist of a key for the variable name to fill and two elements of the map associated with the key.
 ```
-Exports:
+Derived:
    variable_name_in_field:
       expression: character string
       sample: either sample label or map with sampling options, optional
