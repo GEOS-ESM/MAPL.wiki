@@ -90,8 +90,14 @@ Exports:
   U;V: {collection: dataset1, variable: U;V}
 ```
 The key is to put the two components in a single rule with the 2 names separated by a semi-colon, likewise with the file_var. These are broken apart during parsing but when regridding both components will be treated as a vector the first variable being treated as the east-west component.
+
+
+### Advanced Feature of Exports; Specifying Multiple Rules for a Single Key
+
+
 ## Derived Rules
 The derived entries consist of a key for the variable name to fill and two elements of the map associated with the key. Derived entries are exactly that. They are derived via some expression from variables in the primary entries. Note that the configuration of the application need not actually need the variables in the expression. If the variable is not needed ExtData will add it to the list of primary exports that it must fill. In this case ExtData will add the required variables as extra primary exports and will "borrow" the grid (both the horizontal and verical) from the derived export.
+
 ```
 Derived:
    variable_name_in_field:
