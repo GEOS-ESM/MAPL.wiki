@@ -141,7 +141,7 @@ Collections:
   mask:              {template: $(AeroCom)/sfc/ARCTAS.region_mask.x540_y361.2008.nc}
 
 Exports:
-  SU_BIOMASS:      {collection: qfed_su,           variable: biomass,        sample: daily_noclim, regrid: CONSERVE, scale: [0., 2.0]}
+  SU_BIOMASS:      {collection: qfed_su,           variable: biomass,        sample: daily_noclim, regrid: CONSERVE, linear_transformation: [0., 2.0]}
   SU_ANTHROL1:     {collection: anthro_non_energy, variable: anthrol1,       sample: daily_noclim, regrid: CONSERVE}
   SU_ANTHROL2:     {collection: anthro_energy,     variable: sanl2,          sample: daily_noclim, regrid: CONSERVE}
   SU_SHIPSO2:      {collection: ship_so2,          variable: so2_ship,       sample: daily_noclim, regrid: CONSERVE}
@@ -151,7 +151,7 @@ Exports:
   SU_H2O2:         {collection: mixing_su,         variable: H2O2,           sample: daily_noclim, regrid: CONSERVE}
   SU_OH:           {collection: mixing_su,         variable: OH,             sample: daily_noclim, regrid: CONSERVE}
   SU_NO3:          {collection: mixing_su,         variable: NO3,            sample: daily_noclim, regrid: CONSERVE}
-  SU_AVIATION_LTO: {collection: /dev/null,         scale: [0.1, 0.0]}
+  SU_AVIATION_LTO: {collection: /dev/null,         linear_transformation: [0.1, 0.0]}
   SU_AVIATION_CDS: {collection: /dev/null}
   SU_AVIATION_CRS: {collection: /dev/null}
   pSO2_OCS:        {collection: /dev/null}
