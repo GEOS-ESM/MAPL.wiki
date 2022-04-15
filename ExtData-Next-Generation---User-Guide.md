@@ -93,7 +93,22 @@ The key is to put the two components in a single rule with the 2 names separated
 
 
 ### Advanced Feature of Exports; Specifying Multiple Rules for a Single Key
+Sometimes there may be situation where the user may want to use different Export rules for a variable during different time periods. For example maybe you have real-time data for a period but outside of that you want to use a climatology. Or you just have different datasets for different periods. ExtData allows the user to specify multiple rules for a single item. In this way the user may adjust any or all of the parameters for an Export rule. In order to use this feature the user must do two things. 
 
+1. Identify the time you want each rule to start to be applied
+2. Any collection referenced using this feature must include a valid time range.
+
+To use multiple rules it can be done like so, notice that BC_AIRCRAFT is a normal rule as explained above so in YAML speak the value of the key BC_AIRCRAFT is a mapping, where as the value of the key BC_BIOMASS is a sequence. The values of the sequence are normal are mappings that define the export rule. Noticed though that each export rule has an extra item "starting". This says that starting on this date use that rule in this example between 2014-12-01T12:00 and 2021-11-01T12:00 it will use that first rule, then at 2021-11-01T12:00 it will use the second rule for any time after that. Note in this example we have changed both the collection we are using and the scaling factors.
+```
+  BC_AIRCRAFT:
+    collection: CA2G_BC-em-AIR-anthro_input4MIPs_emissions_CMIP_CEDS-2021-04-21_gn__aviation.x576_y361_z72_t12.%y4.nc4
+    regrid: CONSERVE
+    sample: CA2G_sample_1
+    variable: bc_aviation
+  BC_BIOMASS:
+    - {starting: "2014-12-01T12:00", collection: CA2G_qfed2.emis_bc.006.%y4%m2%d2.nc4, linear_transformation: [0.0, 0.6], regrid: CONSERVE, sample: CA2G_sample_1, variable: biomass}
+    - {starting: "2021-11-01T12:00", collection: CA2G_qfed2.emis_bc.061.%y4%m2%d2.nc4, linear_transformation: [0.0, 0.7], regrid: CONSERVE, sample: CA2G_sample_1, variable: biomass}
+```
 
 ## Derived Rules
 The derived entries consist of a key for the variable name to fill and two elements of the map associated with the key. Derived entries are exactly that. They are derived via some expression from variables in the primary entries. Note that the configuration of the application need not actually need the variables in the expression. If the variable is not needed ExtData will add it to the list of primary exports that it must fill. In this case ExtData will add the required variables as extra primary exports and will "borrow" the grid (both the horizontal and verical) from the derived export.
