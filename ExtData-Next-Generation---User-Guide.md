@@ -118,7 +118,7 @@ Derived:
 The other choice is to define the function to be some arithmetic function of some variables that correspond to Exports. For example you could do this:
 ```
 Derived:
-   VARM1: {function: "MYVAR_1+(MYVAR_2)*2.0}
+   VARM1: {function: "MYVAR_1+(MYVAR_2)*2.0"}
 ```
 For more information about the allowed expressions seeing the MAPL wiki page about the arithmetic expression parser.
 ## Example file
