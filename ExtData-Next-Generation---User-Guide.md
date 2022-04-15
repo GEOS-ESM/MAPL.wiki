@@ -107,7 +107,20 @@ Derived:
 
 The allowed expressions for the derived export fall into two catagories, mask functions, and arbitary functions that use the arithmetic expression parser in MAPL
 ### Mask Functions
+The first kind of functions are masks. Three types are supported, zone masking, region masking, and box masking. The zone masking masks out anything outside of the min/max latitude defined in the function. Box masking allows one to specify a box in lat/lon space and anything outside the box is masked. Finally in a region mask the user says mask the field with another field. It is assumed all the data points in the masking field are integers and the user says anywhere the mask variable is not one of the integers mask out. Examples of all 3 are below. Note that the longitudes and latitudes are expressed in degrees. In all 3 masks it is assumed that both VAR2D and mymask are the names of Exports that are also defined.
+```
+Derived:
+   VARM1: {function: "regionmask(VAR2D,mymask;4,10)"}
+   VARM2: {function: "zonemask(VAR2D,-60.1,60.1)"}
+   VARM3: {function: "boxmask(VAR2D,-60,60,-60,60)"}
+```
 ### Arithmetic Functions
+The other choice is to define the function to be some arithmetic function of some variables that correspond to Exports. For example you could do this:
+```
+Derived:
+   VARM1: {function: "MYVAR_1+(MYVAR_2)*2.0}
+```
+For more information about the allowed expressions seeing the MAPL wiki page about the arithmetic expression parser.
 ## Example file
 Here is an example input file:
 ```
