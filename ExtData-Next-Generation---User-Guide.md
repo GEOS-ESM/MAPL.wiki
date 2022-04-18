@@ -188,6 +188,9 @@ myvar "m/2" N Y 0 2.0 3.0 filevar my_template
 ```
 In the new syntax you would have this:
 ```
+Collections:
+  my_coll:
+     template: my_template
 Exports:
   myvar: {variable: filevar, collection: my_coll, regrid: CONSERVE, scale: [2.0 3.0]}
 ```
