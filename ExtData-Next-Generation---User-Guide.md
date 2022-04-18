@@ -61,7 +61,7 @@ Samplings:
 * time_interpolation - logical, apply time interpolation (default true) or if false, persist last value in the past
 * update_reference_time - Reference time used in conjunction with frequency to determine when the pointer is updated, by default this is the application start time.
 * update_frequency - ISO time duration, the frequency that the pointer will be updated, default is every time ExtData runs
-* update_offset - ISO time duration representing an offset applied to the current time when updating the pointer.
+* update_offset - ISO time duration representing an offset applied to the current time when updating the pointer. Note the offset has NO effect on WHEN the pointer gets updated. This is an offset applied to the current time once it has been decided that it is time to update the pointer.
 * source_time - restrict usage of dataset to this time range specified as "IOS time 1/ISO time 2", if outside of this range use the rules for extrapolation outside of dataset. Example use would be to use a single year from a multiple year dataset as climatology. Obviously this must be a subset of the valid range of data in the file. Another obvious use is to reproduce a forecast (maybe now you have data, but what to simulate the time you did not have it)
 ## Exports
 The rules sections consists of a key/value mapping where the key is the name of the import to be filled (variable_name_in_field) and the value is the list of options for that key.
