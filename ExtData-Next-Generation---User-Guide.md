@@ -219,3 +219,14 @@ Samplings:
   sample_each_step_with_offset:
     update_offset: PT30M
 ```
+#### Turning off Time Interpolation
+In the old ExtData you could turn off time interpolation by prepending the refresh template with an F like so:
+```
+F0
+```
+In the new ExtData you would define a sampling definition like so:
+```
+Samplings:
+  sample_each_step_without_interpolation:
+    time_interpolation: false
+```
