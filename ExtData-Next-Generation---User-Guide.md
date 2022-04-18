@@ -195,7 +195,9 @@ Exports:
 The good news is that your old ExtData rc file had a refresh template of '0' you can just leave the samplings keyword blank in the new ExtData yaml file since that's the default and you don't have to do anything!
 #### Migrating from token based refresh template.
 A lot of old ExtData files have a refresh template that looks like this:
+```
 %y4-%m2-%d2t12:00:00
+```
 What this actually does it to update the pointer one a day at 0z but it will apply a 12 hour offset to the working time used when selecting the correct time from the file and doing time interpolation. In the new ExtData you would specify that behaviour like this via a sampling rule:
 ```
 Samplings:
@@ -206,3 +208,14 @@ Samplings:
 ```
 This accomplishes the same thing. It says, update the pointer every 24 hours relative to 0z. Then apply a 12 hour offset to the working time.
 #### Update Everytime with Offset
+In the CTM you will see this refresh template for some collections:
+```
+0;3000
+```
+This says to update everytime ExtData runs but use a 30 minute positive offset
+To do this in the new ExtData define a sampling definition like so:
+```
+Samplings:
+  sample_each_step_with_offset:
+    update_offset: PT30M
+```
