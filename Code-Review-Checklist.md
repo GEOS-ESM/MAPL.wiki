@@ -1,0 +1,10 @@
+- error handling
+  - [ ] return success at end of procedure
+  - [ ] use of `_RC` macro where appropriate
+- optional variables
+  - [ ] KeywordEnforcer needed for growable list of optional arguments
+- Code quality
+  - [ ] procedure too long
+  - [ ] clear variable names
+  - [ ] too many arguments
+  - [ ] feature envy
