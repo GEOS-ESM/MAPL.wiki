@@ -8,3 +8,8 @@
   - [ ] clear variable names
   - [ ] too many arguments
   - [ ] feature envy
+- Thread safety
+  - [ ] no module variables
+  - [ ] no saved variables
+  - [ ] private state workspace component
+
