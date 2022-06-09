@@ -14,7 +14,8 @@ cmake ../ -DBASEDIR=$BASEDIR/Linux -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PR
 make -j4 install
 ```
 Once you do this, you will have an install directory with libraries and executables created by MAPL.
-
+# Building Outside of NASA HPC systems
+If you are not inside a NASA HPC system, it is more exciting, as you will have to build the dependencies yourself. If you are on a Linux system with a C and Fortran compiler with MPI, you could try build our GMAO baselibs. Assuming you have the compiler/mpi stack, in theory baselibs should build easily. On macOS, it may be a little harder...
 # Dependencies
 
 MAPL 2.0 has the following dependencies:
