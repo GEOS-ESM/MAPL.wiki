@@ -12,8 +12,9 @@ mkdir build
 cd build
 cmake ../ -DBASEDIR=$BASEDIR/Linux -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=../install
 make -j4 install
-``
+```
 Once you do this, you will have an install directory with libraries and executables created by MAPL.
+
 # Dependencies
 
 MAPL 2.0 has the following dependencies:
