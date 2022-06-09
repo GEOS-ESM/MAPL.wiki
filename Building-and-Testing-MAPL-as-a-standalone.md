@@ -1,5 +1,19 @@
 # Introduction
-
+MAPL can be built by itself as long as you have the dependencies. If you are inside the NASA HPC ecosystem on NAS or NCCCS computers it is simple.
+# Building at NAS or NCCS
+If you have an account as NAS or NCCS it is simple to build MAPL since we maintain all the dependencies. There is no need to read beyond this section. You will need "mepo" in your path, ask the SI team if you don't know what that means.
+It is as simple as 
+```
+git clone git@github.com:GEOS-ESM/MAPL.git
+cd MAPL
+mepo clone
+source ESMA_env/g5_modules
+mkdir build
+cd build
+cmake ../ -DBASEDIR=$BASEDIR/Linux -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=../install
+make -j4 install
+``
+Once you do this, you will have an install directory with libraries and executables created by MAPL.
 # Dependencies
 
 MAPL 2.0 has the following dependencies:
