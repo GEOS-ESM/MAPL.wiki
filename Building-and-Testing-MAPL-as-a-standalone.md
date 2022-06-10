@@ -1,7 +1,7 @@
 # Introduction
-MAPL can be built by itself as long as you have the dependencies. If you are inside the NASA HPC ecosystem on NAS or NCCCS computers it is simple.
+MAPL can be built by itself as long as you have the dependencies. If you are inside the NASA HPC ecosystem on NAS or NCCS computer clusters it is really simple.
 # Building at NAS or NCCS
-If you have an account as NAS or NCCS it is simple to build MAPL since we maintain all the dependencies. There is no need to read beyond this section. You will need "mepo" in your path, ask the SI team if you don't know what that means.
+If you have an account as NAS or NCCS it is realy, really simple to build MAPL since we maintain all the dependencies. There is no need to read beyond this section. You will need "mepo" in your path, ask the SI team if you don't know what that means.
 It is as simple as 
 ```
 git clone git@github.com:GEOS-ESM/MAPL.git
@@ -14,11 +14,12 @@ cmake ../ -DBASEDIR=$BASEDIR/Linux -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PR
 make -j4 install
 ```
 Once you do this, you will have an install directory with libraries and executables created by MAPL.
+
 # Building Outside of NASA HPC systems
 If you are not inside a NASA HPC system, it is more exciting, as you will have to build the dependencies yourself. If you are on a Linux system with a C and Fortran compiler with MPI, you could try build our GMAO baselibs. Assuming you have the compiler/mpi stack, in theory baselibs should build easily. On macOS, it may be a little harder...
 # Dependencies
 
-MAPL 2.0 has the following dependencies:
+MAPL has the following dependencies:
 
 * MPI with Fortran interfaces
 * ESMF
@@ -30,8 +31,9 @@ MAPL 2.0 has the following dependencies:
 * FLAP
 * ESMA_cmake
 * ecbuild
-* gFTL         (support for generic programming)
-* gFTL-shared  (common containers)
+* gFTL         (support for generic programming, part of GFE)
+* gFTL-shared  (common containers, part of GFE)
+* YafYAML      (Fortran YAML library, part of GFE)
 
 
 
@@ -47,6 +49,18 @@ Note 1:  The one dependency that could be eliminated here is FLAP.   It is only 
 Note 2:  We are assuming that MPI is available in the desired computing environment and offer no instructions for building and installing MPI.
 
 ## Baselibs All-in-One
+Baselibs can be obtained here:
+https://github.com/GEOS-ESM/ESMA-Baselibs
+In theory if you do have the Fortran compiler and MPI you can build baselibs like so and for the sake of this example I will assume you want to build baselibs v6.2.13 and note that I am assuming it is Intel MPI you are using if you have a different flavour of MPI you will need specify that.
+```
+mkdir ESMA-Baselibs-6.2.13
+cd ESMA-Baselibs-6.2.13
+git clone --recurse-submodules -b v6.2.13 https://github.com/GEOS-ESM/ESMA-Baselibs.git src
+cd src
+make download
+make -j30 install ESMF_COMM=intelmpi BUILD=ESSENTIALS CONFIG_SETUP=ifort_2021.3.0-intelmpi_2021.3.0
+```
+
 
 ### Environment variables
 
