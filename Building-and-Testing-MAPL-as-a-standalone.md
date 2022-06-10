@@ -51,7 +51,20 @@ Note 2:  We are assuming that MPI is available in the desired computing environm
 ## Baselibs All-in-One
 Baselibs can be obtained here:
 https://github.com/GEOS-ESM/ESMA-Baselibs
-In theory if you do have the Fortran compiler and MPI you can build baselibs like so and for the sake of this example I will assume you want to build baselibs v6.2.13 and note that I am assuming it is Intel MPI you are using if you have a different flavour of MPI you will need specify that.
+
+Before building make sure you have these environment variables set for you chosen compilers:
+
+Compilers:
+```script
+$ export FC=...
+$ export CC=...
+$ export CXX=...
+```
+
+Then, be certain that the MPI wrappers (mpif90/mpifort/..., mpicc, mpicxx) are in your path.
+### Building baselibs with GNUmake
+
+In theory if the above is true you can build baselibs like so with GNUmake. For the sake of this example I will assume you want to build baselibs v6.2.13 and note that I am assuming it is Intel MPI you are using if you have a different flavour of MPI you will need specify that. 
 ```
 mkdir ESMA-Baselibs-6.2.13
 cd ESMA-Baselibs-6.2.13
@@ -62,20 +75,9 @@ make -j30 install ESMF_COMM=intelmpi BUILD=ESSENTIALS CONFIG_SETUP=ifort_2021.3.
 ```
 
 
-### Environment variables
+### Building with CMAKE
 
-Set the following environment variables for your chosen compilers:
-
-Compilers:
-```script
-$ export FC=...
-$ export CC=...
-$ export CXX=...
-```
-
-Then, be certain that the MPI wrappers (mpif90/mpifort/..., mpicc, mpicxx) are in your path.
-
-### Configure, build, and test
+In theory someone put here you can build baselibs with CMAKE, but I have not tried that. YMMV
 To build a needed-libraries-only version of Baselibs, you can do the following:
 ```
 $ git clone https://github.com/mathomp4/ESMA-Baselibs-MAPL.git Baselibs
