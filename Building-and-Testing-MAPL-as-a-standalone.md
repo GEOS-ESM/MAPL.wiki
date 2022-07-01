@@ -33,7 +33,7 @@ MAPL has the following dependencies (really the easiest way to get the dependenc
 * FLAP
 * ESMA_cmake
 * ecbuild
-* GFE (Goddard Fortran Ecosystem, omnibus repo for a bunch of Fortran libraries written mostly by Tom Clune)
+* GFE ([Goddard Fortran Ecosystem](https://github.com/Goddard-Fortran-Ecosystem), omnibus repo for a bunch of Fortran libraries written mostly by Tom Clune)
 
 Testing 
 * GFE
