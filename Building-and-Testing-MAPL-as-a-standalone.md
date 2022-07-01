@@ -19,7 +19,7 @@ Once you do this, you will have an install directory with libraries and executab
 If you are not inside a NASA HPC system, it is more exciting, as you will have to build the dependencies yourself. If you are on a Linux system with a C and Fortran compiler with MPI, you could try build our GMAO baselibs. Assuming you have the compiler/mpi stack, in theory baselibs should build easily and that is detailed below. On macOS, you can also build baselibs but it may be a little more exciting. 
 # Dependencies
 
-MAPL has the following dependencies:
+MAPL has the following dependencies (really the easiest way to get the dependencies it to build our Baselibs):
 
 * MPI with Fortran interfaces
 * ESMF
