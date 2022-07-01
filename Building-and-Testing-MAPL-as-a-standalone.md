@@ -1,7 +1,7 @@
 # Introduction
 MAPL can be built by itself as long as you have the dependencies. If you are inside the NASA HPC ecosystem on NAS or NCCS computer clusters it is really simple since the SI Team maintains the dependencies needed.
 # Building at NAS or NCCS
-If you have an account as NAS or NCCS it is **really, really simple** to build MAPL (We promise) since we maintain all the dependencies. There is no need to read beyond this section. You will need "mepo" in your path, ask the SI team if you don't know what that means. 
+If you have an account as NAS or NCCS it is **really, really simple** to build MAPL (we promise) since we maintain all the dependencies. There is no need to read beyond this section. You will need "mepo" in your path, ask the SI team if you don't know what that means. 
 Once you have mepo in your path, it is as simple as this. 
 ```
 git clone git@github.com:GEOS-ESM/MAPL.git
