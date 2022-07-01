@@ -33,18 +33,10 @@ MAPL has the following dependencies (really the easiest way to get the dependenc
 * FLAP
 * ESMA_cmake
 * ecbuild
-* gFTL         (support for generic programming, part of GFE)
-* gFTL-shared  (common containers, part of GFE)
-* YafYAML      (Fortran YAML library, part of GFE)
-
-
-
+* GFE (Goddard Fortran Ecosystem, omnibus repo for a bunch of Fortran libraries written mostly by Tom Clune)
 
 Testing 
-* pFUnit       (Unit testing framework)
-    * fArgParse    (command line processing for testing framework)
-    * gFTL
-    * gFTL-shared
+* GFE
 
 Note 1:  The one dependency that could be eliminated here is FLAP.   It is only used in drivers for MAPL, and not in the unit tests.   We also expect to replace FLAP with fArgParse in the future, which adds no complexity as it is already being used by the testing framework.
 
