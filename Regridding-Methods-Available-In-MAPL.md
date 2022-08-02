@@ -3,7 +3,7 @@ MAPL has a regridding class with underlying ESMF regridding capabilities as a ba
 
 # Using MAPL Regridders in Code
 
-# Specifying Methods in ExtData and History (in MAPL v2.22.0 and greater)
+# Specifying Regridding Methods in ExtData and History (in MAPL v2.22.0 and greater)
 keyword values for regrid_method key in both a History collection and in an ExtData2G entry:
 * BILINEAR - ESMF bilinear
 * CONSERVE - ESMF 1st order conservative
