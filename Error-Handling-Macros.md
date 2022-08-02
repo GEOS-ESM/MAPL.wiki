@@ -88,6 +88,7 @@ When you return from a procedure, if the procedure has an optional rc value you 
 ```
 if (present(rc)) then
    rc = success_value
+   return
 end if
 ```
 The _RC macro just implements the above can be used like so:
