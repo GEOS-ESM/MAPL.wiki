@@ -46,7 +46,7 @@ integer :: status
 
 call foo(...,rc=status)
 ```
-Now you want to check that the status is a good or bad value and generally if the value is "bad" you would want to return rather than continue execution of the program unit. It would be even better if you got message with the status and maybe where you failed. That's what _VERIFY is for. You can just add this after the call to foo:
+Now you want to check that the status is a good or bad value, otherwise what's the point of adding the rc=status argument. Generally if the value is "bad" you would want to return rather than continue execution of the program unit. It would be even better if you got message with the status and maybe where you failed. That's what _VERIFY is for. You can just add this after the call to foo:
 ```
 call foo(...,rc=status)
 _VERIFY(status)
