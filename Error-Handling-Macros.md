@@ -46,13 +46,23 @@ integer :: status
 
 call foo(...,rc=status)
 ```
-Now you want to check that the status is a good or bad value. You can do this:
+Now you want to check that the status is a good or bad value and generally if the value is "bad" you would want to return rather than continue execution of the program unit. It would be even better if you got message with the status and maybe where you failed. That's what _VERIFY is for. You can just add this after the call to foo:
 ```
 call foo(...,rc=status)
 _VERIFY(status)
 ```
 the _VERIFY macro will check that status is the "good" value, if it is execution of the program unit will continue. If the status is anything but the good value the _VERIFY will trigger a premature return from the program unit. Before it exits it will print the status, filename, and line number to standard out. Finally if the program unit itself has an optional rc argument, rc will be set to status.
+
 ## _RC
+We can take the _VERIFY a step further. This is valid Fortran:
+```
+call foo(...,rc=status); _VERIFY(status)
+```
+note that everything is nicely on one line, but wouldn't it be nice if there was a macro so you didn't have to type the rc=status; there is, it is _RC. The code above can be replaced with:
+```
+call foo(...,_RC)
+```
+for even more compact and readable code. We suggest using this.
 
 ## _ASSERT
 
