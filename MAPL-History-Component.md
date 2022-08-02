@@ -76,8 +76,8 @@ Each line consists of the follow:
 * optional modification to the coupler if time averaging. By default the coupler time averaged over the iterval, set to 'MIN' or 'MAX' if you want the minimum or maximum in the interval.
 Note that in the example above the entry with U;V. This denotes that the two variables separated by the ; represent a vector pair and if regridded to a new should should be handled accordingly.
 # Collection Keyword Descriptions
-* regrid_method: available on and after v2.22.0, regrid method to use. The options can be found here [MAPL REGRIDDING METHODS](https://github.com/GEOS-ESM/MAPL/wiki/Regridding-Methods-Available-In-MAPL)
-* conservative: (starting from v2.22.0 new regridding keyword available, consider this depreciated when making new collections) use conservative regridding, default 0, 0 - bilinear, 1 - conservative
+* regrid_method: available on and after v2.22.0, regrid method to use. The options can be found here [MAPL REGRIDDING METHODS](https://github.com/GEOS-ESM/MAPL/wiki/Regridding-Methods-Available-In-MAPL). It is an error to specify both this and the conservative keyword.
+* conservative: (starting from v2.22.0 new regridding keyword available, consider this depreciated when making new collections) use conservative regridding, default 0, 0 - bilinear, 1 - conservative.
 * deflate: defaults to 0, deflation level used in NetCDF
 * frequency: this is the frequency to output the collection in HHMMSS format.
 * levels: list of space separated levels to output.  If no vvars option is specified these are the actual level indices in a fortran sense. For example if you specify 1 2 3 this would output the levels indexed by 1,2, and 3 in the undistributed dimension in the underlying fortran array. If vvars is specified then these are the levels that will be interpolated to and output matching the type represented by vvars. For example if ZLE is specified as vvars, for levels you could specify something like this 10 20 50 100 1000 which would be the heights in meters you want output.
