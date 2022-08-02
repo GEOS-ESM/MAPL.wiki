@@ -5,12 +5,12 @@ MAPL supports regridding methods with underlying ESMF regridding capabilities as
 
 # Specifying Methods in ExtData and History
 keyword values:
-BILINEAR - ESMF bilinear
-CONSERVE - ESMF 1st order conservative
-VOTE -  ESMF custom dynamic regridding options on 1st order conservative regridding to implement method that  provide for “voting” (majority of tiles on exchange grid wins)
-FRACTION - ESMF custom dynamic regridding options on 1st order conservative regridding to implement method that  provide for “fraction” (what fraction of tiles on exchange grid have a specific value)
-CONSERVE_2ND - ESMF 2nd order conservative
-PATCH - ESMF 2nd order bilinear
-CONSERVE_HFLUX - regrid horizontal fluxes in an exact manner for integral grid resolution ratios. 
-BILINEAR_MONOTONIC - ESMF bilinear + custom dynamic mask to ensure they any destination values that are greater than a source value are renormalized to maximum source value. This can
-CONSERVE_MONOTONIC - ESMF 1st order conserve + the above details the same as the BILINEAR_MONOTONIC
+* BILINEAR - ESMF bilinear
+* CONSERVE - ESMF 1st order conservative
+* VOTE -  ESMF custom dynamic regridding options on 1st order conservative regridding to implement method that  provide for “voting” (majority of tiles on exchange grid wins)
+* FRACTION - ESMF custom dynamic regridding options on 1st order conservative regridding to implement method that  provide for “fraction” (what fraction of tiles on exchange grid have a specific value)
+* CONSERVE_2ND - ESMF 2nd order conservative
+* PATCH - ESMF 2nd order bilinear
+* CONSERVE_HFLUX - regrid horizontal fluxes in an exact manner for integral grid resolution ratios. 
+* BILINEAR_MONOTONIC - ESMF bilinear + custom dynamic mask to ensure they any destination values that are greater than a source value are renormalized to maximum source value. This can
+* CONSERVE_MONOTONIC - ESMF 1st order conserve + the above details the same as the BILINEAR_MONOTONIC
