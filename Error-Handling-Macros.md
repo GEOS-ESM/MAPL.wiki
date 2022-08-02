@@ -23,12 +23,12 @@ call foo(...,rc=status)
 if (status /= good_return_value) then
 ! do something here, maybe report where I am to standard out
 ! and return rather than continue execution of this procedure
-end
+end if
 ```
 Note that most MAPL and all ESMF routines have optional return codes. In addition, other libraries also provide these such as MPI to name one. If you had to write code that in every place that would get tedious fast. As a service to uses MAPL defines a slew of macros to automate this boilerplate code and provide different behaviours and more informative error trapping. 
 
 ## Advice
-Error handling is most useful if it is used everywhere in the calling chain. If something throws a fault, but then execution continues because some procedure in the calling tree did not check the return code from one of the procedures it calls, well this is bad. If something threw an error, there was probably a good reason but if not trapped it will probably just lead to some other problem later and will result in more confusion during debugging.
+Error handling is most useful if it is used everywhere in the calling chain. If something throws a fault, but then execution continues because some procedure in the calling tree did not check the return code from one of the procedures it calls, well this is bad. If something threw an error, there was probably a good reason but if not trapped it will probably just lead to some other problem later and will result in more confusion during debugging. The bottom line, if the procedure you are calling has an optional rc code check it! If you are creating a new procedure include a return code if there any any failure conditions that can be trapped!
 
 # Provided Error Macros
 ## Required includes
@@ -81,6 +81,16 @@ _ASSERT(my_conditional,"Provide informative message here")
 _FAIL simply forces the procedure to return with a bad value. It reports the filename and line number to standard out the _FAIL is call on, sets the rc code to the failure value if the rc was passed, and returns.
 
 ## _RETURN
+When you return from a procedure, if the procedure has an optional rc value you want to set to the success value. If someone is checking it. I.E.
+```
+if (present(rc)) then
+   rc = success_value
+end if
+```
+The _RC macro just implements the above can be used like so:
+```
+_RETURN(success_value)
+```
 
 ## _SUCCESS
 
