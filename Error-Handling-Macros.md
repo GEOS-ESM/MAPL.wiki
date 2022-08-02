@@ -88,13 +88,14 @@ When you return from a procedure, if the procedure has an optional rc value you 
 ```
 if (present(rc)) then
    rc = success_value
-   return
 end if
+RETURN
 ```
 The _RC macro just implements the above can be used like so:
 ```
 _RETURN(success_value)
 ```
+Note you can technically _RETURN with any value, not just the success_value. But you want to return and pass a failure, that's what _FAIL is for and what we recommend.
 
 ## _SUCCESS
 _SUCCESS is just a macro that represents the integer constant ESMF_SUCCESS (which itself is just 0). Still good practice to use _SUCCESS rather than 0 in your code. Every procedure that has an optional integer rc return code should end with:
