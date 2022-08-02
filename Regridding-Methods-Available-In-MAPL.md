@@ -1,10 +1,10 @@
 # Introduction
 MAPL supports regridding methods with underlying ESMF regridding capabilities as a base but provides extensions on top of this that can be invoked in a Fortran procedure that uses MAPL. Note all regridding methods respect MAPL_UNDEF and will not include the contributions any source point that is MAPL_UNDEF when computing destination point.
 
-# Using MAPL Regridders in code
+# Using MAPL Regridders in Code
 
 # Specifying Methods in ExtData and History (in MAPL v2.22.0 and greater)
-keyword values for regrid_method in both History collection and in an ExtData2G entry:
+keyword values for regrid_method key in both a History collection and in an ExtData2G entry:
 * BILINEAR - ESMF bilinear
 * CONSERVE - ESMF 1st order conservative
 * VOTE -  ESMF custom dynamic regridding options on 1st order conservative regridding to implement method that  provide for “voting” (majority of tiles on exchange grid wins)
