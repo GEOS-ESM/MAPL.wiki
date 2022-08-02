@@ -25,3 +25,6 @@ if (status /= good_return_value) then
 end
  
 Note that most MAPL and all ESMF routines have optional return codes. In addition, other libraries also provide these such as MPI to name one. If you had to write code that in every place that would get tedious fast.
+
+# Legacy Macros
+In GEOS code outside of MAPL you will probably see macros that end with an underscore and see a variable named IAM defined. These are legacy macros. NEW CODE SHOULD NOT USE THIS AND WE HIGHLY ENCOURAGE THAT IF YOU HAVE EXISTING CODE YOU MAINTAIN CONSIDER USING THE NEW ONES. For historical purposes they will be explained here.
