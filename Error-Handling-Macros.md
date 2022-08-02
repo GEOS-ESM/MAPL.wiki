@@ -78,7 +78,7 @@ _ASSERT(my_conditional,"Provide informative message here")
 ```
 
 ## _FAIL
-_FAIL simply forces the procedure to return. It reports the filename and line number to standard out, sets the rc code to the failure value if the rc was passed, and returns.
+_FAIL simply forces the procedure to return with a bad value. It reports the filename and line number to standard out the _FAIL is call on, sets the rc code to the failure value if the rc was passed, and returns.
 
 ## _RETURN
 
