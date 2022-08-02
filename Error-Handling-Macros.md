@@ -15,7 +15,7 @@ if (present(rc)) then
    rc = good_return_value
 end if
 ```
-and when calling food you would want to do something like this:
+and when calling foo you would want to do something like this:
 ```
 integer :: status
 
