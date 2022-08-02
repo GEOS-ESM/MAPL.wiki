@@ -80,6 +80,8 @@ logical :: my_conditional
 _ASSERT(my_conditional,"Provide informative message here")
 ```
 
+Note that if you want to do `_ASSERT(.FALSE.,"Informative message"), just use `_FAIL("Informative message")` as described below as they are equivalent and `_FAIL()` is more readable.
+
 ## _FAIL
 _FAIL simply forces the procedure to return with a bad value and a message. It reports the filename, line number, and the message to standard out the _FAIL is call on, sets the rc code to the failure value if the rc was passed, and returns.   This construct is most often useful within `SELECT CASE` and `SELECT TYPE` constructs where an additional conditional is unwarranted.   Otherwise, `_ASSERT` can usually be used more effectively.
 For example:
