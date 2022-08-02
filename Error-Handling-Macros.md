@@ -40,7 +40,7 @@ end module
 ```
 
 ## _VERIFY
-_VERIFY handles the case when you have called a subroutine/function (henceforth called the program unit) and included the optional return code like so:
+_VERIFY handles the case when you have called a subroutine/function from some program unit (another subroutine or function) and included the optional return code like so:
 ```
 integer :: status
 
