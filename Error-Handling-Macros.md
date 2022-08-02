@@ -23,7 +23,7 @@ call foo(...,rc=status)
 if (status /= good_return_value) then
 ! do something here
 end
- 
+```
 Note that most MAPL and all ESMF routines have optional return codes. In addition, other libraries also provide these such as MPI to name one. If you had to write code that in every place that would get tedious fast.
 
 # Legacy Macros
