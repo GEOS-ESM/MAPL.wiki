@@ -100,6 +100,7 @@ _SUCCESS is just a macro that represents the integer constant ESMF_SUCCESS (whic
 ```
 _RETURN(_SUCCESS)
 ```
+We merely include this so that if someday everyone decides 0 should not be the "good" value we don't have to change this in a gazillion places.
 
 ## _FAILURE
 
