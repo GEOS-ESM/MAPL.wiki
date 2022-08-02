@@ -81,7 +81,7 @@ _ASSERT(my_conditional,"Provide informative message here")
 ```
 
 ## _FAIL
-_FAIL simply forces the procedure to return with a bad value and a message. It reports the filename, line number, and the message to standard out the _FAIL is call on, sets the rc code to the failure value if the rc was passed, and returns. 
+_FAIL simply forces the procedure to return with a bad value and a message. It reports the filename, line number, and the message to standard out the _FAIL is call on, sets the rc code to the failure value if the rc was passed, and returns.   This construct is most often useful within `SELECT CASE` and `SELECT TYPE` constructs where an additional conditional is unwarranted.   Otherwise, `_ASSERT` can usually be used more effectively.
 For example:
 ```
 if (.true.) then
