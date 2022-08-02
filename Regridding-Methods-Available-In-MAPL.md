@@ -3,8 +3,8 @@ MAPL supports regridding methods with underlying ESMF regridding capabilities as
 
 # Using MAPL Regridders in code
 
-# Specifying Methods in ExtData and History
-keyword values:
+# Specifying Methods in ExtData and History (in MAPL v2.22.0 and greater)
+keyword values for regrid_method in both History collection and in an ExtData2G entry:
 * BILINEAR - ESMF bilinear
 * CONSERVE - ESMF 1st order conservative
 * VOTE -  ESMF custom dynamic regridding options on 1st order conservative regridding to implement method that  provide for “voting” (majority of tiles on exchange grid wins)
