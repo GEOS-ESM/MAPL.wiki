@@ -25,7 +25,7 @@ if (status /= good_return_value) then
 ! and return rather than continue execution of this procedure
 end
 ```
-Note that most MAPL and all ESMF routines have optional return codes. In addition, other libraries also provide these such as MPI to name one. If you had to write code that in every place that would get tedious fast. As a service to uses MAPL defines a slew of macros to automate this boilerplate code and provide different behaviours and more informative error trapping.
+Note that most MAPL and all ESMF routines have optional return codes. In addition, other libraries also provide these such as MPI to name one. If you had to write code that in every place that would get tedious fast. As a service to uses MAPL defines a slew of macros to automate this boilerplate code and provide different behaviours and more informative error trapping. Of course the error handling is most useful if it is used everywhere. If something throws a fault, but then execution continues it just leads to more confusing problems.
 
 # Provided Error Macros
 ## Required includes
