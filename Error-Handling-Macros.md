@@ -40,7 +40,18 @@ end module
 ```
 
 ## _VERIFY
+_VERIFY handles the case when you have called a subroutine/function (henceforth called the program unit) and included the optional return code like so:
+```
+integer :: status
 
+call foo(...,rc=status)
+```
+Now you want to check that the status is a good or bad value. You can do this:
+```
+call foo(...,rc=status)
+_VERIFY(status)
+```
+the _VERIFY macro will check that status is the "good" value, if it is execution of the program unit will continue. If the status is anything but the good value the _VERIFY will trigger a premature return from the program unit. Before it exits it will print the status, filename, and line number to standard out. Finally if the program unit itself has an optional rc argument, rc will be set to status.
 ## _RC
 
 ## _ASSERT
