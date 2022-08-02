@@ -12,5 +12,5 @@ keyword values for regrid_method key in both a History collection and in an ExtD
 * CONSERVE_2ND - ESMF 2nd order conservative
 * PATCH - ESMF 2nd order bilinear
 * CONSERVE_HFLUX - regrid horizontal fluxes in an exact manner for integral grid resolution ratios. 
-* BILINEAR_MONOTONIC - ESMF bilinear + custom dynamic mask to ensure they any destination values that are greater than a source value are renormalized to maximum source value. This normally should never be the case but in the even that all source points are identical there is a change due to the normal imprecision of floating point match that the destination points could be a few machine epsilon greater than the source points. Use this if is unacceptable.
+* BILINEAR_MONOTONIC - ESMF bilinear + custom dynamic mask to ensure they any destination values that are greater than a source value are renormalized to maximum source value. This normally should never be the case but in the event that all source points are identical there is a change due to the normal imprecision of floating point match that the destination points could be a few machine epsilon greater than the source points. Use this if is unacceptable.
 * CONSERVE_MONOTONIC - ESMF 1st order conserve + the above details the same as the BILINEAR_MONOTONIC
