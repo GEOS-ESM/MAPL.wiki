@@ -74,7 +74,7 @@ logical :: my_conditional
 
 ! code does stuff
 ! code sets my_conditional
-_ASSERT(my_conditiona,"Provide informative message here")
+_ASSERT(my_conditional,"Provide informative message here")
 ```
 
 ## _FAIL
