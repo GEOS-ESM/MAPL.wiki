@@ -43,7 +43,7 @@ Note that most MAPL and all ESMF routines have optional return codes. In additio
 What happens though if the scope you are in is the "main" program rather than a subroutine or function. When you check the return code from a call there is nowhere to return to; rather you want to stop execution of your program at this point. MAPL does have something to handle this.
 
 # Legacy Macros
-In GEOS code outside of MAPL you will probably see macros that start, or start and end with an underscore (`VERIFY_,ASSERT_, __RC__` etc) and see a variable named IAM defined. These are legacy macros. 
+In GEOS code outside of MAPL you will probably see macros that start, or start and end with an underscore (`VERIFY_, ASSERT_, __RC__` etc) and see a variable named IAM defined. These are legacy macros. They generally provide similar functionality to what has been described above with one crucial difference. 
 
 **NEW CODE SHOULD NOT USE THESE AND WE HIGHLY ENCOURAGE THAT IF YOU HAVE EXISTING CODE YOU MAINTAIN TO UPDATE TO THE NEW ONES AS THE OLD ONES ARE ERROR PRONE AND LESS INFORMATIVE.** 
 
