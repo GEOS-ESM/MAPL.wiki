@@ -68,7 +68,7 @@ call foo(...,_RC)
 for even more compact and readable code. We suggest using this.
 
 ## _ASSERT
-Sometimes you may have some logical condition you want to check in your procedure, if met just continue but if not met you would want to return, provide a message, and set the return status to the failure value if it was passed. The _ASSERT macro provides this ability. It can be used like so:
+Sometimes you may have some logical condition you want to check in your procedure, if met just continue but if not met you would want to return, report the filename, line number, and a message to standard out, and set the return status to the failure value if it was passed. The _ASSERT macro provides this ability. It can be used like so:
 ```
 logical :: my_conditional
 
@@ -78,6 +78,7 @@ _ASSERT(my_conditional,"Provide informative message here")
 ```
 
 ## _FAIL
+_FAIL simply forces the procedure to return. It reports the filename and line number to standard out, sets the rc code to the failure value if the rc was passed, and returns.
 
 ## _RETURN
 
