@@ -81,7 +81,13 @@ _ASSERT(my_conditional,"Provide informative message here")
 ```
 
 ## _FAIL
-_FAIL simply forces the procedure to return with a bad value. It reports the filename and line number to standard out the _FAIL is call on, sets the rc code to the failure value if the rc was passed, and returns.
+_FAIL simply forces the procedure to return with a bad value and a message. It reports the filename, line number, and the message to standard out the _FAIL is call on, sets the rc code to the failure value if the rc was passed, and returns. 
+For example:
+```
+if (.true.) then
+   _FAIL("Informative Message")
+end if
+```
 
 ## _RETURN
 When you return from a procedure, if the procedure has an optional rc value you want to set to the success value so that if the calling is checking this they get the "success" value. If someone is checking it. I.E.
