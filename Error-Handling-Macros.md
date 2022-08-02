@@ -51,7 +51,7 @@ Now you want to check that the status is a good or bad value, otherwise what's t
 call foo(...,rc=status)
 _VERIFY(status)
 ```
-the _VERIFY macro will check that status is the "good" value, if it is execution of the program unit will continue. If the status is anything but the good value the _VERIFY will trigger a premature return from the program unit. Before it exits it will print the status, filename, and line number to standard out. Finally if the program unit itself has an optional rc argument, rc will be set to status.
+the _VERIFY macro will check that status is the "good" value, if it is execution of the program unit will continue. If the status is anything but the good value the _VERIFY will trigger a premature return from the program unit. Before it exits it will **print the status, filename, and line number** to standard out. Finally if the program unit itself has an optional rc argument, rc will be set to status.
 
 ## _RC
 We can take the _VERIFY a step further. This is valid Fortran:
