@@ -118,8 +118,17 @@ _RETURN(_SUCCESS)
 We merely include this so that if someday everyone decides 0 should not be the "good" value we don't have to change this in a gazillion places.
 
 ## _FAILURE
+Similarly _FAILURE is just a macro that evaluates to ESMF_FAILURE (which itself is just a non-zero integer). However the user should not have need for this in their code. If you want to return with a failure we recommend using _FAIL or _ASSERT.
 
 ## _STAT
+This can be used when using the fortran OPEN statement. That returns an integer error code, but the keyword is state, not rc. So if you call open 
+```
+open(...,stat=status); _VERIFY(status)
+```
+we provide a _STAT macro that allow you to write the above as:
+```
+open(...,_STAT)
+```
 
 ## _IOSTAT
 
