@@ -27,6 +27,8 @@ end
 Note that most MAPL and all ESMF routines have optional return codes. In addition, other libraries also provide these such as MPI to name one. If you had to write code that in every place that would get tedious fast. As a service to uses MAPL defines a slew of macros to automate this boilerplate code and provide different behaviours and more informative error trapping.
 
 # Provided Error Macros
+## Required include
+
 ## _VERIFY
 
 ## _RC
