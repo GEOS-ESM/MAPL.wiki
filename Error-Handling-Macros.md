@@ -64,7 +64,7 @@ We can take the _VERIFY a step further. This is valid Fortran:
 ```
 call foo(...,rc=status); _VERIFY(status)
 ```
-note that everything is nicely on one line, but wouldn't it be nice if there was a macro so you didn't have to type the rc=status; there is, it is _RC. The code above can be replaced with:
+note that everything is nicely on one line, but wouldn't it be nice if there was a macro so you didn't have to type the ```rc=status); _VERIFY(status)``` there is, it is _RC. The code above can be replaced with:
 ```
 call foo(...,_RC)
 ```
