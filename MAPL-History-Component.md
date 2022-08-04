@@ -17,7 +17,7 @@ Collections: 'collection_a'
 ::
 ```
 ## Grid Labels
-The grid label section provides a list of grid definitions that may be referred to in collections. These definitions define the output grid for the collection if user wants the output regridded to a different grid than the native grid the requested field is defined on. Currently this supports Lat-Lon and Cubed-Sphere grids. Each grid has the form of grid_name.option where the grid_name is what is referred to in the collection. Note that each grid definition must have a GRID_TYPE entry. The rest of the entries may varying depending on the grid type. Here is an example Lat-Lon definitions. The user specifies the longitudinal (IM_WORLD) size, the latitudinal (JM_WORLD) size, the pole (options PC or PE for pole edge and pole center), and the dateline options (DE or DC for dateline edge and dateline center). 
+The grid label section provides a list of grid definitions that may be referred to in collections for the HORIZONTAL regridding, so the LM value is irrelevant. If you put something it will be ignored, the actually non-distributed dimensions of the field will be examined to make decision about how the vertical will be handled.  These definitions define the horizontal output grid for the collection if user wants the output regridded to a different horizontal grid than the native grid the requested field is defined on. Currently this supports Lat-Lon and Cubed-Sphere grids. Each grid has the form of grid_name.option where the grid_name is what is referred to in the collection. Note that each grid definition must have a GRID_TYPE entry. The rest of the entries may varying depending on the grid type. Here is an example Lat-Lon definitions. The user specifies the longitudinal (IM_WORLD) size, the latitudinal (JM_WORLD) size, the pole (options PC or PE for pole edge and pole center), and the dateline options (DE or DC for dateline edge and dateline center). 
 ```
 PC96x49-DC.GRID_TYPE: LatLon
 PC96x49-DC.IM_WORLD: 96
@@ -39,7 +39,7 @@ coll_name.format: output file format, 'flat' binary or 'CFIO' netcdf, optional, 
 coll_name.mode: controls time output, whether to time average or write instantaneous values. Options 'instantaneous' (default) or 'time-averaged'
 coll_name.frequency: time interval in HHMMSS format, frequency collection will be written
 coll_name.duration: time interval in HHMMSS format, define how long to write to the current file before creating a new file, by default duration is the freuqency for only one time will be written to each file
-coll_name.grid_label: grid definition to use for the output regridding
+coll_name.grid_label: grid definition to use for the output horizontal regridding
 coll_name.vscale:
 coll_name.vunit:
 coll_name.vvars:
