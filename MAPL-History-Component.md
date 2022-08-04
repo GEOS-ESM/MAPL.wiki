@@ -1,5 +1,5 @@
 # Overview
-The History component in the MAPL library is one of several specialized components provided by the library. History exists to write diagnostic data from the export state of a gridded component in a MAPL hierarchy. **Note, History does not handle the checkpointing of the component states for subsequent use as restarts. That is a separate code from History.** The History resource file consists of "collections" which define a group of variables and the components they can be found in that are output with identical parameters.
+The History component in the MAPL library is one of several specialized components provided by the library. History exists to write diagnostic data from the export state of a gridded component in a MAPL hierarchy. **Note, History does not handle the checkpointing of the component states for subsequent use as restarts. That is a separate code from History.** The History resource file consists of "collections" which define a group of variables and the components they can be found in that are output with identical parameters. At its most basic use History can write the field in the native representation of as it exists in the gridded component (i.e. on the same horizontal grid and with same number of vertical levels as in the component).
 
 # Input file specification
 The History resource file uses the ESMF config format. The structure is built around the concept of a collection, where a collection is a set of fields that will be written to a common file stream and processed for output with the same options. The basic History resource file consists of three sections and some option keywords that apply to the output as a whole. **Note that files created will be named with the EXPID+collection_name+collection_template.** The following describes the options for the resource file.
@@ -73,7 +73,7 @@ Each line consists of the follow:
 * short_name of the variable in the gridded component
 * name of component the variable may be found in
 * optional name to use in the output file in place of the short_name
-* optional modification to the coupler if time averaging. By default the coupler time averaged over the iterval, set to 'MIN' or 'MAX' if you want the minimum or maximum in the interval.
+* optional modification to the coupler if time averaging. By default the coupler time averaged over the interval, set to 'MIN' or 'MAX' if you want the minimum or maximum in the interval.
 Note that in the example above the entry with U;V. This denotes that the two variables separated by the ; represent a vector pair and if regridded to a new should should be handled accordingly.
 # Collection Keyword Descriptions
 * regrid_method: available on and after v2.22.0, regrid method to use. The options can be found here [MAPL REGRIDDING METHODS](https://github.com/GEOS-ESM/MAPL/wiki/Regridding-Methods-Available-In-MAPL). It is an error to specify both this and the conservative keyword.
@@ -85,6 +85,12 @@ Note that in the example above the entry with U;V. This denotes that the two var
 * nbits: this performs "bit shaving" and sets 24-nbits of the mantissa for each value output to zero. This helps compression at the loss of some information
 
 # Advanced options
+## Horizontal Regridding
+A collection can be regridded from the native horizontal grid of the fields in the collection to a different grid. This is controlled via 2 keywords, the grid_label and pre MAPL v2.22.0 the conservative keyword and on/after 2.22.0 the regrid_method keyword.
+
+The grid_label tells it **WHAT** grid definition to regrid the collection to.
+
+The regrid_label or conservative keyword tells it **HOW** to regrid to that grid, i.e. do I want to do bilinear regridding, conservative, or some other method.
 ## Vertical regridding
 ## Expression in History
 ## Output variables in Bundles
