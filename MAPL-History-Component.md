@@ -91,7 +91,11 @@ A collection can be regridded from the native horizontal grid of the fields in t
 The grid_label tells it **WHAT** grid definition to regrid the collection to.
 
 The regrid_label or conservative keyword tells it **HOW** to regrid to that grid, i.e. do I want to do bilinear regridding, conservative, or some other method.
+
+Neither of these have ANY effect on the undistributed dimensions of the field. Those could represent the model levels or something else.
 ## Vertical regridding
+The vertical regridding is controlled vi the vvar, vscale, vunit, and levels keywords. The grid_label/regrid_method have absoluting no effect on the vertical regridding.
+
 ## Expression in History
 ## Output variables in Bundles
 ## Splitting 4-D fields
