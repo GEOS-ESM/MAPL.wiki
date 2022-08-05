@@ -32,7 +32,30 @@ The following options are available for the regrid methods and available:
 - REGRID_METHOD_CONSERVE_MONOTONIC
 
 Once you have the regridding handle it can be used like so:
+class(AbstractRegridder), pointer :: regridding_handle
+type(ESMF_Field) :: field_2d_in,field_2d_out
+type(ESMF_Field) :: field_3d_in,field_3d_out
+type(ESMF_Field) :: field_u_in,field_v_in,field_v_out,field_v_out
 
+real, pointer :: ptr2d_in(:,:), ptr2d_out(:,:)
+real, pointer :: ptr3d_in(:,:,:), ptr3d_out(:,:,:)
+real, poitner :: ptr_u_in(:,:), ptr_v_in(:,:), ptr_u_out(:,:), ptr_v_out(:,:)
+
+call ESMF_FieldGet(field_2d_in,0,farrayPtr=ptr2d_in)
+call ESMF_FieldGet(field_2d_out,0,farrayPtr=ptr2d_out)
+call ESMF_FieldGet(field_3d_in,0,farrayPtr=ptr3d_in)
+call ESMF_FieldGet(field_3d_out,0,farrayPtr=ptr3d_out)
+call ESMF_FieldGet(field_u_in,0,farrayPtr=ptr_u_in)
+call ESMF_FieldGet(field_v_in,0,farrayPtr=ptr_v_in)
+call ESMF_FieldGet(field_u_out,0,farrayPtr=ptr_u_out)
+call ESMF_FieldGet(field_v_out,0,farrayPtr=ptr_v_out)
+
+regridding_handle => new_regridder_manager%make_regridder(input_grid,output_grid,regrid_method,rc=status)
+call regrid_handle%regrid(ptr2d_in,ptr2d_out,rc=status)
+call regrid_handle%regrid(ptr3d_in,ptr3d_out,rc=status)
+call regrid_handle%regrid(ptr_u_in,ptr_v_in,ptr_u_out,ptr_v_out)
+
+```
 
 # Specifying Regridding Methods in ExtData and History (in MAPL v2.22.0 and greater)
 keyword values for regrid_method key in both a History collection and in an ExtData2G entry:
