@@ -39,9 +39,20 @@ type(ESMF_Field) :: field_2d_in,field_2d_out
 type(ESMF_Field) :: field_3d_in,field_3d_out
 type(ESMF_Field) :: field_u_in,field_v_in,field_v_out,field_v_out
 
+type(ESMF_Grid) :: input_grid, output_grid
+
 real, pointer :: ptr2d_in(:,:), ptr2d_out(:,:)
 real, pointer :: ptr3d_in(:,:,:), ptr3d_out(:,:,:)
 real, poitner :: ptr_u_in(:,:), ptr_v_in(:,:), ptr_u_out(:,:), ptr_v_out(:,:)
+
+call ESMF_FieldGet(field_2d_in,grid=input_grid)
+call ESMF_FieldGet(field_2d_out,grid=output_grid)
+
+regridding_handle => new_regridder_manager%make_regridder(input_grid,output_grid,regrid_method,rc=status)
+
+! now if field_3d_in and field_u_in and field_v_in are all on the same grid
+! and if field_3d_out and field_u_out and field_v_out are all on the same grid
+! the just generated handle can be used for all of these like so
 
 call ESMF_FieldGet(field_2d_in,0,farrayPtr=ptr2d_in)
 call ESMF_FieldGet(field_2d_out,0,farrayPtr=ptr2d_out)
@@ -52,7 +63,6 @@ call ESMF_FieldGet(field_v_in,0,farrayPtr=ptr_v_in)
 call ESMF_FieldGet(field_u_out,0,farrayPtr=ptr_u_out)
 call ESMF_FieldGet(field_v_out,0,farrayPtr=ptr_v_out)
 
-regridding_handle => new_regridder_manager%make_regridder(input_grid,output_grid,regrid_method,rc=status)
 call regrid_handle%regrid(ptr2d_in,ptr2d_out,rc=status)
 call regrid_handle%regrid(ptr3d_in,ptr3d_out,rc=status)
 call regrid_handle%regrid(ptr_u_in,ptr_v_in,ptr_u_out,ptr_v_out)
