@@ -17,7 +17,7 @@ In the code above we passed two grids, and a regridding method (which is an inte
 
 **Note the one requirement is that to use this both grids must have been made with the MAPL grid manager.** Once you have the pointer to the regridding handle it can be used to regrid any 2 fields on that input/output grid combination. Note that the fields can have any ungridded dimensions as long as the input and output have the same ungridded dimensions.
 
-The following options are available for the regrid methods and available:    
+The following integer constants corresponding to the available  options are available for the regrid methods and available:    
 - REGRID_METHOD_IDENTITY
 - REGRID_METHOD_BILINEAR
 - REGRID_METHOD_BILINEAR_ROTATE
