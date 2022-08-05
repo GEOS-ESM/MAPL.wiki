@@ -2,7 +2,7 @@
 MAPL has a regridding class with underlying ESMF regridding capabilities as a base but provides extensions on top of this that can be invoked in a Fortran procedure that uses MAPL. Note all regridding methods respect MAPL_UNDEF and will not include the contributions any source point that is MAPL_UNDEF when computing destination point. History and ExtData both uses these methods internally.
 
 # Using MAPL Regridders in Code
-MAPL provides a neat class that wraps the ESMF regridders as well as extended functionality via custom dynamic masks as well as vector regridding (note that we assume all vector quantities are co-located A-grid quantities). In addition we have a regridder manager type that instantiates a singleton instance of the class to store and re-use existing regridder rather than regenerate the regridding weights each time they are needed. To use the regridders it as simple as the following example code.
+MAPL provides a neat class that wraps the ESMF regridders as well as extended functionality via custom dynamic masks as well as vector regridding (note that we assume all vector quantities are co-located A-grid quantities). In the vector case the longitudinal and latitudinal tangential components are converted to an xyz cartesian, each component is regridded, then this is transformed back to the tangential components on the sphere. In addition we have a regridder manager type that instantiates a singleton instance of the class to store and re-use existing regridder rather than regenerate the regridding weights each time they are needed. To use the regridders it as simple as the following example code.
 
 ```
 class(AbstractRegridder), pointer :: regridding_handle
