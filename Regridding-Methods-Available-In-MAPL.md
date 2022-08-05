@@ -2,6 +2,37 @@
 MAPL has a regridding class with underlying ESMF regridding capabilities as a base but provides extensions on top of this that can be invoked in a Fortran procedure that uses MAPL. Note all regridding methods respect MAPL_UNDEF and will not include the contributions any source point that is MAPL_UNDEF when computing destination point. History and ExtData both uses these methods internally.
 
 # Using MAPL Regridders in Code
+MAPL provides a neat class that wraps the ESMF regridders as well as extended functionality via custom dynamic masks as well as vector regridding (note that we assume all vector quantities are co-located A-grid quantities). In addition we have a regridder manager type that instantiates a singleton instance of the class to store and re-use existing regridder rather than regenerate the regridding weights each time they are needed. To use the regridders it as simple as the following example code.
+
+```
+class(AbstractRegridder), pointer :: regridding_handle
+
+! get the input and output grids from the fields you want to regrid
+! via the standard ESMF_FieldGet calls
+
+regridding_handle => new_regridder_manager%make_regridder(input_grid,output_grid,regrid_method,rc=status)
+
+```
+In the code above we passed two grids, and a regridding method (which is an integer) and the new_regridder_manager is the singleton instance mentioned. 
+
+**Note the one requirement is that to use this both grids must have been made with the MAPL grid manager.** Once you have the pointer to the regridding handle it can be used to regrid any 2 fields on that input/output grid combination. Note that the fields can have any ungridded dimensions as long as the input and output have the same ungridded dimensions.
+
+The following options are available for the regrid methods and available:    
+- REGRID_METHOD_IDENTITY
+- REGRID_METHOD_BILINEAR
+- REGRID_METHOD_BILINEAR_ROTATE
+- REGRID_METHOD_CONSERVE
+- REGRID_METHOD_VOTE
+- REGRID_METHOD_FRACTION
+- REGRID_METHOD_CONSERVE_2ND
+- REGRID_METHOD_PATCH
+- REGRID_METHOD_NEAREST_STOD
+- REGRID_METHOD_CONSERVE_HFLUX
+- REGRID_METHOD_BILINEAR_MONOTONIC
+- REGRID_METHOD_CONSERVE_MONOTONIC
+
+Once you have the regridding handle it can be used like so:
+
 
 # Specifying Regridding Methods in ExtData and History (in MAPL v2.22.0 and greater)
 keyword values for regrid_method key in both a History collection and in an ExtData2G entry:
