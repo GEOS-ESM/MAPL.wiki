@@ -65,7 +65,11 @@ call ESMF_FieldGet(field_v_out,0,farrayPtr=ptr_v_out)
 
 call regrid_handle%regrid(ptr2d_in,ptr2d_out,rc=status)
 call regrid_handle%regrid(ptr3d_in,ptr3d_out,rc=status)
+! And if you want to regrid 2 fields as a vector you can do it like this
+! still with the same regridding handle
 call regrid_handle%regrid(ptr_u_in,ptr_v_in,ptr_u_out,ptr_v_out)
+! although not demonstrated, if the fields contained double-precision data
+! you can do that too, it has overloads for double precision pointers
 
 ```
 
