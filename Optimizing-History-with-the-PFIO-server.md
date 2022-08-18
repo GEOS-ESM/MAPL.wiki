@@ -7,4 +7,15 @@ As was stated in the introduction, the MAPL_History component is always writing 
 At low resolutions of your model run or cases with little history output this is sufficient. For example if you are running the GESOgcm.x at c24/c48/c90 for development purposes with a modest History output on 2 or 3 nodes, there's no sense in dedicating any extra resources for the PFIO server. As a concrete example, by default the GEOSgcm uses an NX = 4 and NY = 24 at c24 and c48, so you launch your application with 96 MPI tasks. 
 
 # Multigroup Server
-For exploiting asynchronous output when using History we recommend using the multgroup server option for the PFIO server. 
+For exploiting asynchronous output when using History we recommend using the multigroup server option for the PFIO server. With PFIO server, the model (or application) does not write the data to the disk directly. Instead, it forwards the data to the PFIO server. Without waiting for the writing, the model continues after forwarding the data. For the best performance, users should try different configurations of PFIO for a specific run. In general, there is a "reasonable" estimated configuration for users to start with. If you run a model requiring NUM_MODEL_PES of cores, each node has NUM_CORES_PER_NODE, the total number of history collections is NUM_HIST_COLLECTION, so
+
+MODEL_NODE = (NUM_MODEL_PES/NUM_CORES_PER_NODE),
+O_NODES =(NUM_HIST_COLLECTION+ 0.1*NUM_MODEL_PES) / NUM_CORES_PER_NODE
+NPES_BACKEND = NUM_HIST_COLLECTION/O_NODES
+TOTAL_PES = (MODEL_NODE + O_NODES)*NUM_CORES_PER_NODE
+
+All above number should round up to an integer.
+
+The run command line would look like
+
+mirin -np TOTAL_PES ./GEOSgcm.x --npes_model NUM_MODEL_PES --nodes_output_server O_NODES --oserver_type multigroup --npes_backend_pernode NPES_BACKEND
