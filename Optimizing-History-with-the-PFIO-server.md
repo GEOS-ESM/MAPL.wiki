@@ -30,10 +30,12 @@ O_NODES =(NUM_HIST_COLLECTION+ 0.1*NUM_MODEL_PES) / NUM_CORES_PER_NODE
 NPES_BACKEND = NUM_HIST_COLLECTION/O_NODES
 
 TOTAL_PES = (MODEL_NODE + O_NODES)*NUM_CORES_PER_NODE
+```
 
 All above number should round up to an integer.
 
 The run command line would look like
 
+```
 mpirun -np TOTAL_PES ./GEOSgcm.x --npes_model NUM_MODEL_PES --nodes_output_server O_NODES --oserver_type multigroup --npes_backend_pernode NPES_BACKEND
 ```
