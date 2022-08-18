@@ -20,7 +20,7 @@ mpirun -np 720 ./GEOSgcm.x --npes_model 540 --nodes_output_server 4 --oserver_ty
 Note that we have to tell how many core gets assigned to the model explicitly.
 
 ## Recommendations
-For the best performance, users should try different configurations of PFIO for a specific run. In general, there is a "reasonable" estimated configuration for users to start with. If you run a model requiring NUM_MODEL_PES of cores, each node has NUM_CORES_PER_NODE, the total number of history collections is NUM_HIST_COLLECTION, then
+**For the best performance, users should try different configurations of PFIO for a specific run.** They will generally find that the after a certain point they will hit a limit where the walltime does not decrease despite adding more resources. In general, there is a "reasonable" estimated configuration for users to start with. If you run a model requiring NUM_MODEL_PES of cores, each node has NUM_CORES_PER_NODE, the total number of history collections is NUM_HIST_COLLECTION, then
 
 MODEL_NODE = (NUM_MODEL_PES/NUM_CORES_PER_NODE),
 
