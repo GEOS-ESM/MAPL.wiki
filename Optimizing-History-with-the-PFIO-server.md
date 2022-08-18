@@ -7,3 +7,4 @@ As was stated in the introduction, the MAPL_History component is always writing 
 At low resolutions of your model run or cases with little history output this is sufficient. For example if you are running the GESOgcm.x at c24/c48/c90 for development purposes with a modest History output on 2 or 3 nodes, there's no sense in dedicating any extra resources for the PFIO server. As a concrete example, by default the GEOSgcm uses an NX = 4 and NY = 24 at c24 and c48, so you launch your application with 96 MPI tasks. 
 
 # Multigroup Server
+For exploiting asynchronous output when using History we recommend using the multgroup server option for the PFIO server. 
