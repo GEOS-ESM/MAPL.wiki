@@ -39,7 +39,8 @@ The run command line would look like
 ```
 mpirun -np TOTAL_PES ./GEOSgcm.x --npes_model NUM_MODEL_PES --nodes_output_server O_NODES --oserver_type multigroup --npes_backend_pernode NPES_BACKEND
 ```
-## Diagram
+## Dataflow
 The follow represents the data flow when writing a single collection. Note that the blue MPI ranks are free to move on as soon as they have sent their data to the red MPI ranks.
+
 ![mutltigroup_server](https://user-images.githubusercontent.com/36893871/185480363-f45be460-ba64-4e63-8faa-e9cb6679e2cc.png)
 
