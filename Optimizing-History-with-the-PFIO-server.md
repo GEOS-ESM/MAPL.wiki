@@ -10,8 +10,11 @@ At low resolutions of your model run or cases with little history output this is
 For exploiting asynchronous output when using History we recommend using the multigroup server option for the PFIO server. With PFIO server, the model (or application) does not write the data to the disk directly. Instead, it forwards the data to the PFIO server. Without waiting for the writing, the model continues after forwarding the data. For the best performance, users should try different configurations of PFIO for a specific run. In general, there is a "reasonable" estimated configuration for users to start with. If you run a model requiring NUM_MODEL_PES of cores, each node has NUM_CORES_PER_NODE, the total number of history collections is NUM_HIST_COLLECTION, so
 
 MODEL_NODE = (NUM_MODEL_PES/NUM_CORES_PER_NODE),
+
 O_NODES =(NUM_HIST_COLLECTION+ 0.1*NUM_MODEL_PES) / NUM_CORES_PER_NODE
+
 NPES_BACKEND = NUM_HIST_COLLECTION/O_NODES
+
 TOTAL_PES = (MODEL_NODE + O_NODES)*NUM_CORES_PER_NODE
 
 All above number should round up to an integer.
