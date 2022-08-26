@@ -17,7 +17,7 @@ Module variables, i.e., variables declared in the specification section of a mod
 Fortran variables that have a default initialization, e.g.,
 ```f90
    integer ::  i = 0
-   logical :: init = .false
+   logical :: init = .false.
    real, pointer :: q(:,:,:) => null()
 ```
 also implicitly have the SAVE attribute.    The use of `null()` to initialize pointers is particularly surprising to some developers, and rather annoying as otherwise pointers start out in an undefined status.
