@@ -150,6 +150,8 @@ There are many options to configure the `Oserver`.
 - After the client sends history data to the `Oserver`, by default it waits and makes sure all the data is sent even it uses non-blocking `isend`. If this option is set to true, the client copies the data before non-blocking `isend`. 
 It waits and cleans up the copies next time when it re-uses the `Oserver`.
 
+# Profiling Features of PFIO
+
 # Recommendations
 
 **For the best performance, users should try different configurations of PFIO for a specific run.** 
@@ -158,11 +160,11 @@ In general, there is a "reasonable" estimated configuration for users to start w
 If you run a model requiring `NUM_MODEL_PES` of cores, each node has `NUM_CORES_PER_NODE`, the total number of history collections is `NUM_HIST_COLLECTION`, then
 
 $$
-MODEL\\_NODE  =  \frac{NUM\\_MODEL_PES}{NUM\\_CORES\\_PER_NODE}
+MODEL\\_NODE  =  \frac{NUM\\_MODEL\\_PES}{NUM\\_CORES\\_PER_NODE}
 $$
 
 $$
-O\_NODES  =  \frac{NUM\_HIST\_COLLECTION + 0.1 \times NUM\_MODEL\_PES}{NUM\_CORES\_PER_NODE}
+O\\_NODES  =  \frac{NUM\\_HIST\\_COLLECTION + 0.1 \times NUM\\_MODEL\\_PES}{NUM\\_CORES\\_PER\\_NODE}
 $$
 
 $$
@@ -184,9 +186,17 @@ mpirun -np TOTAL_PES ./GEOSgcm.x --npes_model NUM_MODEL_PES --nodes_output_serve
 
 # Example: Exercising PFIO in a Standalone Code
 
-The file `pfio_MAPL_demo.F90` is a standalone program that implement the use of PFIO.
+The PFIO source code comes with a standalone test program:
+
+```
+   MAPL/Tests/pfio_MAPL_demo.F90
+```
+
+that exercises the features of PFIO. 
+This program is written to mimic the execution steps of MAPL_Cap and can be used as reference to use PFIO in a non-GEOS application.
 It writes several time records of 2D and 3D arrays.
-The compilation of the program generates the executable, `pfio_MAPL_demo.x`.
+The compilation of the program generates the executable named `pfio_MAPL_demo.x`.
+
 If we reserve 2 `haswell` nodes (28 cores in each), run the model on 28 cores and use 1 `MultiGroup` with 5 backend processes, then the execution command is:
 
 ```
@@ -194,3 +204,92 @@ If we reserve 2 `haswell` nodes (28 cores in each), run the model on 28 cores an
 ```
 
 - The frontend has $28-5=23$ processes and the backend has $5$ processes.
+
+## Performance Analysis
+We create a collection that contains:
+- one 2D variable (`IMxJM`)
+- one 3D variable (`IMxJMxKM`)
+
+Three (3) 'daily' files are written out and each of them contains six (6) time records. 
+We measure the time to perform the IO operations.
+Note that no calculations are involved here. We only do the array initialization.
+
+PFIO has a profiling tool which is exercised by passing the command line option: `--with_io_profiler true`
+
+    mpiexec -np 56 $MAPLBIN/pfio_MAPL_demo.x --npes_model 28 --oserver_type multigroup --nodes_output_server 1 --npes_backend_pernode 5 --with_io_profiler true
+
+It returns the following timing statistics:
+
+- **Inclusive**:  all time spent between start and stop of a given timer.
+- **Exclusive**:  all time spent between start and stop of a given timer \_except\_ time spent in any other timers.
+- `o_server_front`: 
+- `--wait_message`:  Time while the front ends is waiting for the data from application. 
+- `--add_Histcollection`: Time for adding history collections.  
+- `--receive_data`:  The total time Frontends receive data from applications.
+- `----collection_1`:  The time Frontends receive collection_1.
+-  `--forward_data`:  The total time Frontends forward data to Backend.
+- `----collection_1`:  The time Frontends forward collection_1.
+- `--clean up`:  The time finalizing o-server.
+
+`IM=360 JM=181 KM=72` 
+
+with 5 Backend PEs/node
+
+        =============
+        Name                 Inclusive % Incl Exclusive % Excl Max Excl  Min Excl  Max PE Min PE
+        i_server_client       0.324201 100.00  0.324201 100.00  0.520954  0.245613  0016   0023
+
+        Final profile
+        =============
+        Name                 Inclusive % Incl Exclusive % Excl Max Excl  Min Excl  Max PE Min PE
+        o_server_front        0.357244 100.00  0.053738  15.04  0.881602  0.013470  0000   0002
+        --wait_message        0.047207  13.21  0.047207  13.21  0.052244  0.040038  0011   0013
+        --add_Histcollection  0.003346   0.94  0.003346   0.94  0.005641  0.000294  0002   0007
+        --receive_data        0.194778  54.52  0.000496   0.14  0.000696  0.000367  0013   0019
+        ----collection_1      0.194282  54.38  0.194282  54.38  0.421234  0.113870  0013   0021
+        --forward_data        0.057849  16.19  0.017939   5.02  0.051281  0.000058  0020   0018
+        ----collection_1      0.039910  11.17  0.039910  11.17  0.048129  0.030721  0018   0019
+        --clean up            0.000325   0.09  0.000325   0.09  0.000529  0.000244  0009   0017
+        
+ In the table below, we report the **Inclusive** time for the two main IO components as the number of backend PEs per node varies:
+ 
+  | Number of Backend PEs/node | i_server_client | o_server_front  |
+ |  ---:  | ---  | ---  |
+ | 1 |     |     |
+ | 2 |  1.186932   |  1.813097   |
+ | 3 |  0.291334   |  1.216281   |
+ | 4 |  0.259511   |  0.296956   |
+ | 5 |  0.324201   |  0.357244   |
+
+`IM=720 JM=361 KM=72` 
+
+with 5 Backend PEs/node
+
+        =============
+        Name                 Inclusive % Incl Exclusive % Excl Max Excl  Min Excl  Max PE Min PE
+        i_server_client       1.050624 100.00  1.050624 100.00  1.515223  0.822786  0015   0025
+
+        Final profile
+        =============
+        Name                 Inclusive % Incl Exclusive % Excl Max Excl  Min Excl  Max PE Min PE
+        o_server_front        1.250806 100.00  0.128693  10.29  2.737311  0.008478  0000   0012
+        --wait_message        0.108261   8.66  0.108261   8.66  0.130712  0.081595  0008   0022
+        --add_Histcollection  0.003061   0.24  0.003061   0.24  0.004589  0.001020  0004   0002
+        --receive_data        0.789012  63.08  0.000642   0.05  0.000909  0.000484  0013   0019
+        ----collection_1      0.788370  63.03  0.788370  63.03  1.568300  0.406615  0013   0021
+        --forward_data        0.221412  17.70  0.102570   8.20  0.378546  0.000081  0021   0018
+        ----collection_1      0.118842   9.50  0.118842   9.50  0.145169  0.090811  0013   0021
+        --clean up            0.000367   0.03  0.000367   0.03  0.000552  0.000256  0004   0012
+        
+
+ In the table below, we report the **Inclusive** time for the two main IO components as the number of backend PEs per node varies:
+ 
+ | Number of Backend PEs/node | i_server_client | o_server_front  |
+ |  ---:  | ---  | ---  |
+ | 1 |     |     |
+ | 2 |  3.378511   | 5.795466    |
+ | 3 |  0.977153   | 6.262224    |
+ | 4 |  1.009190   | 1.203735    |
+ | 5 |  1.050624   | 1.250806    |
+ 
+ ***
