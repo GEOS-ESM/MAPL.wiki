@@ -1,10 +1,13 @@
 # Introduction
 
 GEOS-5 related applications (such as `GEOSgcm`, `GEOSctm`, `GEOSldas`, `GCHP`, etc.) produce a lot of output files that consist of several file collections that are created at different time frequencies.
-As the model resolution increases, the amount of data produced significantly grows, and may become overwhelming for the file system especially if one processor is in charge of writing out all files.
+As the model resolution increases, the amount of data generated significantly grows, and may become overwhelming for the file system especially if one processor is in charge of reading in or writing out all files.
+Running applications on more nodes increases the aggregate memory bandwidth and flops/s but does not necessary improve the I/O performance. 
 
-PFIO, a subcomponent of the [MAPL](https://github.com/GEOS-ESM/MAPL) package was designed to facilitate the production of model output files (organized in collections) in a distributed computing environment. 
-PFIO asynchronously creates output files therefore allowing the model to proceed with calculations without waiting for the I/O to be completed. This leads to a decrease of the overall model integration time.
+PFIO, a subcomponent of the [MAPL](https://github.com/GEOS-ESM/MAPL) package, is a parallel I/O tool that was designed to facilitate the production of model netCDF output files (organized in collections) and to efficiently use available resources in a distributed computing environment. 
+PFIO asynchronously creates output files therefore allowing the model to proceed with calculations without waiting for the I/O tasks to be completed. 
+This allows the applications to achieve achieve higher write speeds, and leads to a decrease of the overall model integration time.
+The goal of PFIO is for models to spend more time doing calculations instead of I/O procedures. 
 
 In the context of GEOS-5, the available nodes (cores) are split into two groups:
 
@@ -23,8 +26,9 @@ It is important to note that it is up to users to run their application multiple
 
 ## Simple Server or MpiServer Class
 
-If users are not aware of the PFIO features and capabilities, they will run their application using MPI processes. 
-The PFIO Server will then run on the same MPI resources as the application. 
+This particular configuration can be seen as the case where there is no distinction between the compute nodes and the IO nodes. 
+<!--- If users are not aware of the PFIO features and capabilities, they will run their application using MPI processes. --->
+The PFIO Server runs on the same MPI resources as the application. 
 Each time HISTORY is executed, it will not return until the process of writing the data into files (at that particular HISTORY execution) is completed.
 All the data aggregation and writing is done on the same MPI tasks as the rest of the application.
 The model calculations cannot proceed until all output procedures for that step are finished. 
@@ -155,6 +159,8 @@ It waits and cleans up the copies next time when it re-uses the `Oserver`.
 
 **For the best performance, users should try different configurations of PFIO for a specific run.** 
 They will generally find that after several trials they will hit a limit where the wall-clock time does not decrease despite adding more resources. 
+By doing several tests, users will identify the particular configuration that reduces I/O bottlenecks and minimizes the overall computing time.
+
 In general, there is a "reasonable" estimated configuration for users to start with. 
 If you run a model requiring `NUM_MODEL_PES` of cores, each node has `NUM_CORES_PER_NODE`, the total number of history collections is `NUM_HIST_COLLECTION`, then
 
