@@ -157,12 +157,12 @@ They will generally find that after several trials they will hit a limit where t
 In general, there is a "reasonable" estimated configuration for users to start with. 
 If you run a model requiring `NUM_MODEL_PES` of cores, each node has `NUM_CORES_PER_NODE`, the total number of history collections is `NUM_HIST_COLLECTION`, then
 
-$$
-MODEL_NODE & =  \frac{NUM_MODEL_PES}{NUM_CORES_PER_NODE} \\
-O_NODES & =  \frac{NUM_HIST_COLLECTION + 0.1 \times NUM_MODEL_PES}{NUM_CORES_PER_NODE} \\
-NPES_BACKEND & = {NUM_HIST_COLLECTION}{O_NODES} \\
-TOTAL_PES & = (MODEL_NODE + O_NODES)\times NUM_CORES_PER_NODE
-$$
+```math
+MODEL_NODE  =  \frac{NUM_MODEL_PES}{NUM_CORES_PER_NODE} \\
+O_NODES  =  \frac{NUM_HIST_COLLECTION + 0.1 \times NUM_MODEL_PES}{NUM_CORES_PER_NODE} \\
+NPES_BACKEND  = {NUM_HIST_COLLECTION}{O_NODES} \\
+TOTAL_PES  = (MODEL_NODE + O_NODES)\times NUM_CORES_PER_NODE
+```
 
 All above number should round up to an integer.
 
