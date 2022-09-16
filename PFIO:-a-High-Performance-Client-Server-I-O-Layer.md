@@ -1,4 +1,4 @@
-## Introduction
+# Introduction
 
 GEOS-5 related applications (such as `GEOSgcm`, `GEOSctm`, `GEOSldas`, `GCHP`, etc.) produce a lot of outputs file that consist of several file collectinos that are created at different time frequencies.
 As the model resolution increases, the amount of data produced significantly grows, exacerbating the file system specially if one processor is in charge of writing out all files.
@@ -20,9 +20,9 @@ In this document, we explain how and when to configure the PFIO Server to run on
 We also provide general recommendations on how to properly configure the PFIO Server in order to get the best possible performance.
 It is important to note that it is up to users to run their application multiple times to determine the optimal PFIO Server configuration.
 
-## Types of `Oserver`
+# Types of `Oserver`
 
-### Simple Server or MpiServer Class
+## Simple Server or MpiServer Class
 
 If users is not aware of the PFIO features and capabilities, they will run their application using MPI processes. 
 The PFIO Server will then run on the same MPI resources as the application. 
@@ -46,8 +46,22 @@ If you are for instance running GEOS AGCM at c24/c48/c90 resolution for developm
 
 ![MultiServer](fig_MpiServerClass.png)
 
+### Command Line
 
-### MultiGroupServer Class
+If `executable_file` is the executable file, we can issue the regular `mpirun` (same for `mpiexec`) command:
+
+```
+    mpirun -np npes executable_file
+```
+
+where `npes` is the number of processors.
+In this case, the `MpiServer` is used as `Oserver`.
+The `Client` processes are overlapping with `Oserver` processes.
+The `Client` and `Oserver` are sequentially working together.
+When `Client` sends data, it actually makes a copy, then the `Oserver` takes over the work,
+i.e., shuffling data and writing data to the disk. After `MpiServer` is done, the `Client` moves on.
+
+## MultiGroupServer Class
 
 For exploiting asynchronous output when using HISTORY, we recommend using the `MultiGroupServer` option for the PFIO Server. 
 With PFIO Server, the model (or application) does not write the data to the disk directly. 
@@ -70,28 +84,13 @@ PFIO follows these steps in the execution of the `MultiGroupServer` option:
 ![dist](fig_FrontendBackend.png)
 
 
-## Command Line
+### Command Line
+There are many options to configure the `Oserver`.
 
-There are two options to submit an executable through the `mpi_run` or `mpi_exec` command.
-
-### Regular MPI Command
-If the regular `mpirun` or `mpiexec` command is used:
-
-```
-    mpirun -np npes ExeccuTable
-```
-
-the `MpiServer` is used as `Oserver`.
-The `client` processes are overlapping with `Oserver` processes.
-The `client` and `Oserver` are sequentially working together.
-When ``client`` sends data, it actually makes a copy, then the `Oserver` takes over the work,
-i.e., shuffling data and writing data to the disk. After `MpiServer` is done, the `client` moves on.
-
-### Command with IOserver Options
 #### `n1` processes for the model and `n2` processes for the `MpiServer`
 
 ```
-    mpirun -np npes ExeccuTable –npes_model n1 --npes_output_server n2
+    mpirun -np npes executable_file –npes_model n1 --npes_output_server n2
 ```
 
 - Note that $npes$ is not necessary equal to $n1+n2$.
@@ -103,7 +102,7 @@ i.e., shuffling data and writing data to the disk. After `MpiServer` is done, th
 #### `n1` processes for the model and `n2` processes for the `MultiGroupServer` 
 
 ```
-    mpirun -np npes ExeccuTable –npes_model n1 --npes_output_server n2 --oserver_type multigroup --npes_backend_pernode n3
+    mpirun -np npes executable_file –npes_model n1 --npes_output_server n2 --oserver_type multigroup --npes_backend_pernode n3
 ```
 
 - For each node of oserver, $n3$ processes are used as backend.
@@ -114,7 +113,7 @@ i.e., shuffling data and writing data to the disk. After `MpiServer` is done, th
 #### Passing a vector of `oservers`
 
 ```
-    mpirun -np npes ExeccuTable –npes_model n1  --npes_output_server n2 n3 n4
+    mpirun -np npes executable_file –npes_model n1  --npes_output_server n2 n3 n4
 ```
 
 - The command creates $n2$-node, $n3$-nodes and $n4$-nodes `MpiServer`.
@@ -126,7 +125,7 @@ i.e., shuffling data and writing data to the disk. After `MpiServer` is done, th
 #### Passing a vector of `oservers` and the `MultiGroupServer`
 
 ```
-    mpirun -np npes ExeccuTable –npes_model n1  --npes_output_server n2 n3 n4 --oserver_type multigroup --npes_backend_pernode n5
+    mpirun -np npes executable_file –npes_model n1  --npes_output_server n2 n3 n4 --oserver_type multigroup --npes_backend_pernode n5
 ```
 
 - The command creates $n2$-node, $n3$-nodes and $n4$-nodes `MultiGroupServer`.
@@ -138,7 +137,7 @@ i.e., shuffling data and writing data to the disk. After `MpiServer` is done, th
 #### `MpiServer` using one-sided `MPI_PUT` and shared memory
 
 ```
-   mpirun -np npes ExeccuTable –npes_model n1 --npes_output_server n2 --one_node_output true
+   mpirun -np npes executable_file –npes_model n1 --npes_output_server n2 --one_node_output true
 ```
 
 - The option `--one_node_output true` makes it easy to create `n2` oservers and each is one-node oserver.
@@ -151,7 +150,30 @@ i.e., shuffling data and writing data to the disk. After `MpiServer` is done, th
 - After the client sends history data to the `Oserver`, by default it waits and makes sure all the data is sent even it uses non-blocking `isend`. If this option is set to true, the client copies the data before non-blocking `isend`. 
 It waits and cleans up the copies next time when it re-uses the `Oserver`.
 
-## Example
+# Recommendations
+
+**For the best performance, users should try different configurations of PFIO for a specific run.** 
+They will generally find that after several trials they will hit a limit where the wall-clock time does not decrease despite adding more resources. 
+In general, there is a "reasonable" estimated configuration for users to start with. 
+If you run a model requiring `NUM_MODEL_PES` of cores, each node has `NUM_CORES_PER_NODE`, the total number of history collections is `NUM_HIST_COLLECTION`, then
+
+$$
+MODEL\_NODE = \frac{NUM_MODEL_PES}{NUM_CORES_PER_NODE} \\
+O\_NODES =\frac{NUM\_HIST\_COLLECTION + 0.1 \times NUM\_MODEL\_PES}{NUM\_CORES\_PER\_NODE} \\
+NPES\_BACKEND = {NUM\_HIST\_COLLECTION}{O\_NODES} \\
+TOTAL\_PES = (MODEL\_NODE + O\_NODES)\times NUM\_CORES\_PER\_NODE
+$$
+
+All above number should round up to an integer.
+
+The run command line would look like
+
+```
+mpirun -np TOTAL_PES ./GEOSgcm.x --npes_model NUM_MODEL_PES --nodes_output_server O_NODES --oserver_type multigroup --npes_backend_pernode NPES_BACKEND
+```
+
+
+# Example: Exercising PFIO in a Standalone Code
 
 The file `pfio_MAPL_demo.F90` is a standalone program that implement the use of PFIO.
 It writes several time records of 2D and 3D arrays.
