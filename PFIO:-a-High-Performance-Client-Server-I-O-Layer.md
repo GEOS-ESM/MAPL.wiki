@@ -44,7 +44,7 @@ If you are for instance running GEOS AGCM at c24/c48/c90 resolution for developm
 
 
 
-![MultiServer](fig_MpiServerClass.png)
+![MultiServer](images/pfio/fig_MpiServerClass.png)
 
 ### Command Line
 
@@ -79,9 +79,9 @@ PFIO follows these steps in the execution of the `MultiGroupServer` option:
 - **When the frontend receive the data,  its root process asks `backend`‘s root (or head) for an idle process for each collection**. Then it broadcasts the info to the other `frontend` processes.
 - When the `frontend` processors forward (`MPI_SEND`) the data to the backend ( different collections to different `backend` processors), they get back to the clients without waiting for the actual writing.
 
-![MultiGroup](fig_MultiGroupServerClass.png)
+![MultiGroup](images/pfio/fig_MultiGroupServerClass.png)
 
-![dist](fig_FrontendBackend.png)
+![dist](images/pfio/fig_FrontendBackend.png)
 
 
 ### Command Line
