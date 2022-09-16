@@ -173,7 +173,7 @@ O\\_NODES  =  \frac{NUM\\_HIST\\_COLLECTION + 0.1 \times NUM\\_MODEL\\_PES}{NUM\
 $$
 
 $$
-NPES\\_BACKEND  = {NUM\\_HIST\\_COLLECTION}{O\\_NODES} 
+NPES\\_BACKEND  = \frac{NUM\\_HIST\\_COLLECTION}{O\\_NODES} 
 $$
 
 $$
