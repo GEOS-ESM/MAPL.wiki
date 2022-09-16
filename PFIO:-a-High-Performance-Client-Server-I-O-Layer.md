@@ -177,7 +177,7 @@ NPES\\_BACKEND  = {NUM\\_HIST\\_COLLECTION}{O\\_NODES}
 $$
 
 $$
-TOTAL\\_PES  = (MODEL\\_NODE + O\\_NODES)\times NUM\\_CORES\\_PER_NODE
+TOTAL\\_PES  = (MODEL\\_NODE + O\\_NODES)\times NUM\\_CORES\\_PER\\_NODE
 $$
 
 All above number should round up to an integer.
