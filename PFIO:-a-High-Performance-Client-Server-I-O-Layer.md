@@ -158,9 +158,15 @@ In general, there is a "reasonable" estimated configuration for users to start w
 If you run a model requiring `NUM_MODEL_PES` of cores, each node has `NUM_CORES_PER_NODE`, the total number of history collections is `NUM_HIST_COLLECTION`, then
 
 $$
-MODEL_NODE  =  \frac{NUM_MODEL_PES}{NUM_CORES_PER_NODE} \\
-O_NODES  =  \frac{NUM_HIST_COLLECTION + 0.1 \times NUM_MODEL_PES}{NUM_CORES_PER_NODE} \\
-NPES_BACKEND  = {NUM_HIST_COLLECTION}{O_NODES} \\
+MODEL\_NODE  =  \frac{NUM\_MODEL_PES}{NUM\_CORES\_PER_NODE}
+$$
+$$
+O\_NODES  =  \frac{NUM\_HIST\_COLLECTION + 0.1 \times NUM\_MODEL\_PES}{NUM\_CORES\_PER_NODE}
+$$
+$$
+NPES_BACKEND  = {NUM_HIST_COLLECTION}{O_NODES} 
+$$
+$$
 TOTAL_PES  = (MODEL_NODE + O_NODES)\times NUM_CORES_PER_NODE
 $$
 
