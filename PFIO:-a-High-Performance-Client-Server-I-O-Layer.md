@@ -156,7 +156,7 @@ It waits and cleans up the copies next time when it re-uses the `Oserver`.
 # Profiling Features of PFIO
 
 PFIO has an internal profiling tool that collects the time spent on its operations. 
-To turn on the tool, users need to add the command line option `--with_io_profiler true`.
+To turn on the tool, users need to add the command line option `--with_io_profiler`.
 At the end of the run (based on the `Oserver`), the following timing statistics will be provided:
 
 - **Inclusive**:  all time spent between start and stop of a given timer.
