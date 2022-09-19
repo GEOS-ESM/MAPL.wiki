@@ -155,6 +155,25 @@ It waits and cleans up the copies next time when it re-uses the `Oserver`.
 
 # Profiling Features of PFIO
 
+PFIO has an internal profiling tool that collects the time spent on its operations. 
+To turn on the tool, users need to add the command line option `--with_io_profiler true`.
+At the end of the run (based on the `Oserver`), the following timing statistics will be provided:
+
+- **Inclusive**:  all time spent between start and stop of a given timer.
+- **Exclusive**:  all time spent between start and stop of a given timer \_except\_ time spent in any other timers.
+- `o_server_front`: 
+- `--wait_message`:  Time while the front ends is waiting for the data from application. 
+- `--add_Histcollection`: Time for adding history collections.  
+- `--receive_data`:  The total time Frontends receive data from applications.
+- `----collection_i`:  The time Frontends receive collection_i.
+-  `--forward_data`:  The total time Frontends forward data to Backend.
+- `----collection_i`:  The time Frontends forward collection_i.
+- `--clean up`:  The time finalizing o-server.
+
+Note that the timing statistics for `--receive_data` and `--forward_data` are created for each collection.
+
+
+
 # Recommendations
 
 **For the best performance, users should try different configurations of PFIO for a specific run.** 
@@ -219,26 +238,11 @@ Three (3) 'daily' files are written out and each of them contains six (6) time r
 We measure the time to perform the IO operations.
 Note that no calculations are involved here. We only do the array initialization.
 
-PFIO has a profiling tool which is exercised by passing the command line option: `--with_io_profiler true`
+We run the model (with `IM=360`, `JM=181`, `KM=72` and 5 Backend) by turning on the PFIO profiling tool:
 
     mpiexec -np 56 $MAPLBIN/pfio_MAPL_demo.x --npes_model 28 --oserver_type multigroup --nodes_output_server 1 --npes_backend_pernode 5 --with_io_profiler true
 
-It returns the following timing statistics:
-
-- **Inclusive**:  all time spent between start and stop of a given timer.
-- **Exclusive**:  all time spent between start and stop of a given timer \_except\_ time spent in any other timers.
-- `o_server_front`: 
-- `--wait_message`:  Time while the front ends is waiting for the data from application. 
-- `--add_Histcollection`: Time for adding history collections.  
-- `--receive_data`:  The total time Frontends receive data from applications.
-- `----collection_1`:  The time Frontends receive collection_1.
--  `--forward_data`:  The total time Frontends forward data to Backend.
-- `----collection_1`:  The time Frontends forward collection_1.
-- `--clean up`:  The time finalizing o-server.
-
-`IM=360 JM=181 KM=72` 
-
-with 5 Backend PEs/node
+The profiling tool generated the report:
 
         =============
         Name                 Inclusive % Incl Exclusive % Excl Max Excl  Min Excl  Max PE Min PE
@@ -255,7 +259,9 @@ with 5 Backend PEs/node
         --forward_data        0.057849  16.19  0.017939   5.02  0.051281  0.000058  0020   0018
         ----collection_1      0.039910  11.17  0.039910  11.17  0.048129  0.030721  0018   0019
         --clean up            0.000325   0.09  0.000325   0.09  0.000529  0.000244  0009   0017
-        
+  
+`IM=360 JM=181 KM=72` and 5 Backend
+      
  In the table below, we report the **Inclusive** time for the two main IO components as the number of backend PEs per node varies:
  
   | Number of Backend PEs/node | i_server_client | o_server_front  |
