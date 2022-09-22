@@ -318,9 +318,9 @@ To achieve it:
 
 - MAPL was compiled and used as an external library for LIS.
 - A new module was written to create necessary subroutines that include PFIO statements for the creation of the LIS HISTORY. 
-- The ability to create virtual HISTORY collections was introduced to take advantage of the capabilities of PFIO. This virtual collection feature is critical in LIS because in general calculations are completed well before the producing a collection is done.
+- The ability to create virtual HISTORY collections was introduced to take advantage of the capabilities of PFIO. This virtual collection feature is critical in LIS because in general calculations are completed well before the production of a collection is done.
 - Preprocessing directives were introduced in the code to be able to use the PFIO option or not.
-- At compilation users could select to compile LIS without (fall back to the LIS original code) or with PFIO. This setting was important to code developers who still want to use LIS in platforms where MAPL is not available. 
+- At compilation users could select to compile LIS without (falls back to the LIS original code) or with PFIO. This setting was important to code developers who still want to use LIS in platforms where MAPL is not available. 
 
 Here are some preliminary results:
 
