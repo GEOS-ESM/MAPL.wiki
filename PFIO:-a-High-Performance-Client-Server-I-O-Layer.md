@@ -54,8 +54,8 @@ If you are for instance running GEOS AGCM at c24/c48/c90 resolution for developm
 
 If `executable_file` is the executable file, we can issue the regular `mpirun` (same for `mpiexec`) command:
 
-```
-    mpirun -np npes executable_file
+```bash
+mpirun -np npes executable_file
 ```
 
 where `npes` is the number of processors.
@@ -93,8 +93,8 @@ There are many options to configure the `Oserver`.
 
 #### `n1` processes for the model and `n2` processes for the `MpiServer`
 
-```
-    mpirun -np npes executable_file –npes_model n1 --npes_output_server n2
+```bash
+mpirun -np npes executable_file –npes_model n1 --npes_output_server n2
 ```
 
 - Note that $npes$ is not necessary equal to $n1+n2$.
@@ -105,8 +105,8 @@ There are many options to configure the `Oserver`.
 
 #### `n1` processes for the model and `n2` processes for the `MultiGroupServer` 
 
-```
-    mpirun -np npes executable_file –npes_model n1 --npes_output_server n2 --oserver_type multigroup --npes_backend_pernode n3
+```bash
+mpirun -np npes executable_file –npes_model n1 --npes_output_server n2 --oserver_type multigroup --npes_backend_pernode n3
 ```
 
 - For each node of oserver, $n3$ processes are used as backend.
@@ -116,8 +116,8 @@ There are many options to configure the `Oserver`.
 
 #### Passing a vector of `oservers`
 
-```
-    mpirun -np npes executable_file –npes_model n1  --npes_output_server n2 n3 n4
+```bash
+mpirun -np npes executable_file –npes_model n1  --npes_output_server n2 n3 n4
 ```
 
 - The command creates $n2$-node, $n3$-nodes and $n4$-nodes `MpiServer`.
@@ -128,8 +128,8 @@ There are many options to configure the `Oserver`.
 
 #### Passing a vector of `oservers` and the `MultiGroupServer`
 
-```
-    mpirun -np npes executable_file –npes_model n1  --npes_output_server n2 n3 n4 --oserver_type multigroup --npes_backend_pernode n5
+```bash
+mpirun -np npes executable_file –npes_model n1  --npes_output_server n2 n3 n4 --oserver_type multigroup --npes_backend_pernode n5
 ```
 
 - The command creates $n2$-node, $n3$-nodes and $n4$-nodes `MultiGroupServer`.
@@ -140,8 +140,8 @@ There are many options to configure the `Oserver`.
 
 #### `MpiServer` using one-sided `MPI_PUT` and shared memory
 
-```
-   mpirun -np npes executable_file –npes_model n1 --npes_output_server n2 --one_node_output true
+```bash
+mpirun -np npes executable_file –npes_model n1 --npes_output_server n2 --one_node_output true
 ```
 
 - The option `--one_node_output true` makes it easy to create `n2` oservers and each is one-node oserver.
@@ -224,8 +224,8 @@ The compilation of the program generates the executable named `pfio_MAPL_demo.x`
 
 If we reserve 2 `haswell` nodes (28 cores in each), run the model on 28 cores and use 1 `MultiGroup` with 5 backend processes, then the execution command is:
 
-```
-    mpiexec -np 56 pfio_MAPL_demo.x --npes_model 28 --oserver_type multigroup --nodes_output_server 1 --npes_backend_pernode 5
+```bash
+mpiexec -np 56 pfio_MAPL_demo.x --npes_model 28 --oserver_type multigroup --nodes_output_server 1 --npes_backend_pernode 5
 ```
 
 - The frontend has $28-5=23$ processes and the backend has $5$ processes.
@@ -241,7 +241,9 @@ Note that no calculations are involved here. We only do the array initialization
 
 We run the model (with `IM=360`, `JM=181`, `KM=72` and 5 Backend) by turning on the PFIO profiling tool:
 
-    mpiexec -np 56 $MAPLBIN/pfio_MAPL_demo.x --npes_model 28 --oserver_type multigroup --nodes_output_server 1 --npes_backend_pernode 5 --with_io_profiler true
+```bash
+mpiexec -np 56 $MAPLBIN/pfio_MAPL_demo.x --npes_model 28 --oserver_type multigroup --nodes_output_server 1 --npes_backend_pernode 5 --with_io_profiler
+```
 
 The profiling tool generated the report:
 
