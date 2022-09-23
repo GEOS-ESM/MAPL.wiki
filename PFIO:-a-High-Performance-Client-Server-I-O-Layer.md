@@ -208,9 +208,102 @@ The run command line would look like
 mpirun -np TOTAL_PES ./GEOSgcm.x --npes_model NUM_MODEL_PES --nodes_output_server O_NODES --oserver_type multigroup --npes_backend_pernode NPES_BACKEND
 ```
 
+# Exercising PFIO
 
-# Example: Exercising PFIO in a Standalone Code
+## PFIO Programming
 
+PFIO handles [netCDF](https://docs.unidata.ucar.edu/netcdf-fortran/current/) files and therefore follows the netCDF steps to create files.
+However, the processes in PFIO are simpler because it works only with variable names instead of variable identifier (as in netCDF). Here are the key features code developers need to know while programming with PFIO:
+
+- Only variable names are passed along when creating and writing out fields.
+- The file metadata is created once and stored in a collection identifier (integer). At any time in the code (before the data are written out), any attribute or value can be modified.
+- Only local variables are passed to PFIO routines. 
+
+
+### Step 1: Collection Creation
+
+During the initialization stages, we need to create the file metadata and store it in a collection identifier. 
+Two PFIO derived types variables are used to perform the necessary operations:
+
+```fortran
+   type(FileMetadata)      :: fmd  ! stores metadata
+   Type(Variable)          :: v    ! stores variable information
+```
+
+#### Define Dimensions
+
+```fortran
+   call fmd%add_dimension('lon', IM_WORLD, rc=status)
+   call fmd%add_dimension('lat', JM_WORLD, rc=status)
+   call fmd%add_dimension('lev', KM_WORLD, rc=status)
+   call fmd%add_dimension('time', pFIO_UNLIMITED, rc=status)
+```
+
+#### Define Dimension Variable
+
+```fortran
+   v = Variable(type=PFIO_REAL32, dimensions='lon')
+   call v%add_attribute('long_name', 'Longitude')
+   call v%add_attribute('units', 'degrees_east')
+   call fmd%add_variable('lon', v)
+```
+
+#### Define Variable
+
+Note how the dimension information is passed to define the variable.
+
+```fortran
+   v = Variable(type=PFIO_REAL32, dimensions='lon,lat,lev,time')
+   call v%add_attribute('units', 'K')
+   call v%add_attribute('long_name', 'temperature')
+   call v%add_attribute("scale_factor", 1.0)
+   call v%add_attribute("add_offset", 0.0)
+   call v%add_attribute("missing_value", pfio_missing_value)
+   call v%add_attribute("_FillValue", pfio_fill_value)
+   call v%add_attribute('valid_range', pfio_valid_range)
+   call v%add_attribute("vmin", pfio_vmin)
+   call v%add_attribute("vmax", pfio_vmax)
+   call fmd%add_variable('temperature', v)
+```
+
+#### Set File Attribute
+
+```fortran
+   call fmd%add_attribute('Convention', 'COARDS')
+   call fmd%add_attribute('Source', 'GMAO')
+   call fmd%add_attribute('Title', 'Sample code to test PFIO')
+   call fmd%add_attribute('HISTORY', 'File written by PFIO vx.x.x')
+```
+
+#### Create File Collection
+
+Now we need to 
+
+```fortran
+   hist_id = o_clients%add_hist_collection(fmd)
+```
+
+All the above operations are done during initialization procedures.
+
+### Step 2: Passing Data to PFIO
+
+When we are ready to write the data out, PFIO only needs to have the the collection identifier (`hist_id`), the file name and the local variable (containing the data).
+Two calls are necessary:
+
+```fortran
+   ref =  ArrayReference(local_temp)
+   call o_clients%collective_stage_data(hist_id, TRIM(file_name), &
+                     'temperature', ref,                          &
+                     start        = [i1,j1,k1,1],                 &
+                     global_start = [1,1,1,record_id],            &
+                     global_count = [IM_WORLD,JM_WORLD,KM_WORLD,1])
+```
+
+Here, `ArrayReference` takes the local data and transforms it to a PFIO pointer object. 
+'i1',  'j1` and `k1` are local domain starting indices with respected to the global domain.
+
+
+## Example with a Standalone Code
 The PFIO source code comes with a standalone test program:
 
 ```
@@ -308,9 +401,10 @@ with 5 Backend PEs/node
  
  ***
 
-# Example of the Implementation of PFIO in non-GEOS Application
+# Examples of the Implementation of PFIO in non-GEOS Application
 
-The Land Information System](https://lis.gsfc.nasa.gov/) (LIS) is a software framework for high performance terrestrial hydrology modeling and data assimilation developed with the goal of integrating satellite and ground-based observational data products and advanced modeling techniques to produce optimal fields of land surface states and fluxes.
+## Land Information System
+The [Land Information System](https://lis.gsfc.nasa.gov/) (LIS) is a software framework for high performance terrestrial hydrology modeling and data assimilation developed with the goal of integrating satellite and ground-based observational data products and advanced modeling techniques to produce optimal fields of land surface states and fluxes.
 In LIS, model calculations are embarrassedly parallel and the I/O procedures are done by the root processor.
 As we increase the number of cores to integrate LIS, IO dominates and the overall timing performance significantly deteriorates.
 In addition, LIS has only one HISTORY collection mainly consisting of 2D fields.
