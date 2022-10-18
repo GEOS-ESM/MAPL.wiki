@@ -10,7 +10,7 @@ These are relatively rare in GEOS, but developers should still verify that their
 
 ### Module variables
 
-Module variables, i.e., variables declared in the specification section of a module, implicitly have the SAVE attribute.   Declaring derived types in the specification is perfectly fine and appropriate.
+Module variables, i.e., variables declared in the specification section of a module, implicitly have the SAVE attribute.   These include module variables declared with `allocatable`. Declaring derived types in the specification is perfectly fine and appropriate.
 
 ### Variables with default initialization
 
