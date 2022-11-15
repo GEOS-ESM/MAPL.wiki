@@ -185,7 +185,7 @@ In general, there is a "reasonable" estimated configuration for users to start w
 If you run a model requiring `NUM_MODEL_PES` of cores, each node has `NUM_CORES_PER_NODE`, the total number of history collections is `NUM_HIST_COLLECTION`, then
 
 $$
-MODEL\\_NODE  =  \frac{NUM\\_MODEL\\_PES}{NUM\\_CORES\\_PER_NODE}
+MODEL\\_NODE  =  \frac{NUM\\_MODEL\\_PES}{NUM\\_CORES\\_PER\\_NODE}
 $$
 
 $$
