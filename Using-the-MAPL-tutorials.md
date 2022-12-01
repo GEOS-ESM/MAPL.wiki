@@ -5,6 +5,6 @@ The only difference with the instructions is that BEFORE the `mepo clone` comman
 git checkout feature/bmauer/tutorial_proposal
 ```
 
-Once you have built this branch of MAPL via the instructions follow this [README](https://github.com/GEOS-ESM/MAPL/tree/feature/bmauer/tutorial_proposal/tutorial).
+Once you have built this branch of MAPL via the instructions follow this [README](https://github.com/GEOS-ESM/MAPL/blob/main/tutorial/README.md).
 
-It will detail how to run the tutorials. Note each tutorial case has its own readme in the corresponding tutorial directory. For example the README for the first tutorial is [here](https://github.com/GEOS-ESM/MAPL/blob/feature/bmauer/tutorial_proposal/tutorial/mapl_tutorials/hello_world/README.md)
+It will detail how to run the tutorials. Note each tutorial case has its own readme in the corresponding tutorial directory. For example the README for the first tutorial is [here](https://github.com/GEOS-ESM/MAPL/blob/main/tutorial/mapl_tutorials/hello_world/README.md)
