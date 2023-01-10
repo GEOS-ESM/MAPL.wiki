@@ -10,7 +10,7 @@ The main differences are:
 3. The root component rc file specifies the component grid just like the AGCM.rc in the GEOS model and has options to at runtime specify the fields that should to in the import and export state of the component, as well as the dimensionality and how to fill with synthetic data. It also doing some operations with these fields that will be described later.
 
 # Code Structure
-ExtDataDriver.x consists of the following pieces that can be found under the Test directory in MAPL
+**ExtDataDriver.x** consists of the following pieces that can be found under the Test directory in MAPL
 
 **ExtDataDriver.F90**: This is the top level program, not much here, looks like GEOSgcm.x
 
