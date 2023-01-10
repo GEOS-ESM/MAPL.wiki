@@ -12,9 +12,13 @@ The main differences are:
 # Example Inputs
 As part of the MAPL library, inputs for multiple test cases that are used to run ExtDataDriver.x for CI testing are maintained. These can be found under the main MAPL directory at `Tests/ExtData_Testing_Framework/test_cases`.
 
+# Test Case 1
+To illustrate how ExtDataDriver.x works I will go over the various input files for case1 under the test cases
 
-# Main CAP.rc file
+## Main CAP.rc file
 
-# sub_CAP.rc file(s)
+## sub_CAP.rc file(s)
 
-# Root component RC file
+## Root component RC file
+
+# All Options for Root Component RC File
