@@ -67,4 +67,12 @@ This looks similar to the regular CAP.rc used when running GEOS with a few excep
 
 ## Root component RC file
 
+## History and ExtData files
+There is really nothing to say about these. They are just the input to History and ExtData so you can look elsewhere for the syntax but in this case HISTORY1.rc is saying output VAR2D and VAR3D from a component named Root.
+
+## Why Have a CAP1.rc and CAP2.rc and Run in One Execution
+So by now you are probably asking what's the point of of this. Why not just run ExtDataDriver.x twice and not bother with this CAP.rc file that itself specifies the individual RC files. You are right, you could do that but this way I can get away with one execution. But you will say, ok fine, but what is the point of this case?
+
+In this case and indeed all the test cases I have in MAPL I can do self consistent testing of both History AND ExtData. In one execution of ExtDataDriver.x I can have it generate output files via History, then read those files back in via ExtData, then test that what I read in were read in properly (since I know what I put out in the first place!). That's the point of these test cases.
+
 # All Options for Root Component RC File
