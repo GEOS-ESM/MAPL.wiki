@@ -162,10 +162,17 @@ In this case and indeed all the test cases I have in MAPL I can do self consiste
 So CAP1.rc defines a instantiation of ExtDataDriverGridComp that outputs some stuff in History from the exports of the root component which are filled with data by the root component. CAP2.rc defines an instantiation of ExtDataDriverGridComp that outputs nothing (since HISTORY2.rc), but now has some imports which get filled with ExtData using the files generated in the previous iteration, it has some exports that are filled by root component and it compares the states, field by field. If they don't match, something either in History or ExtData did not do something right!
 
 # All Options for Root Component RC File
-As you hopefully have seen, gridded component defined in the ExtDataRoot_GridComp.F90 basically allows one to specify the import and export fields of that grid comp maybe do a few things with them like fill the exports or compare the imports to the exports. To modify this behavior you use the RUN_MODE: option and it can be set to:
+As you hopefully have seen, gridded component defined in the ExtDataRoot_GridComp.F90 basically allows one to specify the import and export fields of that grid comp maybe do a few things with them like fill the exports or compare the imports to the exports. 
+
+## Runtime Behavior
+To modify this behavior you use the RUN_MODE: option and it can be set to:
 
 GenerateExports - this simply adds the export field  and fills them with the definition
 CompareImports - this adds both the imports and export fields, fills the export fields, then compares these to the import fields
 FillExportsFromImports - this adds both the imports and export fields, but rather than use the fill refs for the exports, copies the imports to the exports
 FillImport - this really does nothing, it add the import fields and that's it
+
+## Specifying Import and Export State
+
+## Setting the Fill Definitions for Export Fields
 
