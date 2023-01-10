@@ -8,3 +8,13 @@ The main differences are:
 1. The "CAP.rc" actually specifies a list of other CAP.rc files (I'll call those the sub_CAP.rc files that are similar to the regular CAP.rc and allows one execution of the program to run multiple instantiations of the History/ExtData/MAPL hierarchy in one execution. The reasons for why this is powerful will hopefully become clear in the examples.
 2. The sub_CAP.rc files are similar to the regular CAP.rc in that they specify the HEARTBEAT and the name of the Root/History/ExtData rc files but allows for more flexibility. For example these allow the user specify times the system should run for example.
 3. The root component rc file specifies the component grid, but allows for powerful runtime option that allow dynamic systems to be made without code recompilation.
+
+# Example Inputs
+As part of the MAPL library multiple test cases
+
+
+# Main CAP.rc file
+
+# sub_CAP.rc file(s)
+
+# Root component RC file
