@@ -10,7 +10,7 @@ The main differences are:
 3. The root component rc file specifies the component grid just like the AGCM.rc in the GEOS model and has options to at runtime specify the fields that should to in the import and export state of the component, as well as the dimensionality and how to fill with synthetic data. It also doing some operations with these fields that will be described later.
 
 # Example Inputs
-As part of the MAPL library multiple test cases
+As part of the MAPL library, inputs for multiple test cases that are used to run ExtDataDriver.x for CI testing are maintained. These can be found under the main MAPL directory at `Tests/ExtData_Testing_Framework/test_cases`.
 
 
 # Main CAP.rc file
