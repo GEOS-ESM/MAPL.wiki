@@ -105,7 +105,7 @@ Lines 4 to 10 are defining a 90x45 lat-on grid. This can also be a cubed-sphere 
 
 Line 12 defines what the root gridcomp will do. All options will be explained later. In this case we have set "GenerateExports", so all it will do is fill any exports using the definitions later on in the file. 
 
-Lines 14 to 17 defines the fields that will be added to the export state. The general syntax is
+Lines 14 to 17 defines the fields that will be added to the export state. **Note this is completely defined at run time, i.e you can change the export (and import state) of this component with no code recompilation!** The general syntax is
 SHORT_NAME , 
 
 ## History and ExtData files
