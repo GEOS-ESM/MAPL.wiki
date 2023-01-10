@@ -16,7 +16,7 @@ ExtDataDriver.x consists of the following pieces that can be found under the Tes
 
 **ExtDataDriverMod.F90**: This is basically a reimplementation of MAPL_Cap with some extra bells and whistles. It initializes MAPL, starts the output server and runs the "cap-like" grid comp which is the grid comp defined in ExtDataDriverGridComp.F90. The crucial difference is that it can run multiple instanciations of the GridComp defined in ExtDataDriverGridComp.F90 sequentially if desired. 
 
-**ExtDataDriverGridComp.F90**: This is basically a reimplementation of MAPL_CapGridComp with a few more bells and whistles but at the end of the day runs ExtData, a root component, and History at 1 or more time steps and ticks a clock.
+**ExtDataDriverGridComp.F90**: This is basically a reimplementation of MAPL_CapGridComp with a few more bells and whistles but at the end of the day runs ExtData, a root component, and History at one or more time steps and ticks a clock.
 
 **ExtDataRoot_GridComp.F90**: This is a MAPL component that is the root component (and only component) underneath the ExtDataDriverGridComp. Like any good gridded component it creates a grid, some fields in its import/export/internal state on that grid and may do something with them.
 
