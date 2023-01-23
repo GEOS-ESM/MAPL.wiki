@@ -34,7 +34,7 @@ The actual grid to grid transformation is performed using ESMF and we currently 
 
 ## Collections
 ```
-coll_name.template: grads style template that defineds time characterstics of the output file, e.g. %y4%m2%d2_%h2%n2z.nc4
+coll_name.template: grads style template that defines time characteristics of the output file, e.g. %y4%m2%d2_%h2%n2z.nc4
 coll_name.format: output file format, 'flat' binary or 'CFIO' netcdf, optional, default 'flat'
 coll_name.mode: controls time output, whether to time average or write instantaneous values. Options 'instantaneous' (default) or 'time-averaged'
 coll_name.frequency: time interval in HHMMSS format, frequency collection will be written
@@ -74,7 +74,7 @@ Each line consists of the follow:
 * name of component the variable may be found in
 * optional name to use in the output file in place of the short_name
 * optional modification to the coupler if time averaging. By default the coupler time averaged over the interval, set to 'MIN' or 'MAX' if you want the minimum or maximum in the interval.
-Note that in the example above the entry with U;V. This denotes that the two variables separated by the ; represent a vector pair and if regridded to a new should should be handled accordingly.
+Note that in the example above the entry with U;V. This denotes that the two variables separated by the ; represent a vector pair and if regridded to a new grid should be handled accordingly.
 # Collection Keyword Descriptions
 * regrid_method: available on and after v2.22.0, regrid method to use. The options can be found here [MAPL REGRIDDING METHODS](https://github.com/GEOS-ESM/MAPL/wiki/Regridding-Methods-Available-In-MAPL). It is an error to specify both this and the conservative keyword.
 * conservative: (starting from v2.22.0 new regridding keyword available, consider this depreciated when making new collections) use conservative regridding, default 0, 0 - bilinear, 1 - conservative.
@@ -94,7 +94,7 @@ The regrid_label or conservative keyword tells it **HOW** to regrid to that grid
 
 Neither of these have ANY effect on the undistributed dimensions of the field. Those could represent the model levels or something else.
 ## Vertical regridding
-The vertical regridding is controlled vi the vvar, vscale, vunit, and levels keywords. The grid_label/regrid_method have absoluting no effect on the vertical regridding.
+The vertical regridding is controlled vi the vvar, vscale, vunit, and levels keywords. The grid_label/regrid_method have absolutely no effect on the vertical regridding.
 
 ## Expression in History
 ## Output variables in Bundles
