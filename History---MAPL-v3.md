@@ -4,8 +4,14 @@
 * Eliminate unnecessary keywords.
 
 # Tasks #
-- [x] Replace `""` and `''` with `EMPTY_STRING` to standardize usage
-- [ ] Update datetime methods to use existing or new procedures in `generic` and/or `base`
+- [x] Replace `""` and `''` with `EMPTY_STRING` to standardize usage.
+- [ ] Update datetime methods to use existing or new procedures in `generic` and/or `base`.
+- [ ] Check on more general datetime in MAPL.
+- [ ] Implement `_RC` macro throughout.
+- [ ] Implement `_STAT` macro throughout.
+- [ ] Move helper functions out of procedures (`contains`) to GC, `generic`, `base`, or `shared`.
+    * `subroutine Initialize`
+- [ ] Move `stdout` and `stderr` to MAPL v3 usage.
 
 # Questions #
 * Should non-GC types, procedures, variables, etc. move to a subdirectory of generic?
