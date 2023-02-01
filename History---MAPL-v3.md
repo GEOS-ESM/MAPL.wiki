@@ -3,6 +3,10 @@
 * Update gFTL to gFTL2.
 * Eliminate unnecessary keywords.
 
+# Tasks #
+- [x] Replace `""` and `''` with `EMPTY_STRING` to standardize usage
+- [ ] Update datetime methods to use existing or new procedures in `generic` and/or `base`
+
 # Questions #
 * Should non-GC types, procedures, variables, etc. move to a subdirectory of generic?
 * Which MAPL_HistoryCollection keywords can go?
