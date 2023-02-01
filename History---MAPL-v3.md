@@ -7,6 +7,8 @@
 * Should non-GC types, procedures, variables, etc. move to a subdirectory of generic?
 * Which MAPL_HistoryCollection keywords can go?
 
+    only `conservative:` -> `regrid_method:` (all-inclusive keyword)
+
 # Procedures #
 
 ## Keep in Place ##
