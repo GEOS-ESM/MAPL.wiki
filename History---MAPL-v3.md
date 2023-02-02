@@ -15,10 +15,11 @@
 
 # Questions #
 * Should non-GC types, procedures, variables, etc. move to a subdirectory of generic?
-* Which MAPL_HistoryCollection keywords can go?
+- [x] Which MAPL_HistoryCollection keywords can go?
 
-    only `conservative:` -> `regrid_method:` (all-inclusive keyword)
+    _only `conservative:` -> `regrid_method:` (all-inclusive keyword)_
 
+* What is the datetime format of `History`?
 # Procedures #
 
 ## Keep in Place ##
