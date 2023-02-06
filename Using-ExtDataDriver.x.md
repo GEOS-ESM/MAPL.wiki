@@ -167,13 +167,13 @@ As you hopefully have seen, gridded component defined in the ExtDataRoot_GridCom
 ## Runtime Behavior
 To modify this behavior you use the RUN_MODE: option and it can be set to:
 
-GenerateExports - this simply adds the export field  and fills them with the definition
+**GenerateExports** - this simply adds the export field  and fills them with the definition
 
-CompareImports - this adds both the imports and export fields, fills the export fields, then compares these to the import fields
+**CompareImports** - this adds both the imports and export fields, fills the export fields, then compares these to the import fields
 
-FillExportsFromImports - this adds both the imports and export fields, but rather than use the fill refs for the exports, copies the imports to the exports
+**FillExportsFromImports** - this adds both the imports and export fields, but rather than use the fill refs for the exports, copies the imports to the exports
 
-FillImport - this really does nothing, it add the import fields and that's it
+**FillImport** - this really does nothing, it add the import fields and that's it
 
 ## Specifying Import and Export State
 
