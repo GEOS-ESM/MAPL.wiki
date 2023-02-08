@@ -99,7 +99,9 @@ The vertical regridding is controlled vi the vvar, vscale, vunit, and levels key
 
 ## Expression in History
 ## Output variables in Bundles
-## Splitting 4-D fields
+## Splitting 4-D fields to 3-D and 3-D Fields to 2-D
+A collection can have an option called splitField.
+This is effectively a dimensionality reducer/splitter for fields. Basically any 4D dimensional fields with a trailing dimension of N will be split into N 3D fields (the names of the fields will be appended with the index number). Likewise any 3D fields with a trailing dimension of of N will be split into N 2D fields.
 ## Outputting monthly data
 # Tips for History
 * Unless you are interpolating to a set of levels, you can not mix variables that are defined on the center and edge in the vertical in a collection as only one vertical coordinate may be defined in the output. If you want to output both center and edge variables on the native levels, you must write two collections. 
