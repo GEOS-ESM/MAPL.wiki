@@ -16,6 +16,7 @@ Collections: 'collection_a'
              'collection_b'
 ::
 ```
+In other words, if you want to temporarily disable writing of a collection, just remove from this list, not need to delete is definition later in the file.
 ## Grid Labels
 The grid label section provides a list of grid definitions that may be referred to in collections for the HORIZONTAL regridding, so the LM value is irrelevant. If you put something it will be ignored, the actually non-distributed dimensions of the field will be examined to make decision about how the vertical will be handled.  These definitions define the horizontal output grid for the collection if user wants the output regridded to a different horizontal grid than the native grid the requested field is defined on. Currently this supports Lat-Lon and Cubed-Sphere grids. Each grid has the form of grid_name.option where the grid_name is what is referred to in the collection. Note that each grid definition must have a GRID_TYPE entry. The rest of the entries may varying depending on the grid type. Here is an example Lat-Lon definitions. The user specifies the longitudinal (IM_WORLD) size, the latitudinal (JM_WORLD) size, the pole (options PC or PE for pole edge and pole center), and the dateline options (DE or DC for dateline edge and dateline center). 
 ```
