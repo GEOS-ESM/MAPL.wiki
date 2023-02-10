@@ -284,43 +284,62 @@ We recommend using the following settings (among  many  others) to ensure that t
 
 ```
 ---
-project: MAPL
-project_github: https://github.com/GEOS-ESM/MAPL
-project_website: https://github.com/GEOS-ESM/MAPL
-project_download: https://github.com/GEOS-ESM/MAPL
-project_url:
-summary: MAPL is a foundation layer of the GEOS architecture, 
-         whose original purpose is to supplement the 
-         Earth System Modeling Framework (ESMF).
-author: GMAO SI-Team
-author_description: GEOS Software Infrastructure Team
-github: https://github.com/GEOS-ESM/MAPL
-email: siteam@gmao.gsfc.nasa.gov
-website: https://gmao.gsfc.nasa.gov/
-src_dir: ../
-include: ../include/
-        ../gFTL/install/GFTL-1.8/include/v1
-        ../gFTL/install/GFTL-1.8/include/v2
-exclude_dir: ../ESMA_cmake
-             ../ESMA_env
-             ../build
-             ../gFTL
-md_base_dir: ../
-src_dir: ../
+parallel: 4
+src_dir: ../MAPL_code
 preprocessor: /usr/local/bin/cpp-12 -traditional-cpp -E
 search: true
 graph: true
+coloured_edges: true
+graph_maxdepth: 4
+graph_maxnodes: 32
+include: ../MAPL_code/include/
+         ../gFTL/install/GFTL-1.8/include/v1
+         ../gFTL/install/GFTL-1.8/include/v2
+exclude_dir: ../MAPL_code/Ford
+             ../MAPL_code/Doxygen
+             ../MAPL_code/ESMA_cmake
+             ../MAPL_code/ESMA_env
+             ../MAPL_code/build
+             ../MAPL_code/gFTL
+macro: USE_MPI=1
+       BUILD_WITH_PFLOGGER=1
+       BUILD_WITH_EXTDATA2G=1
+       USE_FLAP=1
+       H5_HAVE_PARALLEL=1
+       TWO_SIDED_COMM=1
+       MAPL_MODE=1
+fixed_length_limit: false
+source: true
+display: public
+         private
+         protected
+extra_mods: iso_fortran_env:https://gcc.gnu.org/onlinedocs/gfortran/ISO_005fFORTRAN_005fENV.html
+            iso_c_binding:https://gcc.gnu.org/onlinedocs/gfortran/ISO_005fC_005fBINDING.html#ISO_005fC_005fBINDING
+project: MAPL
+project_github: https://github.com/GEOS-ESM/MAPL
+project_website: https://github.com/GEOS-ESM/MAPL
+summary: MAPL is a foundation layer of the GEOS architecture, whose original purpose is to supplement the Earth System Modeling Framework (ESMF)
+author: GMAO SI-Team
+author_description: GEOS Software Infrastructure Team
+github: https://github.com/JulesKouatchou
+email: siteam@gmao.gsfc.nasa.gov
+print_creation_date: true
+sort: type-alpha
 predocmark_alt: >
 predocmark: <
 docmark_alt:
 docmark: !
+md_extensions: markdown.extensions.toc
+               markdown.extensions.smarty
 extensions: f90
             F90
+            pf
 fpp_extensions: F90
                 pf
                 F
 ---
-{!README.md!}
+
+{!../MAPL_code/README.md!}
 ```
 
 
