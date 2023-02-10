@@ -283,44 +283,44 @@ We assume that the MAPL top level folder has a directory called `doc/` that only
 We recommend using the following settings (among  many  others) to ensure that the source code comments are properly processed by FORD.
 
 ```
-        ---
-        project: MAPL
-        project_github: https://github.com/GEOS-ESM/MAPL
-        project_website: https://github.com/GEOS-ESM/MAPL
-        project_download: https://github.com/GEOS-ESM/MAPL
-        project_url:
-        summary: MAPL is a foundation layer of the GEOS architecture, 
-                whose original purpose is to supplement the 
-                Earth System Modeling Framework (ESMF).
-        author: GMAO SI-Team
-        author_description: GEOS Software Infrastructure Team
-        github: https://github.com/GEOS-ESM/MAPL
-        email: siteam@gmao.gsfc.nasa.gov
-        website: https://gmao.gsfc.nasa.gov/
-        src_dir: ../
-        include: ../include/
-                ../gFTL/install/GFTL-1.8/include/v1
-                ../gFTL/install/GFTL-1.8/include/v2
-        exclude_dir: ../ESMA_cmake
-                      ../ESMA_env
-                      ../build
-                      ../gFTL
-        md_base_dir: ../
-        src_dir: ../
-        preprocessor: /usr/local/bin/cpp-12 -traditional-cpp -E
-        search: true
-        graph: true
-        predocmark_alt: >
-        predocmark: <
-       docmark_alt:
-       docmark: !
-       extensions: f90
-                       F90
-       fpp_extensions: F90
-                       pf
-                       F
-       ---
-       {!README.md!}
+---
+project: MAPL
+project_github: https://github.com/GEOS-ESM/MAPL
+project_website: https://github.com/GEOS-ESM/MAPL
+project_download: https://github.com/GEOS-ESM/MAPL
+project_url:
+summary: MAPL is a foundation layer of the GEOS architecture, 
+         whose original purpose is to supplement the 
+         Earth System Modeling Framework (ESMF).
+author: GMAO SI-Team
+author_description: GEOS Software Infrastructure Team
+github: https://github.com/GEOS-ESM/MAPL
+email: siteam@gmao.gsfc.nasa.gov
+website: https://gmao.gsfc.nasa.gov/
+src_dir: ../
+include: ../include/
+        ../gFTL/install/GFTL-1.8/include/v1
+        ../gFTL/install/GFTL-1.8/include/v2
+exclude_dir: ../ESMA_cmake
+             ../ESMA_env
+             ../build
+             ../gFTL
+md_base_dir: ../
+src_dir: ../
+preprocessor: /usr/local/bin/cpp-12 -traditional-cpp -E
+search: true
+graph: true
+predocmark_alt: >
+predocmark: <
+docmark_alt:
+docmark: !
+extensions: f90
+            F90
+fpp_extensions: F90
+                pf
+                F
+---
+{!README.md!}
 ```
 
 
