@@ -66,7 +66,7 @@ Here are the FORD capabilities:
 -  Source code can also be preprocessed;.
 - Able to extract documentation from comments in the source code.
 - Uses Markdown to type-set documentation.
-- Able to use LaTeX (through \href{http://www.mathjax.org/}{MathJax})
+- Able to use LaTeX (through [MathJax](\href{http://www.mathjax.org/))
 - Able to create a hierarchical set of pages containing general information, not associated with any particular part of the source code.
 - Able to include the contents of other files within the documentation.
 - Symbols (e.g. main code, modules, derived data types) are appropriately colored.
