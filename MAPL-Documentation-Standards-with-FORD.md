@@ -88,7 +88,7 @@ Some non-Markdown syntax can also be used with FORD.
 
 Special Fortran comments to be processed by FORD start with **!>** before any procedure, variable and program unit to be documented. 
 Subsequent comments proceed **!** until the last one is encountered.
-In addition, each variable is documented with **!!** on the same line the variable is declared and  \**!!** for continuation line.
+In addition, each variable is documented with **!!** on the same line the variable is declared and  **!!** for continuation line.
 
 ```
 !>
