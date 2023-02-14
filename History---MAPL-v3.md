@@ -12,6 +12,7 @@
 - [ ] Move helper functions out of procedures (`contains`) to GC, `generic`, `base`, or `shared`.
     * `subroutine Initialize`
 - [ ] Move `stdout` and `stderr` to MAPL v3 usage.
+- [ ] Implement scalar-vector multiplication for History fields (see issue #1959).
 
 # Questions #
 * Should non-GC types, procedures, variables, etc. move to a subdirectory of generic?
