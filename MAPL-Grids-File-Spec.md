@@ -93,7 +93,7 @@ variables:
 ```
 
 # Generic XY grid
-This is a plain old regional rectilinear grid (so no assumptions are made about the periodicity in any direction or any special handling at the pole). The latitude and longitude vary as a function of both horizontal indices so the coordinates but be 2D arrays and when represented as an ESMF Grid no periodic or special pole handling is presumed. It looks a lot like the tripolar but has a global attribute to distinguish it from a Tripolar grid.
+This is a plain old regional rectilinear grid (so no assumptions are made about periodicity, pole handling or any special options like that). The latitude and longitude vary as a function of both horizontal indices so the coordinates but be 2D arrays and when represented as an ESMF Grid no periodic or special pole handling is presumed. It looks a lot like the tripolar but has a global attribute to distinguish it from a Tripolar grid.
 
 ```
 dimensions:
