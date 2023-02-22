@@ -1,5 +1,5 @@
 # Lat-Lon
-`
+```
 imensions:
         lon = 180 ;
         lat = 91 ;
@@ -23,7 +23,7 @@ variables:
                 time:units = "minutes since 2000-04-15 00:00:00" ;
                 time:time_increment = 60000 ;
                 time:begin_date = 20000415 ;
-`
+```
 
 # Cubed-Sphere
 
