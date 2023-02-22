@@ -42,6 +42,7 @@ The latitude and longitude arrays are double precision MONOTONICALLY INCREASING 
 
 # Tripolar
 The tripolar grid is a generic non-global rectilinear grid with a non-pole at the pole. Since the latitude and longitude both vary with both the 1st and 2nd horizontal index, the coordinates must be stored as 2D dimensional arrays. We also output the corners of the grid as standard which necessitates an extra 2 dimensions to store the corner values
+
 ```
 dimensions:
         XCdim = 73 ;
@@ -92,7 +93,56 @@ variables:
 ```
 
 # Generic XY grid
-This is a plain old regional rectilinear grid (so no assumptions are made about the periodicity in any direction or any special handling at the pole). The latitude and longitude vary as a function of both horizontal indices so the coordinates but be 2D arrays and when represented as an ESMF Grid no periodic or special pole handling is presumed.
+This is a plain old regional rectilinear grid (so no assumptions are made about the periodicity in any direction or any special handling at the pole). The latitude and longitude vary as a function of both horizontal indices so the coordinates but be 2D arrays and when represented as an ESMF Grid no periodic or special pole handling is presumed. It looks a lot like the tripolar but has a global attribute to distinguish it from a Tripolar grid.
+
+```
+dimensions:
+        XCdim = 73 ;
+        Xdim = 72 ;
+        YCdim = 37 ;
+        Ydim = 36 ;
+        time = UNLIMITED ; // (1 currently)
+variables:
+        double Xdim(Xdim) ;
+                Xdim:long_name = "Fake Longitude for GrADS Compatibility" ;
+                Xdim:units = "degrees_east" ;
+        double Ydim(Ydim) ;
+                Ydim:long_name = "Fake Latitude for GrADS Compatibility" ;
+                Ydim:units = "degrees_north" ;
+        double lons(Ydim, Xdim) ;
+                lons:long_name = "longitude" ;
+                lons:units = "degrees_east" ;
+        double lats(Ydim, Xdim) ;
+                lats:long_name = "latitude" ;
+                lats:units = "degrees_north" ;
+        double corner_lons(YCdim, XCdim) ;
+                corner_lons:long_name = "longitude" ;
+                corner_lons:units = "degrees_east" ;
+        double corner_lats(YCdim, XCdim) ;
+                corner_lats:long_name = "latitude" ;
+                corner_lats:units = "degrees_north" ;
+        float time(time) ;
+                time:begin_date = 20000416 ;
+                time:begin_time = 3000 ;
+                time:long_name = "time" ;
+                time:time_increment = 10000 ;
+                time:units = "minutes since 2000-04-16 00:30:00" ;
+        float example_variable(time, Ydim, Xdim) ;
+                AREA:_FillValue = 1.e+15f ;
+                AREA:add_offset = 0.f ;
+                AREA:fmissing_value = 1.e+15f ;
+                AREA:long_name = "MOM_ocean_area_at_t-points" ;
+                AREA:missing_value = 1.e+15f ;
+                AREA:regrid_method = "bilinear" ;
+                AREA:scale_factor = 1.f ;
+                AREA:standard_name = "MOM_ocean_area_at_t-points" ;
+                AREA:units = "m+2" ;
+                AREA:valid_range = -1.e+15f, 1.e+15f ;
+                AREA:vmax = 1.e+15f ;
+                AREA:vmin = -1.e+15f ;
+// global attributes:
+                :grid_type = "XY" ;
+```
 
 # Level Metadata (common across all grid formats)
 
