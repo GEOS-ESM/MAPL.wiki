@@ -87,6 +87,8 @@ variables:
                 AREA:valid_range = -1.e+15f, 1.e+15f ;
                 AREA:vmax = 1.e+15f ;
                 AREA:vmin = -1.e+15f ;
+// global attributes:
+                :grid_type = "Tripolar" ;
 ```
 
 # Generic XY grid
