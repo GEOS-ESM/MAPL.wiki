@@ -72,7 +72,7 @@ variables:
                 time:long_name = "time" ;
                 time:time_increment = 10000 ;
                 time:units = "minutes since 2000-04-16 00:30:00" ;
-        float AREA(time, Ydim, Xdim) ;
+        float example_variable(time, Ydim, Xdim) ;
                 AREA:_FillValue = 1.e+15f ;
                 AREA:add_offset = 0.f ;
                 AREA:fmissing_value = 1.e+15f ;
