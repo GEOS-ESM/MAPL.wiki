@@ -37,7 +37,7 @@ The latitude and longitude arrays are double precision MONOTONICALLY INCREASING 
 # Cubed-Sphere
 
 # Tripolar
-
+The tripolar grid is a generic non-global rectilinear grid with a non-pole at the pole. Since the latitude and longitude both vary as either the 1st or 2nd grid index vary the coordinates must be stored as 2D dimensional arrays. We also output the corners of the grid as standard which necessitates an extra 2 dimensions to store the corner values
 ```
 dimensions:
         XCdim = 73 ;
