@@ -31,7 +31,7 @@ variables:
                 PS:vmax = 1.e+15f ;
                 PS:valid_range = -1.e+15f, 1.e+15f ;
 ```
-The latitude and longitude arrays are double precision MONOTONICALLY increasing coordinates that either spend the entire globe or can be a regional (non-global lat-long grid).
+The latitude and longitude arrays are double precision MONOTONICALLY INCREASING values representing the latitudes or longitudes in degrees that either spend the entire globe or can be a regional (non-global lat-long grid).
 
 # Cubed-Sphere
 
