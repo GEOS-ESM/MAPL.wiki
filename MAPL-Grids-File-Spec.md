@@ -5,7 +5,7 @@ All gridded output and input in GEOS uses the convention that in variables, the 
 MAPL supports 4 rectilinear grid types. A single tile (this would be your Lat-Lon, Tripolar, or generic XY grid) and a multi-tile grid (Cubed-Sphere), where the grid is actual a set of rectilinear grids that have connections to the other tiles. In the literature and in other frames is sometimes referred to as a "mosaic".
 
 # Lat-Lon
-A Lat-Lon grid is a 2D dimension grid where the longitude is fixed as the 2nd index of the array varies and the latitude is fixed as the 1st index varies, hence why the coordinates can be 1-D variables.
+A Lat-Lon grid is a 2D dimension grid where the longitude is fixed as the 2nd index of the array varies and the latitude is fixed as the 1st index varies, hence why the coordinates can be 1-D variables. In other words the longitude has a 1 to 1 relationship between the 1st index, and the latitude a 1 to 1 relationship to the 2nd index.
 ```
 dimensions:
         lon = 180 ;
