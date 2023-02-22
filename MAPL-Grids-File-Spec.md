@@ -92,7 +92,7 @@ variables:
                 :grid_type = "Tripolar" ;
 ```
 
-# Generic XY grid
+# Generic XY grid (Currently being implemented)
 This is a plain old regional rectilinear grid (so no assumptions are made about periodicity, pole handling or any special options like that). The latitude and longitude vary as a function of both horizontal indices so the coordinates but be 2D arrays and when represented as an ESMF Grid no periodic or special pole handling is presumed. It looks a lot like the tripolar but has a global attribute to distinguish it from a Tripolar grid. Note this NOT a regional lat/lon grid, as the lat/lon grid has an assumption about the latitude and longitude and their relation to the index space that is not appropriate in the more general case.
 ```
 dimensions:
