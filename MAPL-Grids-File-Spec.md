@@ -2,6 +2,8 @@ This describes the NetCDF file format that is emitted and understood when readin
 
 All gridded output and input in GEOS uses the convention that in variables, the first indices represent the horizontal (this may be 2 of 3 depending on the grid type), then follows "levels", the finally time. 
 
+MAPL supports 4 rectilinear grid types. A single tile (this would be your Lat-Lon, Tripolar, or generic XY grid) and a multi-tile grid (Cubed-Sphere), where the grid is actual a set of rectilinear grids that have connections to the other tiles. In the literature and in other frames is sometimes referred to as a "mosaic".
+
 # Lat-Lon
 A Lat-Lon grid is a 2D dimension grid where the longitude is fixed as the 2nd index of the array varies and the latitude is fixed as the 1st index varies, hence why the coordinates can be 1-D variables.
 ```
@@ -34,12 +36,12 @@ variables:
                 PS:vmax = 1.e+15f ;
                 PS:valid_range = -1.e+15f, 1.e+15f ;
 ```
-The latitude and longitude arrays are double precision MONOTONICALLY INCREASING values representing the latitudes or longitudes in degrees that either span the entire globe or can be a regional (non-global lat-long grid).
+The latitude and longitude arrays are double precision MONOTONICALLY INCREASING values representing the latitudes or longitudes in degrees that either span the entire globe or can be a regional patch.
 
 # Cubed-Sphere
 
 # Tripolar
-The tripolar grid is a generic non-global rectilinear grid with a non-pole at the pole. Since the latitude and longitude both vary as either the 1st or 2nd grid index vary the coordinates must be stored as 2D dimensional arrays. We also output the corners of the grid as standard which necessitates an extra 2 dimensions to store the corner values
+The tripolar grid is a generic non-global rectilinear grid with a non-pole at the pole. Since the latitude and longitude both vary with both the 1st and 2nd horizontal index, the coordinates must be stored as 2D dimensional arrays. We also output the corners of the grid as standard which necessitates an extra 2 dimensions to store the corner values
 ```
 dimensions:
         XCdim = 73 ;
@@ -88,7 +90,7 @@ variables:
 ```
 
 # Generic XY grid
-
+This is a plain old regional rectilinear grid (so no assumptions are made about the periodicity in any direction or any special handling at the pole). The latitude and longitude vary as a function of both horizontal indices so the coordinates but be 2D arrays.
 # Level Metadata (common across all grid formats)
 
 # Time Metadata (common across all grid formats)
