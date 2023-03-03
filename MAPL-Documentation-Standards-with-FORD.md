@@ -1,3 +1,17 @@
+
+- [1 Introduction](#1-introduction)
+- [2 Description of FORD](#2-description-of-ford)
+- [3 Templates](#3-templates)
+  * [3.1 Main Program](#31-main-program)
+  * [3.2 Modules](#32-modules)
+  * [3.3 Subroutines/Functions](#33-subroutines-functions)
+  * [3.4 Derived Types](#34-derived-types)
+- [4 FORD Project File](#4-ford-project-file)
+- [References](#references)
+- [A Documenting the Module MAPL_CapOptionsMod](#a-documenting-the-module-mapl-capoptionsmod)
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
 #### Abstract
 This report describes the standards we can follow to document the MAPL source code using FORD tags.
 In particular, we present where and how appropriate comments can be included to automatically generate documentations with FORD.
