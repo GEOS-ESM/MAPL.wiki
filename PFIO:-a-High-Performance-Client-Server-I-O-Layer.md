@@ -1,4 +1,37 @@
-# Introduction
+
+# Content
+
+- [1 Introduction](#1-introduction)
+- [2 Types of `Oserver`](#2-types-of--oserver-)
+  * [2.1 Simple Server or MpiServer Class](#21-simple-server-or-mpiserver-class)
+    + [Command Line](#command-line)
+  * [2.2 MultiGroupServer Class](#22-multigroupserver-class)
+    + [Command Line](#command-line-1)
+      - [`n1` processes for the model and `n2` processes for the `MpiServer`](#-n1--processes-for-the-model-and--n2--processes-for-the--mpiserver-)
+      - [`n1` processes for the model and `n2` processes for the `MultiGroupServer`](#-n1--processes-for-the-model-and--n2--processes-for-the--multigroupserver-)
+      - [Passing a vector of `oservers`](#passing-a-vector-of--oservers-)
+      - [Passing a vector of `oservers` and the `MultiGroupServer`](#passing-a-vector-of--oservers--and-the--multigroupserver-)
+      - [`MpiServer` using one-sided `MPI_PUT` and shared memory](#-mpiserver--using-one-sided--mpi-put--and-shared-memory)
+      - [Additional Options](#additional-options)
+- [3 Profiling Features of PFIO](#3-profiling-features-of-pfio)
+- [4 Recommendations](#4-recommendations)
+- [5 Exercising PFIO](#5-exercising-pfio)
+  * [5.1 PFIO Programming](#51-pfio-programming)
+    + [Step 1: Collection Creation](#step-1--collection-creation)
+      - [Define Dimensions](#define-dimensions)
+      - [Define Dimension Variable](#define-dimension-variable)
+      - [Define Variable](#define-variable)
+      - [Set File Attribute](#set-file-attribute)
+      - [Create File Collection](#create-file-collection)
+    + [Step 2: Passing Data to PFIO](#step-2--passing-data-to-pfio)
+  * [5.2 Example with a Standalone Code](#52-example-with-a-standalone-code)
+  * [5.3 Performance Analysis](#53-performance-analysis)
+- [6 Examples of the Implementation of PFIO in non-GEOS Application](#6-examples-of-the-implementation-of-pfio-in-non-geos-application)
+  * [6.1 Land Information System](#61-land-information-system)
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
+# 1 Introduction
 
 GEOS-5 related applications (such as `GEOSgcm`, `GEOSctm`, `GEOSldas`, `GCHP`, etc.) produce a lot of output files that consist of several file collections that individually have their own set of fields and are created at different time frequencies (every hour, three  hours, etc.).
 As the model resolution increases, the amount of data generated significantly grows, and may become overwhelming for the file system especially if one processor is in charge of reading in or writing out all files.
@@ -23,9 +56,9 @@ In this document, we explain when and how to configure the PFIO Server to run on
 We also provide general recommendations on how to properly configure the PFIO Server in order to get the best possible performance.
 It is important to note that it is up to users to run their application multiple times to determine the optimal PFIO Server configuration.
 
-# Types of `Oserver`
+# 2 Types of `Oserver`
 
-## Simple Server or MpiServer Class
+## 2.1 Simple Server or MpiServer Class
 
 This particular configuration can be seen as the case where there is no distinction between the compute nodes and the IO nodes. 
 <!--- If users are not aware of the PFIO features and capabilities, they will run their application using MPI processes. --->
@@ -65,7 +98,7 @@ The `Client` and `Oserver` are sequentially working together.
 When `Client` sends data, it actually makes a copy, then the `Oserver` takes over the work,
 i.e., shuffling data and writing data to the disk. After `MpiServer` is done, the `Client` moves on.
 
-## MultiGroupServer Class
+## 2.2 MultiGroupServer Class
 
 For exploiting asynchronous output when using HISTORY, we recommend using the `MultiGroupServer` option for the PFIO Server. 
 With PFIO Server, the model (or application) does not write the data to the disk directly. 
@@ -103,7 +136,7 @@ mpirun -np npes executable_file –npes_model n1 --npes_output_server n2
 - If  `--isolate_nodes` is set to false (by default, it is true), the `oserver` and `client` can co-exist in the same node, and $npes = n1 + n2$.
 - `--npes_output_server n2` can be replaced by  `--nodes_output_server n2`. Then the $npes = \lceil \frac{n1}{n} \rceil \times n + n2 \times n$.
 
-#### `n1` processes for the model and `n2` processes for the `MultiGroupServer` 
+#### `n1` processes for the model and `n2` processes for the `MultiGroupServer`
 
 ```bash
 mpirun -np npes executable_file –npes_model n1 --npes_output_server n2 --oserver_type multigroup --npes_backend_pernode n3
@@ -154,7 +187,7 @@ mpirun -np npes executable_file –npes_model n1 --npes_output_server n2 --one_n
 - After the client sends history data to the `Oserver`, by default it waits and makes sure all the data is sent even it uses non-blocking `isend`. If this option is set to true, the client copies the data before non-blocking `isend`. 
 It waits and cleans up the copies next time when it re-uses the `Oserver`.
 
-# Profiling Features of PFIO
+# 3 Profiling Features of PFIO
 
 PFIO has an internal profiling tool that collects the time spent on its operations. 
 To turn on the tool, users need to add the command line option `--with_io_profiler`.
@@ -175,7 +208,7 @@ Note that the timing statistics for `--receive_data` and `--forward_data` are cr
 
 
 
-# Recommendations
+# 4 Recommendations
 
 **For the best performance, users should try different configurations of PFIO for a specific run.** 
 They will generally find that after several trials they will hit a limit where the wall-clock time does not decrease despite adding more resources. 
@@ -208,9 +241,9 @@ The run command line would look like
 mpirun -np TOTAL_PES ./GEOSgcm.x --npes_model NUM_MODEL_PES --nodes_output_server O_NODES --oserver_type multigroup --npes_backend_pernode NPES_BACKEND
 ```
 
-# Exercising PFIO
+# 5 Exercising PFIO
 
-## PFIO Programming
+## 5.1 PFIO Programming
 
 PFIO handles [netCDF](https://docs.unidata.ucar.edu/netcdf-fortran/current/) files and therefore follows the netCDF steps to create files.
 However, the processes in PFIO are simpler because it works only with variable names instead of variable identifier (as in netCDF). Here are the key features code developers need to know while programming with PFIO:
@@ -303,7 +336,7 @@ Here, `ArrayReference` takes the local data and transforms it to a PFIO pointer 
 'i1',  'j1` and `k1` are local domain starting indices with respected to the global domain.
 
 
-## Example with a Standalone Code
+## 5.2 Example with a Standalone Code
 The PFIO source code comes with a standalone test program:
 
 ```
@@ -323,7 +356,7 @@ mpiexec -np 56 pfio_MAPL_demo.x --npes_model 28 --oserver_type multigroup --node
 
 - The frontend has $28-5=23$ processes and the backend has $5$ processes.
 
-## Performance Analysis
+## 5.3 Performance Analysis
 We create a collection that contains:
 - one 2D variable (`IMxJM`)
 - one 3D variable (`IMxJMxKM`)
@@ -401,9 +434,9 @@ with 5 Backend PEs/node
  
  ***
 
-# Examples of the Implementation of PFIO in non-GEOS Application
+# 6 Examples of the Implementation of PFIO in non-GEOS Application
 
-## Land Information System
+## 6.1 Land Information System
 The [Land Information System](https://lis.gsfc.nasa.gov/) (LIS) is a software framework for high performance terrestrial hydrology modeling and data assimilation developed with the goal of integrating satellite and ground-based observational data products and advanced modeling techniques to produce optimal fields of land surface states and fluxes.
 In LIS, model calculations are embarrassedly parallel and the I/O procedures are done by the root processor.
 As we increase the number of cores to integrate LIS, IO dominates and the overall timing performance significantly deteriorates.
