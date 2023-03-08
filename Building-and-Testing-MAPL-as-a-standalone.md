@@ -42,8 +42,10 @@ Note 1:  The one dependency that could be eliminated here is FLAP.   It is only 
 
 Note 2:  We are assuming that MPI is available in the desired computing environment and offer no instructions for building and installing MPI.
 
-## Baselibs All-in-One
+## Baselibs
+
 Baselibs can be obtained here:
+
 https://github.com/GEOS-ESM/ESMA-Baselibs
 
 Before building make sure you have these environment variables set for you chosen compilers:
@@ -56,66 +58,76 @@ $ export CXX=...
 ```
 
 Then, be certain that the MPI wrappers (mpif90/mpifort/..., mpicc, mpicxx) are in your path.
-### Building baselibs with GNUmake
 
-In theory if the above is true you can build baselibs like so with GNUmake. For the sake of this example I will assume you want to build baselibs v6.2.13 and note that I am assuming it is Intel MPI you are using if you have a different flavour of MPI you will need specify that. 
+### Building Baselibs with GNUmake
+
+In theory if the above is true you can build baselibs like so with GNUmake. For the sake of this example I will assume you want to build Baselibs v7.8.1 and note that I am assuming it is Intel MPI you are using if you have a different flavour of MPI you will need specify that. 
 ```
-mkdir ESMA-Baselibs-6.2.13
-cd ESMA-Baselibs-6.2.13
-git clone --recurse-submodules -b v6.2.13 https://github.com/GEOS-ESM/ESMA-Baselibs.git src
-cd src
+mkdir ESMA-Baselibs-7.8.1
+cd ESMA-Baselibs-7.8.1
+wget https://github.com/GEOS-ESM/ESMA-Baselibs/releases/download/v7.8.1/ESMA-Baselibs-v7.8.1.COMPLETE.tar.xz
+cd ESMA-Baselibs-v7.8.1
 make download
-make -j30 install ESMF_COMM=intelmpi BUILD=ESSENTIALS CONFIG_SETUP=ifort_2021.3.0-intelmpi_2021.3.0
+make -j10 install ESMF_COMM=intelmpi BUILD=ESSENTIALS CONFIG_SETUP=ifort_2021.6.0-intelmpi_2021.6.0
 ```
 
-Once baselibs is built, you would need to point the g5_modules in your MAPL clone to the correct baselibs and make sure any modules you need are loaded on your system. From there you would build as detailed in the beginning of the document.
+Once Baselibs is built, you would need to point the g5_modules in your MAPL clone to the correct baselibs and make sure any modules you need are loaded on your system. From there you would build as detailed in the beginning of the document.
 
 ## Anything beyond this point is not for the faint of heart..., it's really much easier if you just build our baselibs. You have been warned and the following instructions have not been tested or may be incomplete.
 
-### Building with CMAKE
-
-In theory someone put here you can build baselibs with CMAKE, but I have not tried that. YMMV
-To build a needed-libraries-only version of Baselibs, you can do the following:
-```
-$ git clone https://github.com/mathomp4/ESMA-Baselibs-MAPL.git Baselibs
-$ cd Baselibs
-$ mkdir build
-$ cd build
-$ cmake .. -DCMAKE_Fortran_COMPILER=<...> -DCMAKE_CC_COMPILER=<...> -DCMAKE_CXX_COMPILER=<...>
-           -DMPI_Fortran_COMPILER=<...> -DMPI_C_COMPILER=<...> -DMPI_CXX_COMPILER=<...>
-$ make -jN install
-```
-This will build everything including ESMF (branch: `master`). The system will attempt to autodetect `ESMF_COMPILER` and `ESMF_COMM`, though you can pass them in. The system will also try and create an installation directory parallel to `build` with a name built from `ESMF_COMM` and `ESMF_COMPILER`, though this can be overridden with `-DCMAKE_INSTALL_PREFIX=<path>`.
-
-**Note 1:** The `cmake` step above must be done on a machine with internet access as it downloads/clones the needed libraries. 
-
-**Note 2:** On many systems, the paths to the compilers and MPI wrappers will be automatically determined by the environment. 
-
 # Build MAPL
 
-1. Clone MAPL
-    ```script
-    $ git clone -b develop git@github.com:GEOS-ESM/MAPL.git
-    ```
-2. Create a build directory
+## Obtaining MAPL
+
+### Git + Mepo
+
+If you want to clone MAPL via Git, you'll also need to get mepo:
+
+https://github.com/GEOS-ESM/mepo/
+
+which is our tool to handle our subrepositories. mepo is a Python3 script that needs PyYAML, and all you need to do is add the repo to your path.
+
+Once you have mepo:
+
+```
+git clone -b v3.25.2 https://github.com/GEOS-ESM/MAPL.git
+cd MAPL
+mepo clone
+```
+
+Note that git clone is the only way to get non-tags of MAPL.
+
+### Complete Tarfile
+
+The other easier way to get MAPL is via a "complete" tarfile. You can find these in the Assets for a version, such as here:
+
+https://github.com/GEOS-ESM/MAPL/releases/tag/v2.35.2
+
+where you will see:
+
+```
+MAPL-v2.27.0.COMPLETE.tar.xz
+```
+
+This tarfile has had `mepo` run on it and is "complete".
+
+## Building MAPL
+
+1. Create a build directory
    ```script
    $ mkdir <build-dir>
    $ cd <build-dir>
    ```
-3. Configure cmake
+2. Configure cmake
    ```script
    $ cmake -DCMAKE_PREFIX_PATH=<install-dir> -DESMF= -DNETCDF=
    ```
-4. Build and run unit tests
+3. Build and run unit tests
    ```script
    $ make -j 
    $ make -j tests
    $ ctest -V
 
-**Note 1:** These changes currently only work on the `develop` branch of MAPL.   Soon the `master` branch will be updated.
-
-**Note 2:** The `cmake` step above must be done on a machine with internet access as it downloads/clones the needed libraries.
-
-**Note 3:** The `make tests` step must be done _after_ the regular make step.   This is because some dependencies are not correctly captured in the pFUnit macro used to define the tests.
+**Note:** The `make tests` step must be done _after_ the regular make step.   This is because some dependencies are not correctly captured in the pFUnit macro used to define the tests.
 
 
