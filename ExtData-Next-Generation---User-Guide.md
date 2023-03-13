@@ -103,6 +103,7 @@ Samplings:
 * `update_frequency` - ISO time duration, the frequency that the pointer will be updated, default is every time ExtData runs
 * `update_offset` - ISO time duration representing an offset applied to the current time when updating the pointer. Note the offset has NO effect on WHEN the pointer gets updated. This is an offset applied to the current time once it has been decided that it is time to update the pointer.
 * `source_time` - restrict usage of dataset to this time range specified as "IOS time 1/ISO time 2", if outside of this range use the rules for extrapolation outside of dataset. Example use would be to use a single year from a multiple year dataset as climatology. Obviously this must be a subset of the valid range of data in the file. Another obvious use is to reproduce a forecast (maybe now you have data, but what to simulate the time you did not have it)
+* `exact` - new from v2.32.0, when filling the field in the file interpolate step, only use the data if the time is exactly the time the data exists on disk, otherwise set the field to MAPL_UNDEF. Note this is different from setting time_interpolation to false, as if you set time_interpolation to false, it just sets the value to the last bracket in the past where as this is more draconian and sets it to data you should not use.
 
 ## 4.4 Exports
 The rule consists of a key/value mapping where the key is the name of the import to be filled (`variable_name_in_field`) and the value is the list of options for that key.
@@ -122,6 +123,7 @@ Exports:
 * `linear_transformation` - shift and scale parameters to apply to the field i.e. `[1.0,2.0]` default none, the sample shown for each value in the field being filled would be like this `output(i,j)=1.0+2.0*output(i,j)`, finally note if you set the collection to `dev/null` the linear transformation is still applied (i.e. if you want to set to something other than zero, so only the shift matters)
 * `regrid` - regridding method, options "BILINEAR", "CONSERVE", "VOTE", "FRACTION;value", default bilinear
 * `sample` - this is either one of the keys in the Sampling map or you can inline the sampling options. I.E. `sample: sample1` or `sample: {time_interpolation: false}`. This is optional, if not provided uses the defaults for all.
+* `fail_on_missing_file` - new from v3.32.0, basically this says, if you are still accessing a dataset in the "normal" mode, not as a climatology or any sort of outside the data persistence, then if a file in the sequence is "missing", i.e. the next file in the sequence can't be found, the bracket is set to MAPL undef rather than just crashing and ExtData just continues on.
 
 Vector handling - sometimes `ExtData` might get a pair of fields that represent of vector pair and should be treated as such when regridding for example. This can be specified using a rule like:
 
