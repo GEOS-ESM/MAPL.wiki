@@ -286,6 +286,31 @@ module module_name
     end type my_type
 ```
 
+### 3.5 Important Remarks
+
+#### Use of `!!`
+- We use `!!` only for the description of dummy arguments of routines. 
+- Do not use `!!` anywhere else in the code. Otherwise, FORD will document that line.
+
+#### New Line in Dummy Argument Description
+If we want the description of a dummy argument to span over several lines, we need to include at least three (might be two) white spaces at the end of each line with `!!`. For instance, in the description of the argument `a`, several white spaces are added at the eten of `!! Opposite`.
+
+```fortran
+   real function calc_area( a, b, c )
+      ! This line will not be documented.
+      real, intent(in)  :: a !! Opposite    
+                            !! More comments on the opposite.  
+      real, intent(in)  :: b !! Adjacent
+      real, intent(in) :: c  !! Hypothenus
+      real :: s
+      s = (a + b + c) / 2.0
+      calc_area = sqrt(s*(s-a)*(s-b)*(s-c))
+   end function calc_area
+```
+####  `#nclude` Statement
+
+All `#include` statements need to be placed before FORD documentation sections (starting with `!>`). Otherwise, FORD will try to include the content of the include file in the documentation.
+
 ## 4 FORD Project File
 
 FORD uses a project file to set options needed to generate documentation. 
@@ -366,6 +391,7 @@ fpp_extensions: F90
 [3] W. Spencer Smith and Nirmitha Koothoor (2016) A Document-Driven Method for Certifying Scientific Computing Software for Use in Nuclear Safety Analysis, `Nuclear Engineering and Technology`, 48(2), p. 404-418, [https://doi.org/10.1016/j.net.2015.11.008]({https://doi.org/10.1016/j.net.2015.11.008).
 
 ## A Documenting the Module MAPL_CapOptionsMod
+It is required that all `#include` statements come before the FORD documentation section, i.e., anything starting with `!>`.
 
 ```
 !------------------------------------------------------------------------------
@@ -373,12 +399,14 @@ fpp_extensions: F90
 !                    Goddard Earth Observing System (GEOS)                    !
 !                                 MAPL Component                              !
 !------------------------------------------------------------------------------
-!>### MODULE: `mapl_CapOptionsMod`
-! Contains functions to initialize and copy command line parameters.
 
 #include "MAPL_ErrLog.h"
 #include "unused_dummy.H"
-
+!
+!>
+!### MODULE: `mapl_CapOptionsMod`
+! Contains functions to initialize and copy command line parameters.
+!
 module mapl_CapOptionsMod
    use ESMF
    use mapl_KeywordEnforcerMod
