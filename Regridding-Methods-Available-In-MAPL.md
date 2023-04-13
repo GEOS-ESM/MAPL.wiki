@@ -84,3 +84,4 @@ keyword values for regrid_method key in both a History collection and in an ExtD
 * `CONSERVE_HFLUX` - regrid horizontal fluxes in an exact manner for integral grid resolution ratios. Really should only be used when reading in mass fluxes in ExtData. 
 * `BILINEAR_MONOTONIC` - ESMF bilinear + custom dynamic mask to ensure they any destination values that are greater than a source value are renormalized to maximum source value. This normally should not be the case but in the event that all source points are identical or very close numerically there is a chance due to the normal imprecision of floating point math that the destination points could be a few machine epsilon greater than the source points. Use this if such a result would is unacceptable.
 * `CONSERVE_MONOTONIC` - ESMF 1st order conserve + the above details the same as the BILINEAR_MONOTONIC
+* `NEAREST_STOD` - ESMF nearest source to destination. In other words, the nearest neighbor
