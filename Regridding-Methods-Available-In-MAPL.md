@@ -77,7 +77,7 @@ call regrid_handle%regrid(ptr_u_in,ptr_v_in,ptr_u_out,ptr_v_out)
 keyword values for regrid_method key in both a History collection and in an ExtData2G entry:
 * `BILINEAR` - ESMF bilinear
 * `CONSERVE` - ESMF 1st order conservative
-* `VOTE` -  ESMF custom dynamic regridding options on 1st order conservative regridding to implement method that  provide for “voting” (majority of tiles on exchange grid wins). Useful for source data that represents a discrete value, like some sort of region mask.
+* `VOTE` -  ESMF custom dynamic regridding options on 1st order conservative regridding to implement method that  provide for “voting” (the value from the source cell with the greatest overlap with the destination cell is used as the value of the destination). Useful for source data that represents a discrete value, like some sort of region mask.
 * `FRACTION` - ESMF custom dynamic regridding options on 1st order conservative regridding to implement method that  provide for “fraction” (what fraction of tiles on exchange grid have a specific value)
 * `CONSERVE_2ND` - ESMF 2nd order conservative
 * `PATCH` - ESMF 2nd order bilinear
