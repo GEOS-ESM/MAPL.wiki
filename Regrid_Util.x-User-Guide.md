@@ -20,7 +20,7 @@ Note options have been added as the program has grown beyond the initial command
 * -nx x decomposition to use for the decomposition of the target grid
 * -ny y decomposition to use for the decomposition of the target grid
 * -t date and time to select if the file contains multiple time slices (for example 20000415 210000)
-* -method regridding method options are "bilinear", "conservative", "conservative2", "patch", default bilinear. These correspond to the underlying ESMF regridding methods. For more information about the ESMF regridding methods see this document: https://earthsystemmodeling.org/docs/release/latest/ESMF_refdoc/node3.html#SECTION03023000000000000000
+* -method regridding method, the available options are defined here and follow what one can specify in History: https://github.com/GEOS-ESM/MAPL/wiki/Regridding-Methods-Available-In-MAPL#specifying-regridding-methods-in-extdata-and-history-in-mapl-v2220-and-greater. These correspond to the underlying ESMF regridding methods. For more information about the ESMF regridding methods see this document: https://earthsystemmodeling.org/docs/release/latest/ESMF_refdoc/node3.html#SECTION03023000000000000000
 * -vars specify a comma separated (no spaces!) list of variables to regrid that subset of the variables from the input file only
 * -tp_in tripolar file for input grid is the input file is on a tripolar gird
 * -tp_out tripolar file for output grid if output grid is tripolar
