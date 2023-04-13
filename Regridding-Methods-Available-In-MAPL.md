@@ -74,7 +74,7 @@ call regrid_handle%regrid(ptr_u_in,ptr_v_in,ptr_u_out,ptr_v_out)
 ```
 
 # Specifying Regridding Methods in ExtData and History (in MAPL v2.22.0 and greater)
-keyword values for regrid_method key in both a History collection and in an ExtData2G entry:
+keyword values for regrid_method key in both a History collection, ExtData2G entry, and Regrid_Util.x:
 * `BILINEAR` - ESMF bilinear
 * `CONSERVE` - ESMF 1st order conservative
 * `VOTE` -  ESMF custom dynamic regridding options on 1st order conservative regridding to implement method that  provide for “voting” (the value from the source cell with the greatest overlap with the destination cell is used as the value of the destination). Useful for source data that represents a discrete value, like some sort of region mask.
