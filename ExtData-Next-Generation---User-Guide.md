@@ -238,6 +238,7 @@ Exports:
 Here, we will touch on some "special" cases that may not be obvious. 
 
 * Time Invariant Data Collections: A scenario is for you to have something like a region mask that does not vary in time, so you will have a single file with no tokens in the template and a single time. This can be easily handled by simply setting the extrapolation keyword to `persist_closest`. You do not need to specify an information like a valid time range or source time. In this trivial case it is smart enough to realize what the valid range is. And by setting the interpolation to `persist_closet`, it will just use the closet value, which is the only value!
+* Tile fields: As MAPL v2.40 ExtData2G can now fill fields that are on MAPL tiles if supplied with a file in the tile format which has a single non-time dimension named `tile_index`
 
 ## 4.8 Old to New ExtData Conversion Examples
 In this section, we will go over common cases for the old ExtData and how you would express this syntactically in the new ExtData.
