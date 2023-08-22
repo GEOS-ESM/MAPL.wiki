@@ -1,5 +1,7 @@
 # Introduction
-
+The MAPL CapGridComp is a special component in a MAPL hierarchy provided for the convenience of users. It provides two main functions.
+- Provide a place "hang" the root component of the MAPL hierarchy off of, as well as drive two service components, MAPL_HISTORY and MAPL_EXTDATA
+- Control overall time stepping and clock for the MAPL hierachy.
 # CAP.rc File
 
 # cap_restart file
