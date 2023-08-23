@@ -4,6 +4,9 @@ The overall instructions for the MAPL tutorials can be found in this [README](ht
 
 It will detail how to run the tutorials. Note each tutorial case has its own readme in the corresponding tutorial directory. For example the README for the first tutorial is [here](https://github.com/GEOS-ESM/MAPL/blob/main/tutorial/mapl_tutorials/hello_world/README.md)
 
+## Running on your Local Machine or NASA Computing Center
+If you can and have built MAPL either on a NASA computer resource like NCCS or NAS, or have built MAPL on your local Linux or MacOS machine, you can just run the tutorials. There is no need bother with the next section on running in a container. That is for people who can not build MAPL themselves.
+
 ## Containers
 
 The MAPL Tutorials can also be run in our containers as well. When MAPL is released, two containers are built, one using GCC compilers and Open MPI and one using Intel compilers and Intel MPI. The containers can be found at both [Docker Hub](https://hub.docker.com/r/gmao/mapl/tags) and on [GCHR](https://github.com/GEOS-ESM/MAPL/pkgs/container/mapl). 
