@@ -203,7 +203,7 @@ Here is an example input file:
 Samplings:
   daily_noclim: {update_reference_time: "0" ,update_frequency: PT24H, update_offset: PT12H}
   daily_clim:   {update_reference_time: "0" ,update_frequency: PT24H, update_offset: PT12H, extrapolation: clim}
-  persist:      {extrapolation: persist_closet}
+  persist:      {extrapolation: persist_closest}
 
 Collections:
   qfed_su:           {template: $(PIESA)/sfc/QFED/v2.4r6/Y%y4/M%m2/qfed2.emis_so2.005.%y4%m2%d2.nc4}
@@ -231,13 +231,13 @@ Exports:
   SU_AVIATION_CDS: {collection: /dev/null}
   SU_AVIATION_CRS: {collection: /dev/null}
   pSO2_OCS:        {collection: /dev/null}
-  SU_regionMask:   {collection: mask,              variable: REGION_MASK,    sample: {extrapolation: persist_closet}}
+  SU_regionMask:   {collection: mask,              variable: REGION_MASK,    sample: {extrapolation: persist_closest}}
 ```
 
 ## 4.7 Special Cases
 Here, we will touch on some "special" cases that may not be obvious. 
 
-* Time Invariant Data Collections: A scenario is for you to have something like a region mask that does not vary in time, so you will have a single file with no tokens in the template and a single time. This can be easily handled by simply setting the extrapolation keyword to `persist_closest`. You do not need to specify an information like a valid time range or source time. In this trivial case it is smart enough to realize what the valid range is. And by setting the interpolation to `persist_closet`, it will just use the closet value, which is the only value!
+* Time Invariant Data Collections: A scenario is for you to have something like a region mask that does not vary in time, so you will have a single file with no tokens in the template and a single time. This can be easily handled by simply setting the extrapolation keyword to `persist_closest`. You do not need to specify an information like a valid time range or source time. In this trivial case it is smart enough to realize what the valid range is. And by setting the interpolation to `persist_closest`, it will just use the closest value, which is the only value!
 * Tile fields: As MAPL v2.40 ExtData2G can now fill fields that are on MAPL tiles if supplied with a file in the tile format which has a single non-time dimension named `tile_index` and a time dimension. This will allow gridded components that live on tiles (basically anything below GEOS_SurfaceGridComp) and currently use MAPL_ReadForcing to transition to using NetCDF files via ExtData. Unlike gridded input that can be spatial transformed, the tile data cannot, as this is simple something we currently cannot do period with tile data. This is not some limitation of ExtData but rather MAPL as a whole. So the file must be the correct file for the fields you intend to fill. So unlike the gridded data where we can have one set of data on a horizontal resolution that can be regridded, for each different model configuration you would need to specify the right tile data. All ExtData does is read the tiles and distribute them according to the attached mask on the grid. This mask is of course determined by how the tiles are "attached" the atmosphere or ocean grid in GEOS. 
 
 ## 4.8 Old to New ExtData Conversion Examples
@@ -259,7 +259,7 @@ Collections:
   my_coll:
      template: my_template
 Exports:
-  myvar: {variable: filevar, collection: my_coll, regrid: CONSERVE, scale: [2.0 3.0]}
+  myvar: {variable: filevar, collection: my_coll, regrid: CONSERVE, linear_transformation: [2.0 3.0]}
 ```
 
 ### 4.8.2 How to Expression Refresh Template - Non Climatology
