@@ -35,6 +35,7 @@ horizontal_grids:
 vertical_grids:
   vert_1:
     ref_var: T
+    levels: [1000, 975, 950, 925, 900, 875, 850, 825, 800, 775, 750, 725, 700, 650, 600, 550, 500, 450, 400, 350, 300, 250, 200, 150, 100, 70, 50, 40, 30, 20, 10, 7, 5, 4, 3, 2, 1, 0.7, 0.5, 0.4, 0.3, 0.2, 0.1, 0.07, 0.05, 0.04, 0.03, 0.02]
   vert_2:
     ref_var: P
 
@@ -52,4 +53,47 @@ variable_sets:
   dyn:
     ...
   rad:
+
+collections:
+  geosgcm_prog:
+    horizontal_grid: geom_1
+    vertical_grid: vgrid_1
+    time_handling: daily_avg21
+    template: %e.%c.%y4%m2%d2_%h2%n2z.nc4
+    archive: %c/Y%y4
+    file_format: netcdf # default
+    regrid_method: conservative # default bilinear
+
+    fields:
+      - {name: AGCM::PHIS, alias: phis, other: ...}
+      - [DYN, [U,V], [u,v]] # vector (with alias)
+      - [AGCM::PHIS, phis]
+      - DYN%SLP # fortranic
+      - DYN::SLP # C++ ish but not friendly to YAML
+      - DYN.SLP # pythonic
+      - DYN~SLP
+      - DYN/SLP # problem for expressions (sigh)
+      - DYN.%
+      - [[DYN::U,DYN::V], [u,v]]
+      - [DYN::uv, [u,v]]
+
+
+  coll_2:
+    geom: geom_2
+    variables: dyn
+
+
+collections:
+  coll_1:
+    geom: geom_1
+    template:
+      - {PHIS, AGCM}
+      - {SLP, DYN}
+      - {[U,V], DYN}
+      - {PS, DYN}
+      ...
+
+  coll_2:
+    geom: geom_2
+    variables: dyn
 ```
