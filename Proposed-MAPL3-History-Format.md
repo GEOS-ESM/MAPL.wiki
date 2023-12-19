@@ -20,7 +20,7 @@ active_collections:
 ```
 
 # Horizontal and Vertical Grid Definitions
-
+- Does chunking go here?
 ```
 horizontal_grids:
   geom_1:
