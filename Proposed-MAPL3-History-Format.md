@@ -37,6 +37,7 @@ horizontal_grids:
 vertical_grids:
   vert_1:
     ref_var: P # Note that units the model uses won't match, need to do unit conversion
+    function: log
     levels: [1000, 975, 950, 925, 900, 875, 850, 825, 800, 775, 750, 725, 700, 650, 600, 550, 500, 450, 400, 350, 300, 250, 200, 150, 100, 70, 50, 40, 30, 20, 10, 7, 5, 4, 3, 2, 1, 0.7, 0.5, 0.4, 0.3, 0.2, 0.1, 0.07, 0.05, 0.04, 0.03, 0.02]
     unit: hPA 
 
