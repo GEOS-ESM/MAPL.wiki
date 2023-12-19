@@ -102,7 +102,7 @@ collections:
     regrid_method: conservative # default bilinear
 
     fields:
-      - {name: AGCM::PHIS, alias: phis, other: ...}
+      - {name: AGCM.PHIS, alias: phis, other: ...}
       - [DYN, [U,V], [u,v]] # vector (with alias)
       - [AGCM::PHIS, phis]
       - DYN%SLP # fortranic
@@ -113,7 +113,7 @@ collections:
       - DYN.%
       - [[DYN::U,DYN::V], [u,v]]
       - [DYN::uv, [u,v]]
-
+      - {name: sqrt(DYN.U^2+DYN.V^2), alias: wind_speed} # maybe this is how to do expressions if we are encoding component.item?
 
   coll_2:
     geom: geom_2
