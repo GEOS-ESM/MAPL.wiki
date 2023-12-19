@@ -80,6 +80,7 @@ variable_sets:
 ```
 
 # Collection Definition
+- Tile to grid, see MAPL2, don't want to forget, I assume the answer will be but in MAPL3 the old tile stuff goes away...
 ```
 collections:
   geosgcm_prog:
