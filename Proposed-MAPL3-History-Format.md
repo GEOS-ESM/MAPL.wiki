@@ -1,6 +1,6 @@
 # Proposed Format
 
-
+# Global Metadata
 ``` 
 version: 2
 experiment:
@@ -9,12 +9,17 @@ experiment:
   description:  >
     long string across
     many lines"
+```
 
+# Turn collections on or off
+````
 active_collections:
   - geosgcm_prog
   - geosgcm_surf
+```
 
-
+# Horizontal and Vertical Grid Definitions
+```
 horizontal_grids:
   geom_1:
     class: latlon
@@ -40,7 +45,10 @@ vertical_grids:
     function: log
     levels: [1000, 975, 950, 925, 900, 875, 850, 825, 800, 775, 750, 725, 700, 650, 600, 550, 500, 450, 400, 350, 300, 250, 200, 150, 100, 70, 50, 40, 30, 20, 10, 7, 5, 4, 3, 2, 1, 0.7, 0.5, 0.4, 0.3, 0.2, 0.1, 0.07, 0.05, 0.04, 0.03, 0.02]
     unit: hPA 
+```
 
+# Time Handling specification
+```
 time_specs:
   daily_avg21:
     mode: time-averaged # time-averaged, instantaneous, min, max
@@ -51,11 +59,18 @@ time_specs:
     frequency: P1M
     ref_time:    0H
 
+```
+
+# Variable sets
+```
 variable_sets:
   dyn:
     ...
   rad:
+```
 
+# Collection Definition
+```
 collections:
   geosgcm_prog:
     horizontal_grid: geom_1
@@ -85,6 +100,5 @@ collections:
   coll_2:
     geom: geom_2
     variables: dyn
-
 
 ```
