@@ -12,7 +12,7 @@ experiment:
 ```
 
 # Turn collections on or off
-- Note the DAS needs the ability to turn off mid run, see end datetime in time handling section, but maybe it should go here, just thinking out loud
+- Note the DAS needs the ability to turn off mid run, see end datetime in time handling section, but maybe it should go here, i.e. whether a collection is active has the time constrains here? just thinking out loud
 ```
 active_collections:
   - geosgcm_prog
