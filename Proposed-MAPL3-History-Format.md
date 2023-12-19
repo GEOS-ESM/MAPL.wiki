@@ -49,6 +49,7 @@ vertical_grids:
 ```
 
 # Time Handling specification
+Note that in MAPL2, the "monthly" is specified, but also is the key so that History knows to checkpoint the collection being monthly averaged, so something needs to tell it, this is special you need to checkpoint 
 ```
 time_specs:
   daily_avg21:
