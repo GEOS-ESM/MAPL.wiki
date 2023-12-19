@@ -62,6 +62,8 @@ collections:
     time_handling: daily_avg21
     template: %e.%c.%y4%m2%d2_%h2%n2z.nc4
     archive: %c/Y%y4
+    compression_level: 1
+    bit_shave: 12
     file_format: netcdf # default
     regrid_method: conservative # default bilinear
 
@@ -84,17 +86,4 @@ collections:
     variables: dyn
 
 
-collections:
-  coll_1:
-    geom: geom_1
-    template:
-      - {PHIS, AGCM}
-      - {SLP, DYN}
-      - {[U,V], DYN}
-      - {PS, DYN}
-      ...
-
-  coll_2:
-    geom: geom_2
-    variables: dyn
 ```
