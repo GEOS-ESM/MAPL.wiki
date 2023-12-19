@@ -12,7 +12,7 @@ experiment:
 ```
 
 # Turn collections on or off
-````
+```
 active_collections:
   - geosgcm_prog
   - geosgcm_surf
