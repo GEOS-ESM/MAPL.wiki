@@ -1,5 +1,5 @@
 # Proposed Format
-
+For reference, all keywords in old history collection can be found [here.](https://github.com/GEOS-ESM/MAPL/wiki/MAPL-History-Component#24-collections)
 # Global Metadata
 ``` 
 version: 2
