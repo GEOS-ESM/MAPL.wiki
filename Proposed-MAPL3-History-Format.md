@@ -70,6 +70,7 @@ time_specs:
     frequency: P3H
     ref_time: 0Z
     file_duration: P24H
+    file_ref_time: 0Z
   monthly:
     mode: time-averaged # time-averaged, instantaneous
     frequency: P1M
