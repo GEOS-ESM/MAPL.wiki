@@ -159,3 +159,5 @@ collections:
     time_handling: daily_avg21
     file_spec: daily_file
 ```
+
+**Or just say, every time we write to a file, you write to what the template evaluates to and so be it. That's all the control you have over what goes in what file. I like this in that it is easy.**
