@@ -53,7 +53,7 @@ vertical_grids:
 - Note that in MAPL2, the "monthly" is specified, but also is the key so that History knows to checkpoint the collection being monthly averaged, so something needs to tell it, this is special you need to checkpoint.
 - There's just no overlap with ExtData here, they just have such different requirements and function, the only thing they have in common is they have a notion a frequency, but that's it, so no point in bringing this up anymore.
 - The DAS requires the notion of an "end time", i.e. turn off a collection after a certain time
-- The old History has this duration idea if you want to have more than 1 time per file, but weird interaction with template, needs some thought, maybe this belongs as part of the collection, not here
+- _**The old History has this duration idea if you want to have more than 1 time per file, but weird interaction with template, needs some thought, maybe this belongs as part of the collection, not here**_
 ```
 time_specs:
   daily_avg21:
@@ -64,7 +64,8 @@ time_specs:
     mode: instantaneous # time-averaged, instantaneous, min, max
     frequency: P3H
     ref_time: 21H
-    end_datetime: 2000-04-15T06:00:00
+    end_datetime: 2000-04-15T03:00:00
+    start_datetime: 2000-04014T21:00:00 # if not present, should default to initial model/clock time
   daily_file:
     mode: instantaneous
     frequency: P3H
