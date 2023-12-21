@@ -2,7 +2,7 @@
 For reference, all keywords in old history collection can be found [here.](https://github.com/GEOS-ESM/MAPL/wiki/MAPL-History-Component#24-collections)
 
 Need to flesh out where these go, in with the time handling section or elsewhere:
-- file duration (i.e. multiple time steps per file)
+- file duration (i.e. multiple time steps per file) and really define what behavior we want, rather than the old History where it evolved haphazardly
 - turn on/off collection
 
 Esoteric features?
@@ -66,7 +66,7 @@ vertical_grids:
 - Note that in MAPL2, the "monthly" is specified, but also is the key so that History knows to checkpoint the collection being monthly averaged, so something needs to tell it, this is special you need to checkpoint.
 - There's just no overlap with ExtData here, they just have such different requirements and function, the only thing they have in common is they have a notion a frequency, but that's it, so no point in bringing this up anymore.
 - The DAS requires the notion of an "end time", i.e. turn off a collection after a certain time
-- **The old History has this duration idea if you want to have more than 1 time per file, but weird interaction with template, needs some thought, maybe this belongs as part of the collection, not here, also a bit tricky in that how does this play with the time averaging etc..**
+- **The old History has this duration idea if you want to have more than 1 time per file, but weird interaction with template, needs some thought, maybe this belongs as part of the collection, not here, also a bit tricky in that how does this play with the time averaging etc.., the more I think about it the duration is always relative to the reference time**
 ```
 time_specs:
   daily_avg21:
@@ -84,7 +84,6 @@ time_specs:
     frequency: P3H
     ref_time: 0Z
     file_duration: P24H
-    file_ref_time: 0Z
   monthly:
     mode: time-averaged # time-averaged, instantaneous
     frequency: P1M
@@ -147,7 +146,6 @@ What is if we define a file "spec", (I really don't know what to call this), so 
 file_specs:
    daily_file:
       template: %e.%c.%y4%m2%d2_%h2%n2z.nc4
-      file_ref_time: 0Z
       file_duration: P24H
 # and then the collection
 collections:
