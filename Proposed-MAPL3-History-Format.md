@@ -6,6 +6,7 @@ Need to flesh out where these go, in with the time handling section or elsewhere
 - turn on/off collection
 
 Esoteric features?
+- level selection?
 - file splitting, as before?
 - regex?
 
