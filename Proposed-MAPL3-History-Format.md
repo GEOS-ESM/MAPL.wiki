@@ -83,12 +83,14 @@ time_specs:
     mode: instantaneous
     frequency: P3H
     ref_time: 0Z
+    ref_date: 2000-04-14
     file_duration: P24H # maybe the duration should be an integer i.e. the number of times to right to a file?
-    file_reference_time: 0Z #maybe this should be the plain old ref_time?
+    file_ref_time: 0Z #maybe this should be the plain old ref_time?
+    file_ref_date: 2000-04-14 # see above comment
   monthly:
     mode: time-averaged # time-averaged, instantaneous
     frequency: P1M
-    ref_time:    0H
+    ref_time:    0Z
 
 ```
 
