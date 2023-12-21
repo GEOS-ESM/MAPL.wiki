@@ -1,5 +1,6 @@
 # Proposed Format
 For reference, all keywords in old history collection can be found [here.](https://github.com/GEOS-ESM/MAPL/wiki/MAPL-History-Component#24-collections)
+
 Need to flesh out where these go, in with the time handling section or elsewhere:
 - file duration (i.e. multiple time steps per file)
 - turn on/off collection
