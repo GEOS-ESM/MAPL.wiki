@@ -101,10 +101,11 @@ collections:
     file_format: netcdf # default
     regrid_method: conservative # default bilinear
 
+    delimiter = '.'
     fields:
       - {name: AGCM.PHIS, alias: phis, other: ...}
       - [DYN, [U,V], [u,v]] # vector (with alias)
-      - [AGCM::PHIS, phis]
+      - AGCM.PHIS     #  CA.bcEM   "'CA.bcEM' + P"    CA.bcEM + P
       - DYN%SLP # fortranic
       - DYN::SLP # C++ ish but not friendly to YAML
       - DYN.SLP # pythonic
@@ -112,8 +113,10 @@ collections:
       - DYN/SLP # problem for expressions (sigh)
       - DYN.%
       - [[DYN::U,DYN::V], [u,v]]
-      - [DYN::uv, [u,v]]
-      - {name: sqrt(DYN.U^2+DYN.V^2), alias: wind_speed} # maybe this is how to do expressions if we are encoding component.item?
+      - DYN.uv
+      - [DYN.uv, [uh, vh]]
+      - {name: DU.x + SU.y, alias: weird}
+      - {name: sqrt(DYN.uv[1]**2+dyn.uv[2]**2), alias: wind_speed} # maybe this is how to do expressions if we are encoding component.item?
 
   coll_2:
     geom: geom_2
