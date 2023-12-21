@@ -126,7 +126,10 @@ collections:
 ```
 
 # File duration musings
-What is if we define a file "spec", not a good name, just don't know what to call it, so the collection doesn't define the template. 
+Old History has this notion of a file duration but its not clean what we really mean by this.
+The whole notion of a file duration gets tricky once the samplers and time-averaging starts interacting with decisions when to write to a new file. **We need to decide what we really want as it is just a mess now in History.**
+In other words the idea of the file duration is separate from this like time-averaging, it's just about what goes in what file, when it's time to write, not matter how the data was prepared.
+What is if we define a file "spec", (I really don't know what to call this), so the collection doesn't define the template. 
 ```
 file_specs:
    daily_file:
