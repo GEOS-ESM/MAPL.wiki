@@ -30,6 +30,8 @@ active_collections:
 
 # Horizontal and Vertical Grid Definitions
 - Does chunking go here?
+- What about things like selecting certain levels for output?
+
 ```
 horizontal_grids:
   geom_1:
