@@ -53,7 +53,7 @@ vertical_grids:
 - Note that in MAPL2, the "monthly" is specified, but also is the key so that History knows to checkpoint the collection being monthly averaged, so something needs to tell it, this is special you need to checkpoint.
 - There's just no overlap with ExtData here, they just have such different requirements and function, the only thing they have in common is they have a notion a frequency, but that's it, so no point in bringing this up anymore.
 - The DAS requires the notion of an "end time", i.e. turn off a collection after a certain time
-- **The old History has this duration idea if you want to have more than 1 time per file, but weird interaction with template, needs some thought, maybe this belongs as part of the collection, not here, but either way, needs to be better pinned down what we mean and the behavior, and the samplers probably make this tricky...**
+- **The old History has this duration idea if you want to have more than 1 time per file, but weird interaction with template, needs some thought, maybe this belongs as part of the collection, not here, also a bit tricky in that how does this play with the time averaging etc..**
 ```
 time_specs:
   daily_avg21:
@@ -123,4 +123,21 @@ collections:
     geom: geom_2
     variables: dyn
 
+```
+
+# File duration musings
+What is if we define a file "spec", not a good name, just don't know what to call it, so the collection doesn't define the template. 
+```
+file_specs:
+   daily_file:
+      template: %e.%c.%y4%m2%d2_%h2%n2z.nc4
+      file_ref_time: 0Z
+      file_duration: P24H
+# and then the collection
+collections:
+  geosgcm_prog:
+    horizontal_grid: geom_1
+    vertical_grid: vgrid_1
+    time_handling: daily_avg21
+    file_spec: daily_file
 ```
