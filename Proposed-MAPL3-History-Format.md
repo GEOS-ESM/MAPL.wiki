@@ -10,7 +10,6 @@ Esoteric features?
 - file splitting, as before?
 - regex?
 
-**Multi-timestep files so it's not the mess it is now!**
 # Global Metadata
 ``` 
 version: 2
