@@ -160,4 +160,4 @@ collections:
     file_spec: daily_file
 ```
 
-**Or just say, every time we write to a file, you write to what the template evaluates to and so be it. That's all the control you have over what goes in what file. I like this in that it is easy.**
+**One option would be to dump the notion of any sort of user defined duration. How about this logic. A file writes at the frequency defined. That's it. At any time the template will evaluate to a unique file name. We write to the that file, if the file already has data, so be it. History will probably need to keep track of how many times have been written, mostly for the server as the server needs to know what time slice to write to. This does limit what you can do in that you are limited to what can be expressed in a template. If you want a daily file, then make sure the rightmost token is a %d2. If you say had a frequency of 3 hours and wanted 12 hours in a file, well, no way I can see to do this just by using any sort of template without extra information that could not possibly be encoded in that**
