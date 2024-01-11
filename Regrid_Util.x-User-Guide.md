@@ -10,7 +10,7 @@ _**Also note, due to some misunderstandings as IO layers evolved, some metadata 
 
 If both the input and output are lat-lon or tripolar, it can be run on a single processor. In that case you must explicitly pass nx/ny to the program to override the defaults. **Also note if you specify NX and NY,  NX*NY must equals the number of cores used in the mpirun command.** This could be useful is you need higher speed or are regridding large input or output grids. Finally note that NY must be divisible by 6 if the input or output is on the cube. 
 
-The minimum arguments are -i, -o, -ogrid and if you use only use these 3 the program must be run with 6 mpi tasks
+**The minimum arguments are -i, -o, -ogrid and if you use only use these 3 the program must be run with 6 mpi tasks**
 
 # Command line options
 Note options have been added as the program has grown beyond the initial command line options. Additional options that have been added or potentially enhanced and the version they were made available will be noted.
