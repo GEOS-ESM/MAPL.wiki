@@ -2,7 +2,7 @@
 For reference, all keywords in old history collection can be found [here.](https://github.com/GEOS-ESM/MAPL/wiki/MAPL-History-Component#24-collections)
 
 Need to flesh out where these go, in with the time handling section or elsewhere:
-- file duration (i.e. multiple time steps per file) and really define what behavior we want, rather than the old History where it evolved haphazardly. **One possibility is that we have no notion of a user defined duration in the sense that we had in the old history, rather we simply really on the file template + frequency to decide what file to put things in. You use whatever the file template evaluates to, if it has data already append to a new time.** This precludes totally arbitrary output periods of for a single file. I see no way to say I have hourly output and I want 6 hours per file from just examining the template + frequency, but then perhaps that's overkill...
+- file duration (i.e. multiple time steps per file) see note at end
 - turn on/off collection
 
 Esoteric features?
@@ -150,7 +150,7 @@ collections:
 ```
 
 # File duration musings
-Old History has this notion of a file duration but its not clean what we really mean by this.
+Old History has this notion of a file duration but it's not clear what we really mean by this. The duration and template had weird interactions together in the current history
 The whole notion of a file duration gets tricky once the samplers and time-averaging starts interacting with decisions when to write to a new file. **We need to decide what we really want as it is just a mess now in History.**
 In other words the idea of the file duration is separate from this like time-averaging, it's just about what goes in what file, when it's time to write, not matter how the data was prepared.
 What is if we define a file "spec", (I really don't know what to call this), so the collection doesn't define the template. 
