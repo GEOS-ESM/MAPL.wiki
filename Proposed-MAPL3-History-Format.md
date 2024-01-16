@@ -7,8 +7,9 @@ Need to flesh out where these go, in with the time handling section or elsewhere
 
 Esoteric features?
 - level selection?
-- file splitting, as before?
+- field splitting?
 - regex?
+- tile regridding via locstream until ESMF implements (if ever)
 
 # Global Metadata
 ``` 
