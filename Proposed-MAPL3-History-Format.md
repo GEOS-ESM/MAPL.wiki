@@ -73,7 +73,7 @@ vertical_grids:
 # Time Handling specification
 - Note that in MAPL2, the "monthly" is a special thing that trigger special checkpointing, but in MAPL3 since the coupler will be smarter, do we need a special "monthly" option or if the frequency is say 1 month, will the couplers be smart enough...
 - There's just no overlap with ExtData here, they just have such different requirements and function, the only thing they have in common is they have a notion a frequency, but that's it, so no point in bringing this up anymore.
-- The DAS requires the notion of an "end time", i.e. turn off a collection after a certain time
+- The DAS requires the notion of an "end time", i.e. turn off a collection after a certain time, maybe this does not even belong here
 - **The old History has this duration idea if you want to have more than 1 time per file, but weird interaction with template, what do we really mean by the duration? For example you could consider the duration how many multiple of the frequency to output**
 ```
 time_specs:
