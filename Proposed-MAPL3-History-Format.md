@@ -34,7 +34,7 @@ If the stop time were embedded here, what would that even look like, like the va
 ```
 active_collections:
   - geosgcm_prog
-  - geosgcm_surf: {stop_time: 2004-01-10T09:00:00}
+  - geosgcm_surf: {end_time: 2004-01-10T09:00:00}
 ```
 
 # Horizontal and Vertical Grid Definitions
