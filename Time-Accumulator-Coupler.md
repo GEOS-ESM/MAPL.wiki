@@ -2,12 +2,12 @@
 
 ### Simple export
 
-  Produces values at times   t<sub>e</sub> = t<sup>0</sup><sub>e</sub> + n*dt<sub>e</sub>
+  Produces values at times   t<sup>n</sup><sub>e</sub> = t<sup>0</sup><sub>e</sub> + n dt<sub>e</sub>
 
 
 ### Simple import
 
-  Consumes values at times   t<sub>i</sub> = t<sup>0</sup><sub>i</sub> + n*dt<sub>i</sub>
+  Consumes values at times   t<sup>n</sup><sub>i</sub> = t<sup>0</sup><sub>i</sub> + n dt<sub>i</sub>
 
 
 ## Constraint for coupling simple import to simple export:   
@@ -19,4 +19,6 @@
 
 ## Time accumulation Coupler
 
-  Produces values at times t<sub>c</sub> = t<sup>0</sup><sub>c</sub> + n*dt<sub>c</sub>
+  Associated with simple export (see times above) and integrates over M timesteps:
+
+  Produces values at times t<sup>n</sup><sub>c</sub> = t<sup>0</sup><sub>e</sub> + n M dt<sub>c</sub>
