@@ -30,11 +30,12 @@ active_collections:
   - geosgcm_surf
 ```
 
-If the stop time were embedded here, what would that even look like, like the values of the list could either be a scalar or a map?
+If the stop time or start time if you want it to turn on later in the run were embedded here, what would that even look like, like the values of the list could either be a scalar or a map?
 ```
 active_collections:
   - geosgcm_prog
   - geosgcm_surf: {end_time: 2004-01-10T09:00:00}
+  - geosgcm_turb: {start_time: 20004-01-01T9:00:00}
 ```
 
 # Horizontal and Vertical Grid Definitions
