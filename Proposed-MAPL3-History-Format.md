@@ -142,18 +142,12 @@ collections:
     bit_shave: 12
     file_format: netcdf # default
     regrid_method: conservative # default bilinear
-
+    # The idea here is that the delimiter is how you separate the component/field
     delimiter = '.'
     fields:
-      # basic single field output
+      # basic single field output, we have the component name+delimiter+short_name, maybe an alias
       - {name: AGCM.PHIS, alias: phis, other: ...}
       - AGCM.PHIS     #  Gocart has . in name..., sigh
-      # other delimiter proposals...
-      - DYN%SLP # fortranic
-      - DYN::SLP # C++ ish but not friendly to YAML
-      - DYN.SLP # pythonic
-      - DYN~SLP
-      - DYN/SLP # problem for expressions (sigh)
       # vector, then vector with alias
       - DYN.uv
       - {name: DYN.uv, alias: [u,v]}
