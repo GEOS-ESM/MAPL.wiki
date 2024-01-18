@@ -1,5 +1,6 @@
 # Topics for next discussion
 - **duration, duration, duration, see end of page**
+- vertical grid specification
 - where does chunking go, with collection, with grid?
 - do we need "monthly" keyword or does that go away, i.e. if the frequency is 1 month that triggers the special handling
 - regex
