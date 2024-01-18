@@ -129,13 +129,6 @@ variable_sets:
 ```
 
 # Collection Definition
-- The question, how to specify which field from a component, one possibility, field+component in one string
-- How to specify fields from a bundle
-- Vectors
-- Expressions
-- SPLITTING???
-- Tile to grid, see MAPL2, don't want to forget, I assume the answer will be but in MAPL3 the old tile stuff goes away...
-- Min/max business of time averaging, currently in the bundle...
 ```
 collections:
   geosgcm_prog:
