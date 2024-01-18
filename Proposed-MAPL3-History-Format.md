@@ -116,7 +116,9 @@ variable_sets:
 - How to specify fields from a bundle
 - Vectors
 - Expressions
+- SPLITTING???
 - Tile to grid, see MAPL2, don't want to forget, I assume the answer will be but in MAPL3 the old tile stuff goes away...
+- Min/max business of time averaging, currently in the bundle...
 ```
 collections:
   geosgcm_prog:
@@ -132,20 +134,24 @@ collections:
 
     delimiter = '.'
     fields:
+      # basic single field output
       - {name: AGCM.PHIS, alias: phis, other: ...}
-      - [DYN, [U,V], [u,v]] # vector (with alias)
-      - AGCM.PHIS     #  CA.bcEM   "'CA.bcEM' + P"    CA.bcEM + P
+      - AGCM.PHIS     #  Gocart has . in name..., sigh
+      # other delimiter proposals...
       - DYN%SLP # fortranic
       - DYN::SLP # C++ ish but not friendly to YAML
       - DYN.SLP # pythonic
       - DYN~SLP
       - DYN/SLP # problem for expressions (sigh)
-      - DYN.%
-      - [[DYN::U,DYN::V], [u,v]]
+      # vector, then vector with alias
       - DYN.uv
-      - [DYN.uv, [uh, vh]]
-      - {name: DU.x + SU.y, alias: weird}
-      - {name: sqrt(DYN.uv[1]**2+dyn.uv[2]**2), alias: wind_speed} # maybe this is how to do expressions if we are encoding component.item?
+      - {name: DYN.uv, alias: [u,v]}
+      - {expr: DU.x + SU.y, alias: weird}
+      - {expr: sqrt(DYN.uv[1]**2+dyn.uv[2]**2), alias: wind_speed} 
+      # bundles, make the delimiter a general "diving"?
+      # so this means, from export state of physics, dive and get mtri, mtri is a bundle
+      # that's a container in itself so dive again, get field foo
+      - {PHYS.MTRI.foo, alias: foo_bar}
 
   coll_2:
     geom: geom_2
