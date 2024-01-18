@@ -179,7 +179,7 @@ collections:
 
 # File duration musings
 ## Duration in current History
-Duration in the old history is a bit messy. The collection could specify a duration, the idea being your write this long to a file before writing to a new one. **BUT the user can shoot themselves in the foot in that you can define a conflicting duration and template where the template you provided negates your intent of duration. You could say I want a 24 hour duration, but if you give a template that is %y4 you will keep writing to the same file!**.
+Duration in the old history is a bit messy. The collection could specify a duration, the idea being your write this long to a file before writing to a new one. **BUT the user can shoot themselves in the foot in that you can define a conflicting duration and template where the template you provided negates your intent of duration. You could say I want a 24 hour duration, but if you give a template that is %y4 you will keep writing to the same file defeating the entire purpose of the duration!**.
 
 ## In new History
 
