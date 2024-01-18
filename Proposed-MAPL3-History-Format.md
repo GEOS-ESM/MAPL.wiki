@@ -165,7 +165,7 @@ collections:
 ```
 
 # File duration musings
-## Duration in current History
+## Duration in current History, **ITS BASICALLY BROKEN!**
 In the current History, the "default" is that every time you write it writes to the file defined by the template. Of course if you have specified a frequency say of an hour and the template is %y4%m2%d2 you get an error, since it tries to create the file every hour and it already exists, if you allow clobbering, you just overwrite the file every hour...
 
 But the user could also specify a "duration"
