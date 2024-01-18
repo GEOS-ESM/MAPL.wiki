@@ -170,11 +170,9 @@ collections:
 ## Duration in current History, **IT IS A MESS AND BASICALLY BROKEN IN CASES!**
 In the current History, the "default" is that every time you write it writes to the file defined by the template. Of course if you have specified a frequency say of an hour and the template is %y4%m2%d2 you get an error, since it tries to create the file every hour and it already exists, if you allow clobbering, you just overwrite the file every hour...
 
-But the user could also specify a "duration"
+But the user could also specify a "duration". The idea being your write this long to a file before writing to a new one. 
 
-The idea being your write this long to a file before writing to a new one. **BUT the user can shoot themselves in the foot in that you can define a conflicting duration and template where the template you provided negates your intent of duration. You could say I want a 24 hour duration, but if you give a template that is %y4 you will keep writing to the same file (if you allowed clobbering), overwriting the time, defeating the entire purpose of the duration.
-
-Even with what seem like sensible duration/template/frequency settings, you get nonsense sequences of files! Its just a mess, we need to start fresh in new History**.
+**BUT the user can shoot themselves in the foot in that you can define a conflicting duration and template where the template you provided negates your intent of duration. You could say I want a 24 hour duration, but if you give a template that is %y4 you will keep writing to the same file (if you allowed clobbering), overwriting the time, defeating the entire purpose of the duration. Even with what seem like sensible duration/template/frequency settings, you get nonsense sequences of files! It's just a mess, we need to start fresh in new History**.
 
 ## New History, or lets figure out the behavior we WANT
 
