@@ -112,6 +112,9 @@ variable_sets:
 ```
 
 # Collection Definition
+- The question, how to specify which field from a component, one possibility, field+component in one string
+- How to specify fields from a bundle
+- Expressions
 - Tile to grid, see MAPL2, don't want to forget, I assume the answer will be but in MAPL3 the old tile stuff goes away...
 ```
 collections:
