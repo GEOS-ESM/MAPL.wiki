@@ -139,10 +139,10 @@ collections:
     time_handling: daily_avg21
     template: %e.%c.%y4%m2%d2_%h2%n2z.nc4
     # anything after this would have sensible defaults
-    archive: %c/Y%y4
+    archive: %c/Y%y4 # do we need this?
     compression_level: 1
     bit_shave: 12
-    file_format: netcdf # default
+    file_format: netcdf # default, will we even support another?
     regrid_method: conservative # default bilinear
     # The idea here is that the delimiter is how you separate the component/field
     delimiter = '.'
