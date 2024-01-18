@@ -79,12 +79,17 @@ vertical_grids:
 - There's just no overlap with ExtData here, they just have such different requirements and function, the only thing they have in common is they have a notion a frequency, but that's it, so no point in bringing this up anymore.
 - The DAS requires the notion of an "end time", i.e. turn off a collection after a certain time, maybe this does not even belong here
 - **The old History has this duration idea if you want to have more than 1 time per file, but weird interaction with template, what do we really mean by the duration? For example you could consider the duration how many multiple of the frequency to output**
+- have default instantaneous
 ```
 time_specs:
+  inst_example:
+    # if frequency heartbeat, ref time can be omitted
+    mode: instantaneous # instantaneous (default), average, min, max
+    frequency: heartbeat # not default! dt of clock passed in...
   daily_avg21:
-    mode: time-averaged # time-averaged, instantaneous, min, max
-    frequency: P24H
-    ref_time: 21H
+    mode: time-averaged 
+    frequency: P24H # default is timestep of clock passed in (heartbeat)
+    ref_time: 21H # NO DEFAULT!
   das_forcast:
     mode: instantaneous # time-averaged, instantaneous, min, max
     frequency: P3H
