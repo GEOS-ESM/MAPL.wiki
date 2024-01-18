@@ -185,7 +185,7 @@ The collection could specify a duration, the idea being your write this long to 
 
 ## In new History
 
-For new History, assuming we still want duration (see end of this section), we need to better handling/checking. That the user has not provided a duration and template that are in conflict.
+For new History, assuming we still want duration (see end of this section), we need to better handling/checking that the user has not provided a duration and template that are in conflict.
 
 
 One idea the idea of the file duration is separate from this like time-averaging, its really more about file organization, when it's time to write, not matter how the data was prepared.
