@@ -186,9 +186,9 @@ One idea the idea of the file duration is separate from this like time-averaging
 What is if we define a file "spec", (I really don't know what to call this), so the collection doesn't define the template. 
 ```
 file_specs:
-   daily_file:
+   six_hour_file:
       template: %e.%c.%y4%m2%d2_%h2%n2z.nc4
-      file_duration: P24H
+      file_duration: P6H
       file_reference_time: 0Z
       file_reference_date: ???
 # and then the collection
