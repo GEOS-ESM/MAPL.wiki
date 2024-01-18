@@ -215,3 +215,5 @@ What if we just ditch duration and say the template defines the duration, i.e. e
 If you wanted a new file on the hour make the template %y4%m2%d2_%h2.nc4 
 
 But there's no way to way then define a file every 6 hours but this is simpler...
+
+On the other hand, if you want to write to the same file for the entire run (this is useful), just specify a template with no tokens and you will naturally get that. Must less confusing that this whole "duration = 0" business in the current History.
