@@ -33,7 +33,11 @@ active_collections:
 If the stop time or start time if you want it to turn on later in the run were embedded here, what would that even look like, like the values of the list could either be a scalar or a map?
 ```
 active_collections:
+  # this one has no constraints, on all the time
+  - geosgcm_tend
+  # as an time interval give 2 iso times, but what if we want this to be open ended?
   - geosgcm_prog: [2004-01-10T09:00:00, 2004-01-11T03:00:00]
+  # as separate start/end, if one or the other is not provided assume open
   - geosgcm_surf: {end_time: 2004-01-10T09:00:00}
   - geosgcm_turb: {start_time: 20004-01-01T9:00:00}
 ```
