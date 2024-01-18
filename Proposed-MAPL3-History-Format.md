@@ -179,13 +179,15 @@ collections:
 
 # File duration musings
 ## Duration in current History
-Duration in the old history is a bit messy and not well defined! 
+In the current History, the "default" is that every time you write it writes to the file defined by the template. That could be the same file or a different file, all depends on the template user provided.
 
-The collection could specify a duration, the idea being your write this long to a file before writing to a new one. **BUT the user can shoot themselves in the foot in that you can define a conflicting duration and template where the template you provided negates your intent of duration. You could say I want a 24 hour duration, but if you give a template that is %y4 you will keep writing to the same file defeating the entire purpose of the duration!**.
+But the user could also specify a "duration"
+
+The idea being your write this long to a file before writing to a new one. **BUT the user can shoot themselves in the foot in that you can define a conflicting duration and template where the template you provided negates your intent of duration. You could say I want a 24 hour duration, but if you give a template that is %y4 you will keep writing to the same file defeating the entire purpose of the duration!**.
 
 ## In new History
 
-For new History, assuming we still want duration (see end of this section), we need to better handling/checking that the user has not provided a duration and template that are in conflict.
+For new History, assuming we still want duration (see end of this section), we need to pin down the behavior we want (how do the template and duration interact and so forth)
 
 
 One idea the idea of the file duration is separate from this like time-averaging, its really more about file organization, when it's time to write, not matter how the data was prepared.
@@ -199,6 +201,7 @@ file_specs:
       template: %e.%c.%y4%m2%d2_%h2%n2z.nc4
       file_duration: P24H
       file_reference_time: 0Z
+      file_reference_date: ???
 # and then the collection
 collections:
   geosgcm_prog:
