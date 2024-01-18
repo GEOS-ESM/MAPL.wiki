@@ -210,7 +210,7 @@ collections:
 
 ### What about just ditching the "duration" all together
 
-What if we just ditch duration and say the template defines the duration, i.e. every time you write the template defines what concrete file you open, if you wanted daily files make the template %y4%m2%d2.nc4 for example.
+What if we just ditch duration and say the template defines the duration, i.e. every time you write the template defines what concrete file you open, if you wanted daily files make the template %y4%m2%d2.nc4 for example. When you hit a new day, you naturally get a new file.
 
 If you wanted a new file on the hour make the template %y4%m2%d2_%h2.nc4 
 
