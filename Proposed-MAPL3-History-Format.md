@@ -67,7 +67,7 @@ horizontal_grids:
   geom_6:
     class: cubed-sphere
 
-
+# This is just copying what is in the old collection...
 vertical_grids:
   vert_1:
     ref_var: P
