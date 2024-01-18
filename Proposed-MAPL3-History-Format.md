@@ -1,5 +1,5 @@
 # Topics for next discussion
-- duration
+- **duration**
 - does chunking go with grid definition or elsewhere
 - do we need "monthly" keyword or does that go away, i.e. if the frequency is 1 month that triggers the special handling
 - regex
