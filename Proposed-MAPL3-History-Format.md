@@ -14,6 +14,7 @@ For reference, all keywords in old history collection can be found [here.](https
 # Global Metadata
 ``` 
 version: 2
+allow_overwrite: false.
 experiment:
   id: MAPL-v3
   source: GEOSgcm-v10.22.0
