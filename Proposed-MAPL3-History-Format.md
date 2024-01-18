@@ -174,7 +174,7 @@ But the user could also specify a "duration"
 
 The idea being your write this long to a file before writing to a new one. **BUT the user can shoot themselves in the foot in that you can define a conflicting duration and template where the template you provided negates your intent of duration. You could say I want a 24 hour duration, but if you give a template that is %y4 you will keep writing to the same file (if you allowed clobbering), overwriting the time, defeating the entire purpose of the duration. In other words there is a lot of room for error here!**.
 
-## Nw History, or lets figure out the behavior we WANT
+## New History, or lets figure out the behavior we WANT
 
 For new History, assuming we still want some notion of a duration for a file(see end of this section), we need to pin down the behavior we want (how do the template and duration interact or at least make sure they are logically consistent with each other
 
