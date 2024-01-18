@@ -1,15 +1,15 @@
+# Topics for next discussion
+- duration
+- does chunking go with grid definition or elsewhere
+- do we need "monthly" keyword or does that go away, i.e. if the frequency is 1 month that triggers the special handling
+- regex
+- field splitting
+- level selection (is that just a variant of "vertical" regridding)
+- tile regridding (currently supported in History but messy), maybe we just assume "ESMF" will make this unnecessary...
+- make a decision where to put the start/stop collection time
+
 # Proposed Format
 For reference, all keywords in old history collection can be found [here.](https://github.com/GEOS-ESM/MAPL/wiki/MAPL-History-Component#24-collections)
-
-Need to flesh out where these go, in with the time handling section or elsewhere:
-- file duration (i.e. multiple time steps per file) see note at end
-- turn on/off collection
-
-Esoteric features?
-- level selection?
-- field splitting?
-- regex?
-- tile regridding via locstream until ESMF implements (if ever)
 
 # Global Metadata
 ``` 
@@ -75,27 +75,35 @@ vertical_grids:
 ```
 
 # Time Handling specification
-- Note that in MAPL2, the "monthly" is a special thing that trigger special checkpointing, but in MAPL3 since the coupler will be smarter, do we need a special "monthly" option or if the frequency is say 1 month, will the couplers be smart enough...
-- There's just no overlap with ExtData here, they just have such different requirements and function, the only thing they have in common is they have a notion a frequency, but that's it, so no point in bringing this up anymore.
-- The DAS requires the notion of an "end time", i.e. turn off a collection after a certain time, maybe this does not even belong here
-- **The old History has this duration idea if you want to have more than 1 time per file, but weird interaction with template, what do we really mean by the duration? For example you could consider the duration how many multiple of the frequency to output**
-- have default instantaneous
+- discuss duration
+- monthly output
+
 ```
 time_specs:
-  inst_example:
+  # instantaneous example on heartbeat
+  inst_example_hearbeat:
     # if frequency heartbeat, ref time can be omitted
     mode: instantaneous # instantaneous (default), average, min, max
     frequency: heartbeat # not default! dt of clock passed in...
+  # instantaneous output every 6 hours
   daily_avg21:
     mode: time-averaged 
-    frequency: P24H # default is timestep of clock passed in (heartbeat)
-    ref_time: 21H # NO DEFAULT!
+    frequency: P6H # default is timestep of clock passed in (heartbeat)
+    ref_time: 21H # if frequency not heartbeat, must specify reference time
+  # time averaged example
+  daily_avg21:
+    mode: time-averaged 
+    frequency: P24H
+    ref_time: 21H 
+  # if we put the start/stop time of here rather than in active collections
   das_forcast:
     mode: instantaneous # time-averaged, instantaneous, min, max
     frequency: P3H
     ref_time: 21H
     end_datetime: 2000-04-15T03:00:00
     start_datetime: 2000-04014T21:00:00 # if not present, should default to initial model/clock time
+  # file duration?
+  # does that belong here?
   daily_file:
     mode: instantaneous
     frequency: P3H
@@ -170,9 +178,18 @@ collections:
 ```
 
 # File duration musings
-Old History has this notion of a file duration but it's not clear what we really mean by this. The duration and template had weird interactions together in the current history
-The whole notion of a file duration gets tricky once the samplers and time-averaging starts interacting with decisions when to write to a new file. **We need to decide what we really want as it is just a mess now in History.**
-In other words the idea of the file duration is separate from this like time-averaging, it's just about what goes in what file, when it's time to write, not matter how the data was prepared.
+## Duration in current History
+Duration in the old history is a bit messy. The collection could specify a duration, the idea being your write this long to a file before writing to a new one. **BUT the user can shoot themselves in the foot in that you can define a conflicting duration and template where the template you provided negates your intent of duration. You could say I want a 24 hour duration, but if you give a template that is %y4 you will keep writing to the same file!**.
+
+## In new History
+
+For new History, assuming we still want duration (see end of this section), we need to better handling/checking. That the user has not provided a duration and template that are in conflict.
+
+
+One idea the idea of the file duration is separate from this like time-averaging, its really more about file organization, when it's time to write, not matter how the data was prepared.
+
+### Having a file spec?
+
 What is if we define a file "spec", (I really don't know what to call this), so the collection doesn't define the template. 
 ```
 file_specs:
@@ -189,4 +206,10 @@ collections:
     file_spec: daily_file
 ```
 
-**One option would be to dump the notion of any sort of user defined duration. How about this logic. A file writes at the frequency defined. That's it. At any time the template will evaluate to a unique file name. We write to the that file, if the file already has data, so be it. History will probably need to keep track of how many times have been written, mostly for the server as the server needs to know what time slice to write to. This does limit what you can do in that you are limited to what can be expressed in a template. If you want a daily file, then make sure the rightmost token is a %d2. If you say had a frequency of 3 hours and wanted 12 hours in a file, well, no way I can see to do this just by using any sort of template without extra information that could not possibly be encoded in that**
+### What about just ditching the "duration" all together
+
+What if we just ditch duration and say the template defines the duration, i.e. every time you write the template defines what concrete file you open, if you wanted daily files make the template %y4%m2%d2.nc4 for example.
+
+If you wanted a new file on the hour make the template %y4%m2%d2_%h2.nc4 
+
+But there's no way to way then define a file every 6 hours but this is simpler...
