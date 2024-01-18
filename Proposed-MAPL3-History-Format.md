@@ -200,6 +200,8 @@ collections:
     file_spec: daily_file
 ```
 
+Possible problem, it seems like the a duration is not in sync with the frequency and you are time averaging, you would not want to output in the middle of the averaging interval?
+
 ### What about just ditching the "duration" all together
 
 What if we just ditch duration and say the template defines the duration, i.e. every time you write the template defines what concrete file you open, if you wanted daily files make the template %y4%m2%d2.nc4 for example. When you hit a new day, you naturally get a new file.
