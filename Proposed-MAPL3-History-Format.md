@@ -1,11 +1,11 @@
 # Topics for next discussion
-- **duration**
+- **duration, duration, duration*
 - does chunking go with grid definition or elsewhere
 - do we need "monthly" keyword or does that go away, i.e. if the frequency is 1 month that triggers the special handling
 - regex
 - field splitting
 - level selection (is that just a variant of "vertical" regridding)
-- tile regridding (currently supported in History but messy), maybe we just assume "ESMF" will make this unnecessary...
+- tile regridding (currently supported in History but messy), maybe we just assume "ESMF" will make any sort of special handling this unnecessary...
 - make a decision where to put the start/stop collection time
 
 # Proposed Format
