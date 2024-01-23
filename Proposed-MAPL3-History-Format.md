@@ -181,7 +181,7 @@ Let's just the frequency and the file template to decide how many time slices to
 - if the frequency of output < "template duration" more than one time slice per file
 - if the frequency of output >= "template duration" one time slice per file
 
-## New History, or lets figure out the behavior we WANT
+## Other ideas
 
 For new History, assuming we still want some notion of a duration for a file(see end of this section), we need to pin down the behavior we want (how do the template and duration interact or at least make sure they are logically consistent with each other
 
