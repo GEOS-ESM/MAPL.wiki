@@ -136,7 +136,7 @@ collections:
   geosgcm_prog:
     geom: geom_1
     vertical_grid: vgrid_1
-    time_handling: daily_avg21
+    time_spec: daily_avg21
     template: %e.%c.%y4%m2%d2_%h2%n2z.nc4
     # anything after this would have sensible defaults
     archive: %c/Y%y4 # do we need this?
