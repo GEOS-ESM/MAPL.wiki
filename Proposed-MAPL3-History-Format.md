@@ -181,6 +181,9 @@ Let's just the frequency and the file template to decide how many time slices to
 - if the frequency of output < "template duration" more than one time slice per file
 - if the frequency of output >= "template duration" one time slice per file
 
+Still some limitations on the file you can produce, but I think this would work for all the use cases I can think of currently. The use case that wouldn't work, suppose you wanted a file every 6 hours relative to 21 z, so the times in the daily file would be 3z,9z,15z,21z, but suppose you wanted the file timestamped at 3z, the above would not work because if you give it this template %y4%m2%d2_%h2z.nc4, it would assume you want a single time per file. Now I suppose you could just give it this template ....
+%y4%m2%d2_03z.nc4 and problem solved...
+
 ## Other ideas
 
 For new History, assuming we still want some notion of a duration for a file(see end of this section), we need to pin down the behavior we want (how do the template and duration interact or at least make sure they are logically consistent with each other
