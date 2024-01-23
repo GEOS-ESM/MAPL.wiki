@@ -174,6 +174,13 @@ But the user could also specify a "duration". The idea being your write this lon
 
 **BUT the user can shoot themselves in the foot in that you can define a conflicting duration and template where the template you provided negates your intent of duration. You could say I want a 24 hour duration, but if you give a template that is %y4 you will keep writing to the same file (if you allowed clobbering), overwriting the time, defeating the entire purpose of the duration. Even with what seem like sensible duration/template/frequency settings, you get nonsense sequences of files! It's just a mess, we need to start fresh in new History**.
 
+## Proposed Idea From Todays Meeting
+Let's just the frequency and the file template to decide how many time slices to in the file and leave it at that. Will require a little work but this should be well defined. I think the algorithm would be something like this:
+- determine right most token, this defines one duration, like an hour, day, etc..., lets call "template duration"
+- compare the "template duration" to the frequency of output
+- if the frequency of output < "template duration" more than one time slice per file
+- if the frequency of output >= "template duration" one time slice per file
+
 ## New History, or lets figure out the behavior we WANT
 
 For new History, assuming we still want some notion of a duration for a file(see end of this section), we need to pin down the behavior we want (how do the template and duration interact or at least make sure they are logically consistent with each other
