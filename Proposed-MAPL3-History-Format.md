@@ -49,7 +49,7 @@ active_collections:
 - What about things like selecting certain levels for output?
 
 ```
-horizontal_grids:
+geoms:
   geom_1:
     class: latlon
     im: 48
@@ -134,7 +134,7 @@ variable_sets:
 ```
 collections:
   geosgcm_prog:
-    horizontal_grid: geom_1
+    geom: geom_1
     vertical_grid: vgrid_1
     time_handling: daily_avg21
     template: %e.%c.%y4%m2%d2_%h2%n2z.nc4
