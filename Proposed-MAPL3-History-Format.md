@@ -1,7 +1,7 @@
 # Topics for next discussion
 - duration, think we have an idea, see end of page
 - vertical grid specification
-- where does chunking go, with collection, with grid, or per variable?
+- where does chunking go, with collection or per variable?
 - do we need "monthly" keyword or does that go away, i.e. if the frequency is 1 month things just work...
 - regex
 - field splitting
