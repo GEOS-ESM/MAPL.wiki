@@ -1,4 +1,3 @@
-# MAPL3 MAPL_ResourceGet
 MAPL3 will use the new `ESMF_HConfig` type to store resource values that previously the `ESMF_Config` type stored.
 
 # Behavior
