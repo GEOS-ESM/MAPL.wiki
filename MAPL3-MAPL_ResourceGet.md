@@ -1,5 +1,5 @@
-# MAPL3 :tm: MAPL_ResourceGet
-MAPL3 :tm: will use the new `ESMF_HConfig` type to store resource values that previously the `ESMF_Config` type stored.
+# MAPL3 MAPL_ResourceGet
+MAPL3 will use the new `ESMF_HConfig` type to store resource values that previously the `ESMF_Config` type stored.
 
 # Behavior
 
@@ -22,8 +22,8 @@ MAPL3 :tm: will use the new `ESMF_HConfig` type to store resource values that pr
 
 # Key Ideas
 
-## **YAML :tm:** value vs `HConfig` value vs Program value vs Checkpoint value.
-- **YAML :tm:** value (file) does not change.
+## **YAML** value vs `HConfig` value vs Program value vs Checkpoint value.
+- **YAML** value (file) does not change.
 - `HConfig` value does not change.
 - Program value can change.
 - Program value is recorded for checkpoint.
