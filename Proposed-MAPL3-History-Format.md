@@ -1,12 +1,12 @@
 # Topics that needs a talk/yet to be pinned down syntactically
+- field splitting
+- make a decision where to put the start/stop collection time
 - duration, think we have an idea, see end of page
 - vertical grid specification
 - do we need "monthly" keyword or does that go away, i.e. if the frequency is 1 month things just work...
 - regex
-- field splitting
-- level selection,is that just a variant of "vertical" regridding? Does this belong elsewhere? Because you could do this on a dimension that has nothing to do with the special "vertical" ungridded dimension, it could be just subsetting ANY ungridded dimension
+- level selection, is that just a variant of "vertical" regridding? Does this belong elsewhere? Because you could do this on a dimension that has nothing to do with the special "vertical" ungridded dimension, it could be just subsetting ANY ungridded dimension
 - tile regridding (currently supported in History but messy), maybe we just assume "ESMF" will make any sort of special handling this unnecessary...
-- make a decision where to put the start/stop collection time
 
 # Proposed Format
 For reference, all keywords in old history collection can be found [here.](https://github.com/GEOS-ESM/MAPL/wiki/MAPL-History-Component#24-collections)
