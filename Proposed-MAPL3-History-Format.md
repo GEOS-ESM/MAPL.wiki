@@ -1,6 +1,7 @@
 # Topics that needs a talk/yet to be pinned down syntactically
 - field splitting, define behavior and syntax, (sidebar, do we allow crazy things like arithmetic on split fields etc. someone asked...)
 - do we ditch the "duration" keyword/concept from current History? One possibility is yes, see end of page
+- chunking?
 - make a decision where to put the start/stop collection time
 - vertical grid and vertical regridding specification
 - do we need "monthly" keyword or does that go away, i.e. if the frequency is 1 month things just work...
@@ -130,7 +131,7 @@ collections:
     delimiter = '.'
     fields:
       # basic single field output
-      - {name: AGCM.PHIS, alias: phis, regrid_method: vote,  vertical_method: ..., time_regrid: min/max/mean, units: 'ft', chunking: [90,45,1,1] }
+      - {name: AGCM.PHIS, alias: phis, regrid_method: vote,  vertical_method: ..., time_regrid: min/max/mean, units: 'ft', chunking: [90, 45, 1, 1] }
       - AGCM.PHIS     #  Gocart has . in name..., sigh
 
       # debate if we should allow both or only 1 or the other if no alias desired
@@ -147,8 +148,8 @@ collections:
 
       # vector, then vector with alias
       - DYN.agrid_wind
-      - [DYN.agrid_wind, [u,v]]
-      - {name: DYN.agrid_wind, alias: [u,v]}
+      - [DYN.agrid_wind, [u, v]]
+      - {name: DYN.agrid_wind, alias: [u, v]}
 
       # expressions
       - {expr: DU.x + SU.y, alias: weird}
