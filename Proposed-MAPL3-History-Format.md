@@ -50,7 +50,7 @@ active_collections:
 
 ```
 geoms:
-  geom_1:
+  geom_1: &geom_1
     class: latlon
     im: 48
     jm: 25
@@ -134,7 +134,7 @@ variable_sets:
 ```
 collections:
   geosgcm_prog:
-    geom: geom_1
+    geom: *geom_1
     vertical_grid: vgrid_1
     time_spec: daily_avg21
     template: %e.%c.%y4%m2%d2_%h2%n2z.nc4
