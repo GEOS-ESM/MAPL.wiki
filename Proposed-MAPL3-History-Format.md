@@ -1,12 +1,12 @@
 # Topics that needs a talk/yet to be pinned down syntactically
 - field splitting, define behavior and syntax, (sidebar, do we allow crazy things like arithmetic on split fields etc. someone asked...)
 - make a decision where to put the start/stop collection time
-- duration, think we have an idea, see end of page
+- do we ditch the "duration" keyword/concept from current History? One possibility is yes, see end of page
 - vertical grid and vertical regridding specification
 - do we need "monthly" keyword or does that go away, i.e. if the frequency is 1 month things just work...
 - regex
 - level selection, is that just a variant of "vertical" regridding? Does this belong elsewhere? Because you could do this on a dimension that has nothing to do with the special "vertical" ungridded dimension, it could be just subsetting ANY ungridded dimension
-- tile regridding (currently supported in History but messy), maybe we just assume "ESMF" will make any sort of special handling this unnecessary...
+- tile regridding (assume ESMF will have this done so don't have to worry about it like we do now in History?)
 - expand output limitations mixed/center edge, 4-D variables i.e. vertical + ungridded dimension
 
 # Proposed Format
