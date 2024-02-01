@@ -148,13 +148,25 @@ collections:
     delimiter = '.'
     fields:
       # basic single field output, we have the component name+delimiter+short_name, maybe an alias
-      - {name: AGCM.PHIS, alias: phis, other: ...}
+      - {name: AGCM.PHIS, alias: phis,  override: {regrid_method: vote,  vertical_method: ..., time_regrid: min/max/mean, units: 'ft'}}
+      - {name: AGCM.PHIS, alias: phis, regrid_method: vote,  vertical_method: ..., time_regrid: min/max/mean, units: 'ft'}
       - AGCM.PHIS     #  Gocart has . in name..., sigh
+
+      - AGCM.PHIS
+      - [AGCM.PHIS]
+      - [AGCM.PHIS, phis]
+      - {name: AGCM.PHIS, alias: phis} 
+      - {name: DU.x, exclude: true, units: feet]
+
       # vector, then vector with alias
-      - DYN.uv
-      - {name: DYN.uv, alias: [u,v]}
-      - {expr: DU.x + SU.y, alias: weird}
+      - DYN.agrid_wind
+      - [DYN.agrid_wind, [u,v]]
+      - {name: DYN.agrid_wind, alias: [u,v]}
+      # expressions
+      - {expr: DU.x + SU.y, alias: weird}      
       - {expr: sqrt(DYN.uv[1]**2+dyn.uv[2]**2), alias: wind_speed} 
+
+      
       # bundles, make the delimiter a general "diving"?
       # so this means, from export state of physics, dive and get mtri, mtri is a bundle
       # that's a container in itself so dive again, get field foo
