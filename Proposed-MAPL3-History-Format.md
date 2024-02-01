@@ -156,13 +156,12 @@ collections:
       - {expr: sqrt(DYN.uv[1]**2+dyn.uv[2]**2), alias: wind_speed} 
 
       
-      # bundles, make the delimiter a general "diving"?
-      - [PHYSICS.MTRI.CA\.br::CA\.brphilicIM, BRSV]
+      # bundles, make the delimiter a general "diving"
+      # From PHYSICS component, get MTRI bundle, from MTRI bundle get NI::NO3an1M
+      - PHYSICS.MTRI.NI::NO3an1M
+      - [PHYSICS.MTRI.NI::NO3an1IM, NISV]
+      - {name: PHYSICS.NI::NO3an1IM, alias: NISV}
        
-      # so this means, from export state of physics, dive and get mtri, mtri is a bundle
-      # that's a container in itself so dive again, get field foo
-      - {PHYS.MTRI.foo, alias: foo_bar}
-
 ```
 
 # File duration musings
