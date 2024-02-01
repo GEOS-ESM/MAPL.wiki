@@ -89,16 +89,16 @@ time_specs:
     ref_time: 21H # if frequency not heartbeat, must specify reference time
   # if we put the start/stop time of here rather than in active collections
   das_forecast: &das_forecast
-    mode: instantaneous # time-averaged, instantaneous, min, max
+    mode: instantaneous
     frequency: P3H
     ref_time: 21H
     end_datetime: 2000-04-15T03:00:00
     start_datetime: 2000-04014T21:00:00 # if not present, should default to initial model/clock time
   monthly: &monthly
-    mode: time-averaged # time-averaged, instantaneous
+    mode: time-averaged 
     frequency: P1M
     ref_time:    0Z
-    ref_date: .... # what would this be, do we need it
+    # do we need more
 
 ```
 
