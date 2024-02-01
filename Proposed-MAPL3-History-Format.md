@@ -1,7 +1,6 @@
 # Topics for next discussion
 - duration, think we have an idea, see end of page
 - vertical grid specification
-- where does chunking go, with collection or per variable?
 - do we need "monthly" keyword or does that go away, i.e. if the frequency is 1 month things just work...
 - regex
 - field splitting
@@ -45,17 +44,16 @@ active_collections:
 ```
 
 # Horizontal and Vertical Grid Definitions
-- Does chunking go here?
 - What about things like selecting certain levels for output?
 
 ```
 geoms:
   geom_1: &geom_1
     class: latlon
-    im: 48
-    jm: 25
-    pole: PC
-    dateline: DC
+    im: 360
+    jm: 180
+    pole: PE
+    dateline: DE
   geom_2: &geom_2
     class: swath
   geom_3: &geom_3
@@ -135,11 +133,12 @@ collections:
     bit_shave: 12
     file_format: netcdf # default, will we even support another?
     regrid_method: conservative # default bilinear
+    chunking: [180,90,1,1]
     # The idea here is that the delimiter is how you separate the component/field
     delimiter = '.'
     fields:
       # basic single field output, we have the component name+delimiter+short_name, maybe an alias
-      - {name: AGCM.PHIS, alias: phis, regrid_method: vote,  vertical_method: ..., time_regrid: min/max/mean, units: 'ft'}
+      - {name: AGCM.PHIS, alias: phis, regrid_method: vote,  vertical_method: ..., time_regrid: min/max/mean, units: 'ft', chunking: [90,45,1,1] }
       - AGCM.PHIS     #  Gocart has . in name..., sigh
 
       - AGCM.PHIS
