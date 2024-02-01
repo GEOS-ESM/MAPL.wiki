@@ -95,14 +95,6 @@ time_specs:
     ref_time: 21H
     end_datetime: 2000-04-15T03:00:00
     start_datetime: 2000-04014T21:00:00 # if not present, should default to initial model/clock time
-  # file duration?
-  # does that belong here?
-  daily_file: &daily_file
-    mode: instantaneous
-    frequency: P3H
-    ref_time: 0Z
-    ref_date: 2000-04-14
-    file_duration: P24H # maybe the duration should be an integer i.e. the number of times to right to a 
   monthly: &monthly
     mode: time-averaged # time-averaged, instantaneous
     frequency: P1M
