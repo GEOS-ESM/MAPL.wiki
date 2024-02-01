@@ -1,5 +1,5 @@
 # Topics that needs a talk/yet to be pinned down syntactically
-- field splitting, (sidebar, do we allow crazy things like arithmetic on split fields etc. someone asked...)
+- field splitting, define behavior and syntax, (sidebar, do we allow crazy things like arithmetic on split fields etc. someone asked...)
 - make a decision where to put the start/stop collection time
 - duration, think we have an idea, see end of page
 - vertical grid and vertical regridding specification
