@@ -164,12 +164,8 @@ collections:
 ```
 
 # File duration musings
-## Duration in current History, **IT IS A MESS AND BASICALLY BROKEN IN CASES!**
-In the current History, the "default" is that every time you write it writes to the file defined by the template. Of course if you have specified a frequency say of an hour and the template is %y4%m2%d2 you get an error, since it tries to create the file every hour and it already exists, if you allow clobbering, you just overwrite the file every hour...
-
-But the user could also specify a "duration". The idea being your write this long to a file before writing to a new one. 
-
-**BUT the user can shoot themselves in the foot in that you can define a conflicting duration and template where the template you provided negates your intent of duration. You could say I want a 24 hour duration, but if you give a template that is %y4 you will keep writing to the same file (if you allowed clobbering), overwriting the time, defeating the entire purpose of the duration. Even with what seem like sensible duration/template/frequency settings, you get nonsense sequences of files! It's just a mess, we need to start fresh in new History**.
+## Old History
+Old history has the "duration" keyword for collection but very problematic. 
 
 ## Proposed Idea From Todays Meeting
-Let's just the frequency, ref_time, and the file template to decide how many time slices to in the file and leave it at that. In other words at any given time you evaluate the template. Then you can determine from the frequency and reference time, how many time slices would have already gone in this file (if any). Or another way to put it, how many units of the output frequency do you have to go back before it's not the same file.
+Let's have no duration keyword at all. Just use the frequency, ref_time, and the file template to decide how many time slices to in the file and leave it at that. In other words at any given time you evaluate the template. Then you can determine from the frequency and reference time, how many time slices would have already gone in this file (if any). Or another way to put it, how many units of the output frequency do you have to go back before it's not the same file. If this 0, its time index 1, if this is 1, then you are now writing time index 2 (and the file had better exist already!)
