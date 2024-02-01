@@ -73,8 +73,6 @@ vertical_grids:
 ```
 
 # Time Handling specification
-- discuss duration
-- monthly output
 
 ```
 time_specs:
