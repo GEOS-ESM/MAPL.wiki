@@ -6,8 +6,9 @@
 - do we need "monthly" keyword or does that go away, i.e. if the frequency is 1 month things just work...
 - regex
 - level selection, is that just a variant of "vertical" regridding? Does this belong elsewhere? Because you could do this on a dimension that has nothing to do with the special "vertical" ungridded dimension, it could be just subsetting ANY ungridded dimension
-- tile regridding (assume ESMF will have this done so don't have to worry about it like we do now in History?)
+- Variable sets?
 - expand output limitations mixed/center edge, 4-D variables i.e. vertical + ungridded dimension
+- tile regridding (assume ESMF will have this done so don't have to worry about it like we do now in History so nothing to actually do syntax wise?)
 
 # Proposed Format
 For reference, all keywords in old history collection can be found [here.](https://github.com/GEOS-ESM/MAPL/wiki/MAPL-History-Component#24-collections)
