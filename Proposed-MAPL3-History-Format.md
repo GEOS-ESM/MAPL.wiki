@@ -150,7 +150,8 @@ collections:
       - {name: DYN.agrid_wind, alias: [u,v]}
 
       # expressions
-      - {expr: DU.x + SU.y, alias: weird}      
+      - {expr: DU.x + SU.y, alias: weird}
+      # if items in expression are a vector, must specify which component      
       - {expr: sqrt(DYN.uv[1]**2+dyn.uv[2]**2), alias: wind_speed} 
 
       
