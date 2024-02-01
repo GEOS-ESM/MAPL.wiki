@@ -56,20 +56,18 @@ geoms:
     jm: 25
     pole: PC
     dateline: DC
-  geom_2:
+  geom_2: &geom_2
     class: swath
-  geom_3:
+  geom_3: &geom_3
     class: trajectory
-  geom_4:
+  geom_4: &geom_4
     class: station
-  geom_5:
-    class: masked
-  geom_6:
+  geom_5: &geom_5 
     class: cubed-sphere
 
 # This is just copying what is in the old collection...
 vertical_grids:
-  vert_1:
+  pressure-levels: &pressure-levels 
     ref_var: DYN.PLE
     function: log
     levels: [1000, 975, 950, 925, 900, 875, 850, 825, 800, 775, 750, 725, 700, 650, 600, 550, 500, 450, 400, 350, 300, 250, 200, 150, 100, 70, 50, 40, 30, 20, 10, 7, 5, 4, 3, 2, 1, 0.7, 0.5, 0.4, 0.3, 0.2, 0.1, 0.07, 0.05, 0.04, 0.03, 0.02]
@@ -83,22 +81,17 @@ vertical_grids:
 ```
 time_specs:
   # instantaneous example on heartbeat
-  inst_example_hearbeat:
+  hearbeat: &heartbeat
     # if frequency heartbeat, ref time can be omitted
     mode: instantaneous # instantaneous (default), average, min, max
     frequency: heartbeat # not default! dt of clock passed in...
-  # instantaneous output every 6 hours
-  daily_avg21:
+  # time averaged output every 6 hours
+  daily_avg21: &daily_avg21
     mode: time-averaged 
     frequency: P6H # default is timestep of clock passed in (heartbeat)
     ref_time: 21H # if frequency not heartbeat, must specify reference time
-  # time averaged example
-  daily_avg21:
-    mode: time-averaged 
-    frequency: P24H
-    ref_time: 21H 
   # if we put the start/stop time of here rather than in active collections
-  das_forcast:
+  das_forecast: &das_forecast
     mode: instantaneous # time-averaged, instantaneous, min, max
     frequency: P3H
     ref_time: 21H
@@ -106,15 +99,13 @@ time_specs:
     start_datetime: 2000-04014T21:00:00 # if not present, should default to initial model/clock time
   # file duration?
   # does that belong here?
-  daily_file:
+  daily_file: &daily_file
     mode: instantaneous
     frequency: P3H
     ref_time: 0Z
     ref_date: 2000-04-14
-    file_duration: P24H # maybe the duration should be an integer i.e. the number of times to right to a file?
-    file_ref_time: 0Z #maybe this should be the plain old ref_time?
-    file_ref_date: 2000-04-14 # see above comment
-  monthly:
+    file_duration: P24H # maybe the duration should be an integer i.e. the number of times to right to a 
+  monthly: &monthly
     mode: time-averaged # time-averaged, instantaneous
     frequency: P1M
     ref_time:    0Z
@@ -135,8 +126,8 @@ variable_sets:
 collections:
   geosgcm_prog:
     geom: *geom_1
-    vertical_grid: vgrid_1
-    time_spec: daily_avg21
+    vertical_grid: *pressure_levels
+    time_spec: *daily_avg21
     template: %e.%c.%y4%m2%d2_%h2%n2z.nc4
     # anything after this would have sensible defaults
     archive: %c/Y%y4 # do we need this?
@@ -148,7 +139,6 @@ collections:
     delimiter = '.'
     fields:
       # basic single field output, we have the component name+delimiter+short_name, maybe an alias
-      - {name: AGCM.PHIS, alias: phis,  override: {regrid_method: vote,  vertical_method: ..., time_regrid: min/max/mean, units: 'ft'}}
       - {name: AGCM.PHIS, alias: phis, regrid_method: vote,  vertical_method: ..., time_regrid: min/max/mean, units: 'ft'}
       - AGCM.PHIS     #  Gocart has . in name..., sigh
 
