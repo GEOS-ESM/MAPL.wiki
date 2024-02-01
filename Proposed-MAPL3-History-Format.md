@@ -148,6 +148,7 @@ collections:
       - DYN.agrid_wind
       - [DYN.agrid_wind, [u,v]]
       - {name: DYN.agrid_wind, alias: [u,v]}
+
       # expressions
       - {expr: DU.x + SU.y, alias: weird}      
       - {expr: sqrt(DYN.uv[1]**2+dyn.uv[2]**2), alias: wind_speed} 
