@@ -128,14 +128,20 @@ collections:
     # The idea here is that the delimiter is how you separate the component/field
     delimiter = '.'
     fields:
-      # basic single field output, we have the component name+delimiter+short_name, maybe an alias
+      # basic single field output
       - {name: AGCM.PHIS, alias: phis, regrid_method: vote,  vertical_method: ..., time_regrid: min/max/mean, units: 'ft', chunking: [90,45,1,1] }
       - AGCM.PHIS     #  Gocart has . in name..., sigh
 
+      # debate if we should allow both or only 1 or the other if no alias desired
       - AGCM.PHIS
       - [AGCM.PHIS]
+
+      # two different ways to expression the item and alias
       - [AGCM.PHIS, phis]
       - {name: AGCM.PHIS, alias: phis} 
+
+      # you many want to import a field into the component grid comp
+      # for use in expression later, but not actually write to file
       - {name: DU.x, exclude: true, units: feet]
 
       # vector, then vector with alias
