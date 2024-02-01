@@ -1,5 +1,5 @@
 # Topics that needs a talk/yet to be pinned down syntactically
-- field splitting, define behavior and syntax, (sidebar, do we allow crazy things like arithmetic on split fields etc. someone asked...)
+- field splitting, define behavior and syntax, (sidebar, do we allow crazy things like arithmetic on split fields etc. someone asked...). Could we make field splitting just a use case of subsetting?
 - do we ditch the "duration" keyword/concept from current History? One possibility is yes, see end of page
 - chunking, another per-collection with override power in each variable?
 - make a decision where to put the start/stop collection time
