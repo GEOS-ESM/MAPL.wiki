@@ -1,4 +1,4 @@
-# Topics for next discussion
+# Topics that needs a talk/yet to be pinned down syntactically
 - duration, think we have an idea, see end of page
 - vertical grid specification
 - do we need "monthly" keyword or does that go away, i.e. if the frequency is 1 month things just work...
