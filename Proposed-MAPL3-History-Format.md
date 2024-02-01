@@ -165,7 +165,7 @@ collections:
 
 # File duration musings
 ## Old History
-Old history has the "duration" keyword for collection but very problematic. 
+Old history has the "duration" keyword for collection but very problematic.  One option just do ditch it as described below.
 
 ## Proposed Idea From Todays Meeting
 Let's have no duration keyword at all. Just use the frequency, ref_time, and the file template to decide how many time slices to in the file and leave it at that. In other words at any given time you evaluate the template. Then you can determine from the frequency and reference time, how many time slices would have already gone in this file (if any). Or another way to put it, how many units of the output frequency do you have to go back before it's not the same file. If this 0, its time index 1, if this is 1, then you are now writing time index 2 (and the file had better exist already!)
