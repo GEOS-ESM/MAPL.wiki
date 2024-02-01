@@ -157,13 +157,11 @@ collections:
 
       
       # bundles, make the delimiter a general "diving"?
+      - [PHYSICS.MTRI.CA\.br::CA\.brphilicIM, BRSV]
+       
       # so this means, from export state of physics, dive and get mtri, mtri is a bundle
       # that's a container in itself so dive again, get field foo
       - {PHYS.MTRI.foo, alias: foo_bar}
-
-  coll_2:
-    geom: geom_2
-    variables: dyn
 
 ```
 
