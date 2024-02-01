@@ -2,7 +2,7 @@
 - field splitting
 - make a decision where to put the start/stop collection time
 - duration, think we have an idea, see end of page
-- vertical grid specification
+- vertical grid and vertical regridding specification
 - do we need "monthly" keyword or does that go away, i.e. if the frequency is 1 month things just work...
 - regex
 - level selection, is that just a variant of "vertical" regridding? Does this belong elsewhere? Because you could do this on a dimension that has nothing to do with the special "vertical" ungridded dimension, it could be just subsetting ANY ungridded dimension
