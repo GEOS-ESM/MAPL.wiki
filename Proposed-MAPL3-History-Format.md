@@ -2,7 +2,7 @@
 - field splitting, define behavior and syntax, (sidebar, do we allow crazy things like arithmetic on split fields etc. someone asked...). Could we make field splitting just a use case of subsetting?
 - ~~Does template and only template define what goes in file, no duration in other words~~
 - Do we make time index consistent for "missing" times that weren't written based on the template and application starting time (**current History we do not**), i.e if the template is a something_%y4%m2%d2.nc4, instantaneous output, we have a frequency of 6 hours relative to 21z, and we start the application at 18z, and the first time is written is 21z do we write to time index 4 or 1 and is the start time of the file 3z or 21z, as there are "naturally" 4 times per file starting at 3z, but for this first time the file didn't exist it really is the first time we write to the file? **Once again in the old History we would write to time index 1, with a start time of 21z.** The question is do we want to enforce consistency across ALL files, even if it means some files have time slices that are all missing?
-- ForceZeroOffset from old History (aka don't timestep time-averaged files at midpoint of averaging period).
+- ForceZeroOffset from old History (aka don't timestep time-averaged files at midpoint of averaging period). Related question, for time-averaged collections, in old History we timestamp in middle, do keep this, do we want metadata that says the variable is time averaged with the range for example?
 - if we do allow a start time index of not 1, (even if first time written), does this work with unlimited time dimension
 - ~~chunking, another per-collection with override power in each variable?~~
 - ~~for that matter, deflate, bit shaving, global to collection, overridable per variable?~~
@@ -184,3 +184,27 @@ collections:
 Old history has the "duration" keyword for collection but very problematic.  One option just do ditch it as described below.
 
 ## New file "duration" behavior
+
+
+###If time is unlimited and we allow appending
+
+1. Each time we History decides to write, it evaluates the template, this IS the file that will be written to, no more no less, the evaluated template is based on the "some time" (what time it is depends on things like is this time-averaged for example) provided by History
+2. It will write the **next time index** in the file, with a time value of this "some time" in point 1
+3. Check if the evaluated file from the template has not been written to this execution, if not we have the following options
+   - Check if the file exists, if not create it, by definition the "next" time index is 1, store this so we know what time index for the next write
+   - Check if file exists, if it does exist (presumably from a previous segment), determine how many times have been written to that file. Keep appending to it with the appropriate next time index
+4. If the file has already been written to, well then you know the next time index so write to that time index
+
+### If time is fixed dimension you cannot append to the existing file, this is the best I can dome up with.
+
+1. Each time we History decides to write, it evaluates the template, this IS the file that will be written to, no more no less, the evaluated template is based on the "some time" (what time it is depends on things like is this time-averaged for example). provided by History. 
+2. It will write the **next time index** in the file, with a time value of this "some time" in point 1
+3. If the file has not been written to this execution, **check if the file we want to write to already exists**, if so die. If not determine how many left go into this file until we hit a new file, create said file start time index at one
+4. If the file has been written to already, write to "next" time index
+
+### Tom's idea
+1. Each time we History decides to write, it evaluates the template, this IS the file that will be written to, no more no less, the evaluated template is based on the "some time" (what time it is depends on things like is this time-averaged for example). provided by History. 
+2. It will write the **next time index** in the file, with a time value of this "some time" in point 1
+3. If the file has not been written to this execution, **check if the file we want to write to already exists**, if so die. If not determine the TOTAL NUMBER OF TIME INDICES IN THE FILE that go into this file
+4. Write to the appropriate index based on the time.
+
