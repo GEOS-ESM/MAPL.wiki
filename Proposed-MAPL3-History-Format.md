@@ -127,9 +127,10 @@ collections:
     template: %e.%c.%y4%m2%d2_%h2%n2z.nc4
     # anything after this would have sensible defaults
     archive: %c/Y%y4 # do we need this?
+    file_format: netcdf # default, will we even support another?
+    # the following can be overridden per-entry in the fields
     compression_level: 1 # default 0
     bit_shave: 12 # default no bit shaving, all kept
-    file_format: netcdf # default, will we even support another?
     regrid_method: conservative # default bilinear
     chunking: [180,90,1,1]
     # The idea here is that the delimiter is how you separate the component/field
@@ -169,6 +170,10 @@ collections:
       - PHYSICS.MTRI.NI::NO3an1M
       - [PHYSICS.MTRI.NI::NO3an1IM, NISV]
       - {name: PHYSICS.NI::NO3an1IM, alias: NISV}
+
+      # example of override collection defaults for an entry
+      - {name: AGCM.PHIS, alias: phis, chunking: [90,90,1], compression_level: 2, bit_shave: 14, regrid_method: bilinear} 
+
        
 ```
 
