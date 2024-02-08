@@ -155,7 +155,9 @@ collections:
       # expressions
       - {expr: DU.x + SU.y, alias: weird}
       # if items in expression are a vector, must specify which component      
-      - {expr: sqrt(DYN.uv[1]**2+dyn.uv[2]**2), alias: wind_speed} 
+      - {expr: sqrt(DYN.agrid_wind[1]**2+dyn.agrid_wind[2]**2), alias: wind_speed} 
+      # or "dive" into vector like any other container?
+      - {expr: sqrt(DYN.agrid_wind.u**2+dyn.agrid_wind.v**2), alias: wind_speed} 
 
       
       # bundles, make the delimiter a general "diving"
