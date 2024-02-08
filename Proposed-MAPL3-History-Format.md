@@ -2,6 +2,7 @@
 - field splitting, define behavior and syntax, (sidebar, do we allow crazy things like arithmetic on split fields etc. someone asked...). Could we make field splitting just a use case of subsetting?
 - ~~Does template and only template define what goes in file, no duration in other words~~
 - Do we make time index consistent for "missing" times that weren't written based on the template and application starting time (**current History we do not**), i.e if the template is a something_%y4%m2%d2.nc4, instantaneous output, we have a frequency of 6 hours relative to 21z, and we start the application at 18z, and the first time is written is 21z do we write to time index 4 or 1 and is the start time of the file 3z or 21z, as there are "naturally" 4 times per file starting at 3z, but for this first time the file didn't exist it really is the first time we write to the file? **Once again in the old History we would write to time index 1, with a start time of 21z.** The question is do we want to enforce consistency across ALL files, even if it means some files have time slices that are all missing?
+- ForceZeroOffset from old History (aka don't timestep time-averaged files at midpoint of averaging period).
 - if we do allow a start time index of not 1, (even if first time written), does this work with unlimited time dimension
 - ~~chunking, another per-collection with override power in each variable?~~
 - ~~for that matter, deflate, bit shaving, global to collection, overridable per variable?~~
@@ -182,5 +183,4 @@ collections:
 ## Old History
 Old history has the "duration" keyword for collection but very problematic.  One option just do ditch it as described below.
 
-## Proposed Idea From Todays Meeting
-Let's have no duration keyword at all. Just use the frequency, ref_time, and the file template to decide how many time slices to in the file and leave it at that. In other words at any given time you evaluate the template. Then you can determine from the frequency and reference time, how many time slices would have already gone in this file (if any). Or another way to put it, how many units of the output frequency do you have to go back before it's not the same file. If this 1, its time index 1, if this is 2, then you are now writing time index 2 (and the file had better exist already!)
+## New file "duration" behavior
