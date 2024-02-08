@@ -71,22 +71,22 @@ The actual grid to grid transformation is performed using ESMF and we currently 
 
 ### Note about creating regional grids.
 Since it has been asked, here is how you can created a regional lat-lon grid:
-You need to specify a lat-lon grid like in the example (of course your values will be different):
+You need to specify a lat-lon grid like in the example (of course your values will be different, and the label name I chose, a_regional_grid is arbitary, you can make that whatever you want):
 ```
-PC96x48-DC.GRID_TYPE: LatLon                                                                                  
-PC96x48-DC.IM_WORLD: 96                                                                                           
-PC96x48-DC.JM_WORLD: 48                                                                                           
-PC96x48-DC.POLE: XY                                                                                                
-PC96x48-DC.DATELINE: XY                                                                                         
-PC96x48-DC.LM: 72                                                                                                   
-PC96x48-DC.LON_RANGE: -45 45                                                                                         
-PC96x48-DC.LAT_RANGE: -30 30                                                                                         
+a_regional_grid.GRID_TYPE: LatLon                                                                                  
+a_regional_grid.IM_WORLD: 96                                                                                           
+a_regional_grid.JM_WORLD: 48                                                                                           
+a_regional_grid.POLE: XY                                                                                                
+a_regional_grid.DATELINE: XY                                                                                         
+a_regional_grid.LM: 72                                                                                                   
+a_regional_grid.LON_RANGE: -45 45                                                                                         
+a_regional_grid.LAT_RANGE: -30 30                                                                                         
 ```
 The important points are
 - Set the POLE and DATELINE to XY
-- Set the LON_RANGE and LAT_RANGE keywords. These 2 define a "bounding" box in lat-lon space, each takes the minimum and maximum value in degrees.
+- Set the LON_RANGE and LAT_RANGE keywords. These 2 define a "bounding" box in lat-lon space with the minimum and maximum latitudes, each takes the minimum and maximum value in degrees.
 
-and that is it. It will create a regional grid in the box defined by LON_RANGE and LAT_RANGE with the number of cells in each direction given by im_world and jm_world.
+and that is it. It will create a regional grid in the box defined by LON_RANGE and LAT_RANGE with the number of cells in each direction given by im_world and jm_world. Use adjust the grid label in your desired collection.
 
 ## 2.4 Collections
 ```
