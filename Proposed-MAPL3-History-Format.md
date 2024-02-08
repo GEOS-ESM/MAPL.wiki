@@ -186,13 +186,13 @@ Old history has the "duration" keyword for collection but very problematic.  One
 ## New file "duration" behavior
 
 
-###If time is unlimited and we allow appending
+###If time is unlimited, we allow appending, no missing data
 
 1. Each time we History decides to write, it evaluates the template, this IS the file that will be written to, no more no less, the evaluated template is based on the "some time" (what time it is depends on things like is this time-averaged for example) provided by History
 2. It will write the **next time index** in the file, with a time value of this "some time" in point 1
 3. Check if the evaluated file from the template has not been written to this execution, if not we have the following options
    - Check if the file exists, if not create it, by definition the "next" time index is 1, store this so we know what time index for the next write
-   - Check if file exists, if it does exist (presumably from a previous segment), determine how many times have been written to that file. Keep appending to it with the appropriate next time index
+   - Check if file exists, if it does exist (presumably from a previous segment, but then what if the file just happens to have the same name, would need good checking here that history really did write it etc...), determine how many times have been written to that file. Keep appending to it with the appropriate next time index
 4. If the file has already been written to, well then you know the next time index so write to that time index
 
 ### If time is fixed dimension you cannot append to the existing file, this is the best I can dome up with.
@@ -204,7 +204,6 @@ Old history has the "duration" keyword for collection but very problematic.  One
 
 ### Tom's idea
 1. Each time we History decides to write, it evaluates the template, this IS the file that will be written to, no more no less, the evaluated template is based on the "some time" (what time it is depends on things like is this time-averaged for example). provided by History. 
-2. It will write the **next time index** in the file, with a time value of this "some time" in point 1
-3. If the file has not been written to this execution, **check if the file we want to write to already exists**, if so die. If not determine the TOTAL NUMBER OF TIME INDICES IN THE FILE that go into this file
-4. Write to the appropriate index based on the time.
+2. If the file has not been written to this execution, **check if the file we want to write to already exists**, if so die. If not determine the TOTAL NUMBER OF TIME INDICES IN THE FILE that go into this file
+3. Write to the appropriate index based on the time. Note this may mean some time slices will never be written to
 
