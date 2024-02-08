@@ -203,6 +203,6 @@ Old history has the "duration" keyword for collection but very problematic.  One
 
 ### Tom's idea
 1. Each time we History decides to write, it evaluates the template, this IS the file that will be written to, no more no less, the evaluated template is based on the "some time" (what time it is depends on things like is this time-averaged for example). provided by History. 
-2. If the file has not been written to this execution, **check if the file we want to write to already exists**, if so die. If not determine the TOTAL NUMBER OF TIME INDICES IN THE FILE that go into this file based on the frequency and template.
+2. If the file has not been written to this execution, **check if the file we want to write to already exists**, if so die. If not determine the TOTAL NUMBER OF TIME INDICES IN THE FILE that go into this file based on the frequency and template. Create said file.
 3. Write to the appropriate index based on the time. Note this may mean some time slices will never be written to so some variables for a given time range will undefined. Better compress these...
 
