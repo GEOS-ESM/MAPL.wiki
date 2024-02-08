@@ -1,7 +1,7 @@
 # Topics that needs a talk/yet to be pinned down syntactically
 - field splitting, define behavior and syntax, (sidebar, do we allow crazy things like arithmetic on split fields etc. someone asked...). Could we make field splitting just a use case of subsetting?
 - do we ditch the "duration" keyword/concept from current History? One possibility is yes, see end of page
-- Do we allow unlimited dimensions?
+- Do we allow unlimited dimensions, do we put time for "missing" times that weren't written, i.e if the template is a day, we have a frequency of 6 hours, and the first time is written is 21z do we write to time index 4 or 1 ?
 - chunking, another per-collection with override power in each variable?
 - for that matter, deflate, bit shaving, global to collection, overridable per variable?
 - make a decision where to put the start/stop collection time
@@ -77,32 +77,36 @@ vertical_grids:
     unit: hPA # What if this doesn't match variable, MAPL2 had a conversion factor you could add
 ```
 
-# Time Handling specification
+synoptic_start: &synoptic_start 2000-04014T21:00:00
+synoptic_end: &synoptic_end 2000-04-15T03:00:00
 
+# Time Handling specification
 ```
 time_specs:
+  # all times in ISO times
+  # all frequencies in ISO durations
+  # instantaneous relative to reference time
+  six_hourly: %six_hourly
+    mode: instantaneous
+    frequency: P6H # ISO duration
+    ref_time: T21H  # ISO time with no date
+    start_datetime: *synoptic_time # optional, default is start of calender
+    end_datetime: *synoptic_end # optional, default is end of universe
   # instantaneous example on heartbeat
   hearbeat: &heartbeat
-    # if frequency heartbeat, ref time can be omitted
-    mode: instantaneous # instantaneous (default), average, min, max
+    # if frequency heartbeat, ref time is disallowed
+    mode: instantaneous # instantaneous (default), time-averaged, min, max
     frequency: heartbeat # not default! dt of clock passed in...
   # time averaged output every 6 hours
-  daily_avg21: &daily_avg21
-    mode: time-averaged 
-    frequency: P6H # default is timestep of clock passed in (heartbeat)
+  sixh_avg21: &sixh_avg21
+    mode: time-averaged
+    frequency: P6H # default is dt of clock passed in (heartbeat)
     ref_time: 21H # if frequency not heartbeat, must specify reference time
-  # if we put the start/stop time of here rather than in active collections
-  das_forecast: &das_forecast
-    mode: instantaneous
-    frequency: P3H
-    ref_time: 21H
-    end_datetime: 2000-04-15T03:00:00
-    start_datetime: 2000-04014T21:00:00 # if not present, should default to initial model/clock time
+  # ref_time disallowed because frequency is a non-constant duration
+  # natural ref_time is clearly beginning of month
   monthly: &monthly
     mode: time-averaged 
     frequency: P1M
-    ref_time:    0Z
-    # do we need more
 
 ```
 
