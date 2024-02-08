@@ -200,7 +200,7 @@ Note all options start with the same premise, the time to be written and the tem
    - Check if file exists, if it does exist (presumably from a previous segment, but then what if the file just happens to have the same name, would need good checking here that history really did write it etc...), determine how many times have been written to that file. Keep appending to it with the appropriate next time index
 4. If the file has already been written to, well then you know the next time index so write to that time index
 
-### If time is fixed dimension, no appending to existing file, no missing time slices in the file
+### If time is fixed dimension or no appending to existing file, no missing time slices in the file
 1. Each time we History decides to write, it evaluates the template, this IS the file that will be written to, no more no less, the evaluated template is based on the "some time" (what time it is depends on things like is this time-averaged for example) provided by History. 
 2. It will write the **next time index** in the file, with a time value of this "some time" in point 1
 3. If the file has not been written to this execution, **check if the file we want to write to already exists**, if so die. If not determine how many time slices are left go into this file until we hit a new file, create said file, start time index at 1 for bookkeeping purposes. Write time index 1
