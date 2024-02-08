@@ -7,6 +7,7 @@
 - ~~chunking, another per-collection with override power in each variable?~~
 - ~~for that matter, deflate, bit shaving, global to collection, overridable per variable?~~
 - make a decision where to put the start/stop collection time
+- can each field override the time "mode"(instantaneous vs mean vs min vs max)? MAPL2 History let the user override time-averaging to min or max, if collection was instantaneous had no effect
 - vertical grid and vertical regridding specification
 - regex
 - level selection, is that just a variant of "vertical" regridding? Does this belong elsewhere? Because you could do this on a dimension that has nothing to do with the special "vertical" ungridded dimension, it could be just subsetting ANY ungridded dimension
