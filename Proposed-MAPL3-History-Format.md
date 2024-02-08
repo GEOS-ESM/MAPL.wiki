@@ -7,6 +7,7 @@
 - do we allowing appending to files from previous executions? Maybe depends on if if time is unlimited or fixed?
 - ~~chunking, another per-collection with override power in each variable?~~
 - ~~for that matter, deflate, bit shaving, global to collection, overridable per variable?~~
+_ ~~Can we eliminate special monthly keyword?~~
 - make a decision where to put the start/stop collection time
 - can each field override the time "mode"(instantaneous vs mean vs min vs max)? MAPL2 History let the user override time-averaging to min or max, if collection was instantaneous had no effect
 - vertical grid and vertical regridding specification
