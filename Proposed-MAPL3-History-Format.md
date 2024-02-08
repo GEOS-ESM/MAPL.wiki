@@ -198,7 +198,7 @@ Old history has the "duration" keyword for collection but very problematic.  One
 ### If time is fixed dimension or we don't allow append to the existing file from previous execution, no missing time slices in the file
 1. Each time we History decides to write, it evaluates the template, this IS the file that will be written to, no more no less, the evaluated template is based on the "some time" (what time it is depends on things like is this time-averaged for example). provided by History. 
 2. It will write the **next time index** in the file, with a time value of this "some time" in point 1
-3. If the file has not been written to this execution, **check if the file we want to write to already exists**, if so die. If not determine how many time slices are left go into this file until we hit a new file, create said file, start time index at 1 for bookkeeping purposes.
+3. If the file has not been written to this execution, **check if the file we want to write to already exists**, if so die. If not determine how many time slices are left go into this file until we hit a new file, create said file, start time index at 1 for bookkeeping purposes. Write time index 1
 4. If the file has been written to already, write to "next" time index
 
 ### Tom's idea
