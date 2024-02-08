@@ -1,6 +1,6 @@
 # Topics that needs a talk/yet to be pinned down syntactically
 - field splitting, define behavior and syntax, (sidebar, do we allow crazy things like arithmetic on split fields etc. someone asked...). Could we make field splitting just a use case of subsetting?
-- File duration and time
+- File duration, time definition, and related issues
   - Does template and writing time, and only those 2 things define what file is written to when time to write, no duration in other words? What time index in that file is another matter...
   - Is time unlimited or fixed?
   - Do we allowing appending to files from previous executions if indicated by template and file existence? Maybe depends on if if time is unlimited or fixed?
