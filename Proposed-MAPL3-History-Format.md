@@ -211,7 +211,7 @@ Here are 4 variations
 ### Tom's idea, no appending to old file
 1. Each time we History decides to write, it evaluates the template, this IS the file that will be written to, no more no less, the evaluated template is based on the "some time" (what time it is depends on things like is this time-averaged for example) provided by History. 
 2. If the file has not been written to this execution, **check if the file we want to write to already exists**, if so die. If not determine the TOTAL NUMBER OF TIME INDICES IN THE FILE that go into this file based on the frequency, ref time, and template. Create said file.
-3. Write to the appropriate index based on the time. Note this may mean some time slices will never be written to so some variables for a given time range will undefined. Better compress these...
+3. Write to the appropriate index based on the time given the frequency and reference time. Note this may mean some time slices will never be written to so some variables for a given time range will undefined. Better compress these...
 
 ### Tom's idea, appending to old file from previous run
 Like the above, but this time rather than die if the file exists, just use it (rather than creating a file) presuming a previous execution created it "correctly", just write to the appropriate index based on time, if the previous execution did it's job right, that will just work.  
