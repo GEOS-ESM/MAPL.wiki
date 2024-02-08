@@ -198,11 +198,11 @@ Old history has the "duration" keyword for collection but very problematic.  One
 ### If time is fixed dimension or we don't allow append to the existing file from previous execution, no missing time slices in the file
 1. Each time we History decides to write, it evaluates the template, this IS the file that will be written to, no more no less, the evaluated template is based on the "some time" (what time it is depends on things like is this time-averaged for example). provided by History. 
 2. It will write the **next time index** in the file, with a time value of this "some time" in point 1
-3. If the file has not been written to this execution, **check if the file we want to write to already exists**, if so die. If not determine how many left go into this file until we hit a new file, create said file start time index at one
+3. If the file has not been written to this execution, **check if the file we want to write to already exists**, if so die. If not determine how many time slices are left go into this file until we hit a new file, create said file, start time index at 1 for bookkeeping purposes.
 4. If the file has been written to already, write to "next" time index
 
 ### Tom's idea
 1. Each time we History decides to write, it evaluates the template, this IS the file that will be written to, no more no less, the evaluated template is based on the "some time" (what time it is depends on things like is this time-averaged for example). provided by History. 
-2. If the file has not been written to this execution, **check if the file we want to write to already exists**, if so die. If not determine the TOTAL NUMBER OF TIME INDICES IN THE FILE that go into this file
+2. If the file has not been written to this execution, **check if the file we want to write to already exists**, if so die. If not determine the TOTAL NUMBER OF TIME INDICES IN THE FILE that go into this file based on the frequency and template.
 3. Write to the appropriate index based on the time. Note this may mean some time slices will never be written to
 
