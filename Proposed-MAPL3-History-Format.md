@@ -1,7 +1,7 @@
 # Topics that needs a talk/yet to be pinned down syntactically
 - field splitting, define behavior and syntax, (sidebar, do we allow crazy things like arithmetic on split fields etc. someone asked...). Could we make field splitting just a use case of subsetting?
 - File duration, time definition, and related issues
-  - Does template and writing time, and only those 2 things define what file is written to when time to write, no duration in other words? What time index in that file is another matter...
+  - Does template and writing time, and only those 2 things define what file is written to when time to write, no separate duration keyword in other words? What time index in that file is another matter...
   - Is time unlimited or fixed?
   - Do we allowing appending to files from previous executions if indicated by template and file existence? Maybe depends on if if time is unlimited or fixed?
   - Do we make time index consistent for "missing" times that weren't written based on the template and application starting time (**current History we do not**), i.e if the template is a something_%y4%m2%d2.nc4, instantaneous output, we have a frequency of 6 hours relative to 21z, and we start the application at 18z, and the first time is written is 21z do we write to time index 4 or 1 and is the start time of the file 3z or 21z, as there are "naturally" 4 times per file starting at 3z, but for this first time the file didn't exist it really is the first time we write to the file? **Once again in the old History we would write to time index 1, with a start time of 21z.** The question is do we want to enforce consistency across ALL files, even if it means some files have time slices that are all missing?
