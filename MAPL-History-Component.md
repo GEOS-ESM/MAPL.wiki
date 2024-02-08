@@ -86,7 +86,7 @@ The important points are
 - Set the POLE and DATELINE to XY
 - Set the LON_RANGE and LAT_RANGE keywords. These 2 define a "bounding" box in lat-lon space with the minimum and maximum latitudes, each takes the minimum and maximum value in degrees.
 
-and that is it. It will create a regional grid in the box defined by LON_RANGE and LAT_RANGE with the number of cells in each direction given by im_world and jm_world. Use adjust the grid label in your desired collection.
+and that is it. It will create a regional grid in the box defined by LON_RANGE and LAT_RANGE with the number of cells in each direction given by im_world and jm_world. Just use this grid label in your desired collection.
 
 ## 2.4 Collections
 ```
