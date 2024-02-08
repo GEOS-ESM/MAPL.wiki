@@ -69,6 +69,25 @@ For a complete list of supported grid types and options for each type, see the f
 The actual grid to grid transformation is performed using ESMF and we currently support bilinear and first order conservative. For more information see:
 [ESMF Regridding](https://earthsystemmodeling.org/docs/release/latest/ESMF_refdoc/node3.html#SECTION03023000000000000000)
 
+### Note about creating regional grids.
+Since it has been asked, here is how you can created a regional lat-lon grid:
+You need to specify a lat-lon grid like in the example (of course your values will be different):
+```
+PC96x48-DC.GRID_TYPE: LatLon                                                                                  
+PC96x48-DC.IM_WORLD: 96                                                                                           
+PC96x48-DC.JM_WORLD: 48                                                                                           
+PC96x48-DC.POLE: XY                                                                                                
+PC96x48-DC.DATELINE: XY                                                                                         
+PC96x48-DC.LM: 72                                                                                                   
+PC96x48-DC.LON_RANGE: -45 45                                                                                         
+PC96x48-DC.LAT_RANGE: -30 30                                                                                         
+```
+The important points are
+- Set the POLE and DATELINE to XY
+- Set the LON_RANGE and LAT_RANGE keywords. These 2 define a "bounding" box in lat-lon space, each takes the minimum and maximum value in degrees.
+
+and that is it. It will create a regional grid in the box defined by LON_RANGE and LAT_RANGE with the number of cells in each direction given by im_world and jm_world.
+
 ## 2.4 Collections
 ```
 coll_name.template:     grads style template that defines time characteristics of the 
