@@ -191,6 +191,8 @@ Old history has the "duration" keyword for collection but very problematic.  New
 ## New file "duration" behavior
 Note all options start with the same premise, the time to be written and the template determine which file you write when it is time to write, NOTHING ELSE, all the variations effect WHICH TIME INDEX you write to WITHIN A FILE.
 
+Here are 4 variations
+
 ### If time is unlimited, we allow appending, no missing time slices
 
 1. Each time we History decides to write, it evaluates the template, this IS the file that will be written to, no more no less, the evaluated template is based on the "some time" (what time it is depends on things like is this time-averaged for example) provided by History
