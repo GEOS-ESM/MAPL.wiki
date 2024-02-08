@@ -1,7 +1,8 @@
 # Topics that needs a talk/yet to be pinned down syntactically
 - field splitting, define behavior and syntax, (sidebar, do we allow crazy things like arithmetic on split fields etc. someone asked...). Could we make field splitting just a use case of subsetting?
 - ~~Does template and only template define what goes in file, no duration in other words~~
-- Do we allow unlimited time, do we put time for "missing" times that weren't written based on the template (current History we do not), i.e if the template is a day, instantaneous output, we have a frequency of 6 hours relative to 21z, and we start at 18z, and the first time is written is 21z do we write to time index 4 or 1? Once again in the old History we would write to time index 1
+- Do we put time for "missing" times that weren't written based on the template (current History we do not), i.e if the template is a day, instantaneous output, we have a frequency of 6 hours relative to 21z, and we start at 18z, and the first time is written is 21z do we write to time index 4 or 1? Once again in the old History we would write to time index 1
+- if we do allow a start time index of non 1, (even if first time written), does this work with unlimited time dimension
 - ~~chunking, another per-collection with override power in each variable?~~
 - ~~for that matter, deflate, bit shaving, global to collection, overridable per variable?~~
 - make a decision where to put the start/stop collection time
