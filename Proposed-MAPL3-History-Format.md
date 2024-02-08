@@ -186,7 +186,7 @@ collections:
 Old history has the "duration" keyword for collection but very problematic.  One option just do ditch it as described below.
 
 ## New file "duration" behavior
-
+Note all options start with the same premise, the time to be written and the template determine which file you write when it is time to write, NOTHING ELSE, all the variations effect WHICH TIME INDEX you write to.
 
 ### If time is unlimited, we allow appending, no missing time slices
 
