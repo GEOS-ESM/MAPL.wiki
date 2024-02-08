@@ -186,7 +186,7 @@ Old history has the "duration" keyword for collection but very problematic.  One
 ## New file "duration" behavior
 
 
-###If time is unlimited, we allow appending, no missing data
+### If time is unlimited, we allow appending, no missing data
 
 1. Each time we History decides to write, it evaluates the template, this IS the file that will be written to, no more no less, the evaluated template is based on the "some time" (what time it is depends on things like is this time-averaged for example) provided by History
 2. It will write the **next time index** in the file, with a time value of this "some time" in point 1
