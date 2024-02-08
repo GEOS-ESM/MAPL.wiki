@@ -2,8 +2,8 @@
 - field splitting, define behavior and syntax, (sidebar, do we allow crazy things like arithmetic on split fields etc. someone asked...). Could we make field splitting just a use case of subsetting?
 - ~~Does template and only template define what goes in file, no duration in other words~~
 - Do we allow unlimited time, do we put time for "missing" times that weren't written, i.e if the template is a day, we have a frequency of 6 hours, and the first time is written is 21z do we write to time index 4 or 1 ?
-- chunking, another per-collection with override power in each variable?
-- for that matter, deflate, bit shaving, global to collection, overridable per variable?
+- ~~chunking, another per-collection with override power in each variable?~~
+- ~~for that matter, deflate, bit shaving, global to collection, overridable per variable?~~
 - make a decision where to put the start/stop collection time
 - vertical grid and vertical regridding specification
 - regex
