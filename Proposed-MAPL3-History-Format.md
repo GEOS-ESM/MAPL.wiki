@@ -2,6 +2,7 @@
 - field splitting, define behavior and syntax, (sidebar, do we allow crazy things like arithmetic on split fields etc. someone asked...). Could we make field splitting just a use case of subsetting?
 - do we ditch the "duration" keyword/concept from current History? One possibility is yes, see end of page
 - chunking, another per-collection with override power in each variable?
+- for that matter, deflate, bit shaving, global to collection, overridable per variable?
 - make a decision where to put the start/stop collection time
 - vertical grid and vertical regridding specification
 - do we need "monthly" keyword or does that go away, i.e. if the frequency is 1 month things just work...
@@ -122,8 +123,8 @@ collections:
     template: %e.%c.%y4%m2%d2_%h2%n2z.nc4
     # anything after this would have sensible defaults
     archive: %c/Y%y4 # do we need this?
-    compression_level: 1
-    bit_shave: 12
+    compression_level: 1 # default 0
+    bit_shave: 12 # default no bit shaving, all kept
     file_format: netcdf # default, will we even support another?
     regrid_method: conservative # default bilinear
     chunking: [180,90,1,1]
