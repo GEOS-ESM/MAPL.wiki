@@ -207,6 +207,6 @@ Old history has the "duration" keyword for collection but very problematic.  One
 3. Write to the appropriate index based on the time. Note this may mean some time slices will never be written to so some variables for a given time range will undefined. Better compress these...
 
 ### Tom's idea, appending to old file from previous run
-Like the above, but this time rather than die if the file exists, just use it (rather than creating a file) presuming a previous execution created it "correctly", just write to the appropriate index based on time, if the previous execution did it's job write, that will just work.  
+Like the above, but this time rather than die if the file exists, just use it (rather than creating a file) presuming a previous execution created it "correctly", just write to the appropriate index based on time, if the previous execution did it's job right, that will just work.  
 
 Still could end up with files at beginning or end of a long run with missing data.
