@@ -1,7 +1,26 @@
 # Introduction
 This will be a guide on what ExtData expects to have in its files for inputs. Note that since the History component uses the same IO layer, this is also describes what sort of files you will get from History.
 
-# Horizontal Dimensions
+# Horizontal Dimensions and Metadata
+The the horizontal dimensions and any associated metadata variable depend on the grid type. There are generally 3 grid types we currently support.
+## Lat-lon
+The file must have 2 dimensions, name lon and lat and two coordinate variables of the same name.
+```
+dimensions:
+        lon = 180 ;
+        lat = 91 ;
+variables:
+        double lon(lon) ;
+                lon:long_name = "longitude" ;
+                lon:units = "degrees_east" ;
+        double lat(lat) ;
+                lat:long_name = "latitude" ;
+                lat:units = "degrees_north" ;
+```
+
+## Cubed-sphere
+
+## Tripolar
 
 # Vertical Dimension
 
