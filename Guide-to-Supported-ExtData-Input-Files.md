@@ -21,7 +21,34 @@ variables:
 ## Cubed-sphere
 
 ## Tripolar
-
+```
+dimensions:
+        XCdim = 73 ;
+        Xdim = 72 ;
+        YCdim = 37 ;
+        Ydim = 36 ;
+variables:
+        double Xdim(Xdim) ;
+                Xdim:long_name = "Fake Longitude for GrADS Compatibility" ;
+                Xdim:units = "degrees_east" ;
+        double Ydim(Ydim) ;
+                Ydim:long_name = "Fake Latitude for GrADS Compatibility" ;
+                Ydim:units = "degrees_north" ;
+        double lons(Ydim, Xdim) ;
+                lons:long_name = "longitude" ;
+                lons:units = "degrees_east" ;
+        double lats(Ydim, Xdim) ;
+                lats:long_name = "latitude" ;
+                lats:units = "degrees_north" ;
+        double corner_lons(YCdim, XCdim) ;
+                corner_lons:long_name = "longitude" ;
+                corner_lons:units = "degrees_east" ;
+        double corner_lats(YCdim, XCdim) ;
+                corner_lats:long_name = "latitude" ;
+                corner_lats:units = "degrees_north" ;
+// global attributes:
+                :grid_type = "Tripolar" ;
+```
 # Vertical Dimension
 
 # Time Dimension
