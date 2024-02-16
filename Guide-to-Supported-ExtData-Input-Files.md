@@ -19,6 +19,43 @@ variables:
 ```
 
 ## Cubed-sphere
+```
+        Xdim = 180 ;
+        Ydim = 180 ;
+        nf = 6 ;
+        ncontact = 4 ;
+        orientationStrLen = 5 ;
+variables:
+        int nf(nf) ;
+                nf:long_name = "cubed-sphere face" ;
+                nf:axis = "e" ;
+                nf:grads_dim = "e" ;
+        int ncontact(ncontact) ;
+                ncontact:long_name = "number of contact points" ;
+        char cubed_sphere ;
+                cubed_sphere:grid_mapping_name = "gnomonic cubed-sphere" ;
+                cubed_sphere:file_format_version = "2.90" ;
+                cubed_sphere:additional_vars = "contacts,orientation,anchor" ;
+                cubed_sphere:gridspec_file = "C180_gridspec.nc4" ;
+        double Xdim(Xdim) ;
+                Xdim:long_name = "Fake Longitude for GrADS Compatibility" ;
+                Xdim:units = "degrees_east" ;
+        double Ydim(Ydim) ;
+                Ydim:long_name = "Fake Latitude for GrADS Compatibility" ;
+                Ydim:units = "degrees_north" ;
+        double lons(nf, Ydim, Xdim) ;
+                lons:long_name = "longitude" ;
+                lons:units = "degrees_east" ;
+        double lats(nf, Ydim, Xdim) ;
+                lats:long_name = "latitude" ;
+                lats:units = "degrees_north" ;
+        int contacts(nf, ncontact) ;
+                contacts:long_name = "adjacent face starting from left side going clockwise" ;
+        char orientation(nf, ncontact, orientationStrLen) ;
+                orientation:long_name = "orientation of boundary" ;
+        int anchor(nf, ncontact, ncontact) ;
+                anchor:long_name = "anchor point"
+```
 
 ## Tripolar
 ```
