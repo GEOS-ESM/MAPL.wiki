@@ -87,7 +87,7 @@ variables:
                 :grid_type = "Tripolar" ;
 ```
 # Vertical Dimension
-Input files are allow to have one dimension not associated with the horizontal dimensions. It must be named '`lev` no matter what.
+Input files are allow to have one dimension not associated with the horizontal dimensions. It must be named '`lev` no matter what. And this needs to be the actual model level your application is on or at least those levels but flipped, just remember to set the `positive` attribute.
 ## GEOS model level example:
 
 ```
@@ -103,6 +103,7 @@ variables:
 ```
 In this case the actual value of the `lev` variable are just the level index from 1 to the size of  `lev`. The import attribute on that is the `positive`. This is saying the top of the atmosphere is the first index.
 ## Fixed pressure level example
+Files that have fixed pressure levels would look like this, not that ExtData would know what to do with this.
 ```
 dimensions:
         lev = 48 ;
