@@ -87,7 +87,7 @@ variables:
                 :grid_type = "Tripolar" ;
 ```
 # Vertical Dimension
-
+Input files are allow to have one dimension not associated with the horizontal dimensions. It must be named 'lev' no matter what.
 # Time Dimension
 
 # Rules for Variables
