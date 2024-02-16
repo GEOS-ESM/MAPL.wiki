@@ -127,6 +127,16 @@ data:
 ```
 
 # Time Dimension
+Time can be a fixed or unlimited dimension, the time variable should follow the usual CF convention something like this for the units. As far as the type, double, float, or integer are supported. The example below is a float.
+
+```
+dimensions:
+        time = UNLIMITED ; // (1 currently)
+variables:
+        float time(time) ;
+                time:long_name = "time" ;
+                time:units = "minutes since 2015-04-15 00:00:00" ;
+```
 
 # Rules for Variables
 Each variable, that is something that is not part of the horizontal grid or vertical level metadata and variables specific for those must conform to the following
