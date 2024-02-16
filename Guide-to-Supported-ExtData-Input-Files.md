@@ -87,9 +87,21 @@ variables:
                 :grid_type = "Tripolar" ;
 ```
 # Vertical Dimension
-Input files are allow to have one dimension not associated with the horizontal dimensions. It must be named 'lev' no matter what.
+Input files are allow to have one dimension not associated with the horizontal dimensions. It must be named '`lev` no matter what.
 # Time Dimension
-
+## GEOS model level example:
+```
+dimensions:
+        lev = 72 ;
+variables:
+        double lev(lev) ;
+                lev:long_name = "vertical level" ;
+                lev:units = "layer" ;
+                lev:positive = "down" ;
+                lev:coordinate = "eta" ;
+                lev:standard_name = "model_layers" ;
+```
+In this case the actual value of the `lev` variable are just the level index from 1 to the size of  `lev`. The import attribute on that is the `positive`. This is saying the top of the atmosphere is the first index.
 # Rules for Variables
 Each variable, that is something that is not part of the horizontal grid or vertical level metadata and variables specific for those must conform to the following
 - Every variable must depend on the dimensions in this order: horizontal dimensions, vertical dimension (optional), time
