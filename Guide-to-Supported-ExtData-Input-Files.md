@@ -88,8 +88,8 @@ variables:
 ```
 # Vertical Dimension
 Input files are allow to have one dimension not associated with the horizontal dimensions. It must be named '`lev` no matter what.
-# Time Dimension
 ## GEOS model level example:
+
 ```
 dimensions:
         lev = 72 ;
@@ -124,6 +124,9 @@ data:
     0.0700000002980232, 0.0500000007450581, 0.0399999991059303,
     0.0299999993294477, 0.0199999995529652 ;
 ```
+
+# Time Dimension
+
 # Rules for Variables
 Each variable, that is something that is not part of the horizontal grid or vertical level metadata and variables specific for those must conform to the following
 - Every variable must depend on the dimensions in this order: horizontal dimensions, vertical dimension (optional), time
