@@ -102,6 +102,28 @@ variables:
                 lev:standard_name = "model_layers" ;
 ```
 In this case the actual value of the `lev` variable are just the level index from 1 to the size of  `lev`. The import attribute on that is the `positive`. This is saying the top of the atmosphere is the first index.
+## Fixed pressure level example
+```
+dimensions:
+        lev = 48 ;
+variables:
+        double lev(lev) ;
+                lev:coordinate = "PLE" ;
+                lev:long_name = "vertical level" ;
+                lev:positive = "down" ;
+                lev:standard_name = "PLE_level" ;
+                lev:units = "hPa" ;
+                lev:_FillValue = 1.e+15f ;
+
+data:
+
+ lev = 1000, 975, 950, 925, 900, 875, 850, 825, 800, 775, 750, 725, 700, 650,
+    600, 550, 500, 450, 400, 350, 300, 250, 200, 150, 100, 70, 50, 40, 30,
+    20, 10, 7, 5, 4, 3, 2, 1, 0.699999988079071, 0.5, 0.400000005960464,
+    0.300000011920929, 0.200000002980232, 0.100000001490116,
+    0.0700000002980232, 0.0500000007450581, 0.0399999991059303,
+    0.0299999993294477, 0.0199999995529652 ;
+```
 # Rules for Variables
 Each variable, that is something that is not part of the horizontal grid or vertical level metadata and variables specific for those must conform to the following
 - Every variable must depend on the dimensions in this order: horizontal dimensions, vertical dimension (optional), time
