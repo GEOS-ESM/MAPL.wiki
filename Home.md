@@ -19,7 +19,6 @@ We organize them in sections for faster access.
 ## Building MAPL
 
 - [Building and Testing MAPL as a standalone](https://github.com/GEOS-ESM/MAPL/wiki/Building-and-Testing-MAPL-as-a-standalone)
-
 - [Command Line Options Available When Using MAPL_Cap](https://github.com/GEOS-ESM/MAPL/wiki/Command-Line-Options-Available-When-Using-MAPL_Cap)
 
 ## MAPL v3
