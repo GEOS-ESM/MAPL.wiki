@@ -35,8 +35,8 @@ We organize them in sections for faster access.
 
 - [MAPL History Component](https://github.com/GEOS-ESM/MAPL/wiki/MAPL-History-Component)
 - [Enabling Monthly Averaged HISTORY Output](https://github.com/GEOS-ESM/MAPL/wiki/Enabling-Monthly-Averaged-HISTORY-Output)
-[Notes on History TNG](https://github.com/GEOS-ESM/MAPL/wiki/Notes-on-History-TNG)
-[Sample_History_configuration_file](https://github.com/GEOS-ESM/MAPL/wiki/Sample_History_configuration_file)
+- [Notes on History TNG](https://github.com/GEOS-ESM/MAPL/wiki/Notes-on-History-TNG)
+- [Sample_History_configuration_file](https://github.com/GEOS-ESM/MAPL/wiki/Sample_History_configuration_file)
 
 ### ExtData
 
@@ -50,7 +50,6 @@ We organize them in sections for faster access.
 
 - [PFIO: a High Performance Client Server I O Layer](https://github.com/GEOS-ESM/MAPL/wiki/PFIO:-a-High-Performance-Client-Server-I-O-Layer)
 - [Optimizing History with the PFIO server](https://github.com/GEOS-ESM/MAPL/wiki/Optimizing-History-with-the-PFIO-server)
-
 - [MAPL Arithmetic Parser](https://github.com/GEOS-ESM/MAPL/wiki/MAPL-Arithmetic-Parser)
 
 ## Using MAPL
@@ -67,12 +66,10 @@ We organize them in sections for faster access.
 ## Coding
 
 - [Error Handling Macros](https://github.com/GEOS-ESM/MAPL/wiki/Error-Handling-Macros)
-
 - [MAPL Coding standards](https://github.com/GEOS-ESM/MAPL/wiki/MAPL-Coding-standards)
 - [MAPL Documentation Standards with FORD](https://github.com/GEOS-ESM/MAPL/wiki/MAPL-Documentation-Standards-with-FORD)
 - [Code Review Checklist](https://github.com/GEOS-ESM/MAPL/wiki/Code-Review-Checklist)
 - [Thread safe Gridded Components Checklist](https://github.com/GEOS-ESM/MAPL/wiki/Thread-safe-Gridded-Components-Checklist)
-
 - [History MAPL v3](https://github.com/GEOS-ESM/MAPL/wiki/History---MAPL-v3)
 
 ## Utilities
