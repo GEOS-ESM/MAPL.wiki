@@ -1,4 +1,5 @@
 # Overview
+The MAPL MAPL Automatic Code Generator (ACG) is a utility to allow the user specify certain bits of "boilerplate" common in MAPL gridded components in an external text file. This text file is then parsed to generate include files the user can include in their component. The main functionality to to specify the import/export/internal state of a component in the set services as well as provide an short to access the pointers associated with these fields and states. A component can have potential hundreds of items which make for very long source code and difficult to read, as well obfuscate the actual computational code. 
 Setting up the MAPL Automatic Code Generator (ACG), consists of three steps:
 1. Create a specs file.
 2. Edit source code.
