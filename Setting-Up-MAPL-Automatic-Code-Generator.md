@@ -7,7 +7,26 @@ Setting up the MAPL Automatic Code Generator (ACG), consists of three steps:
 3. Edit CMakeLists.txt.
 
 # Create a specs file.
-To be done
+The spec file allows the user specify the component state in the spec file, rather than in the code.
+In particular a properly configured spec file allows the user to replace these sorts of calls.
+First is the add an import/export/internal spec:
+```
+   call MAPL_AddImportSpec(GC,                                    &
+   SHORT_NAME = 'V',                                         &
+   LONG_NAME  = 'northward_wind',                            &
+   UNITS      = 'm s-1',                                     &
+   DIMS       =  MAPL_DimsHorzVert,                          &
+   VLOCATION  =  MAPL_VLocationCenter,                       &
+   RC=STATUS  )
+```
+This tells the component to add a field named V to the import state.
+Then during the run method of the component the user would want to use this field. That requires declaring a Fortran pointer of write dimensionality and retrieving the pointer from the field using our `MAPL_GetPointer` call. I.E.
+```
+real, pointer :: v(:,:,:)
+
+call MAPL_GetPointer(IMPORT, v, 'V",rc=status)
+```
+If you combined import/export/internal state has several hundred fields it can become a lot of code. The ACG essential generates the code above into an include file you can then include in your component.
 
 # Edit source code.
 For each Spec in the specs file, remove:
