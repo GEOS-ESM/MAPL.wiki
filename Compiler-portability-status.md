@@ -1,0 +1,21 @@
+| Status | Compiler | Version | MAPL   | OS     | Notes |
+|--- | --- | --- | ---   | ---     | --- |
+|  ❌    | nag      | 7.1.40  | MAPL2  | OSX    | (1) hang on `bundleio_tests_latlon` (2) fail on `ExtData1G_case12` |
+|  ❌    | nag      | 7.1.40  | MAPL3  | OSX    | (1) hang on `bundleio_tests_latlon` |
+|        | nag      | 7.2.01  | MAPL2  | OSX    | waiting on license |
+|        | nag      | 7.2.01  | MAPL3  | OSX    | waiting on license |
+| ✅     | gfortran | 13.2    | MAPL2  | OSX    |  |
+| ❌     | gfortran | 13.2    | MAPL3  | OSX    | Some pfio tests fail (non-reproducible) |
+|        | ifort | 2021.06    | MAPL2  | linux    |  |
+|        | ifort | 2021.06    | MAPL3  | linux    |  |
+|        | ifort | 2021.10    | MAPL2  | linux    |  |
+|        | ifort | 2021.10    | MAPL3  | linux    |  |
+|        | ifx | ???    | MAPL2  | linux    |  |
+|        | xfx | ???    | MAPL3  | linux    |  |
+
+
+
+
+  ✅ 
+
+  ❌  
