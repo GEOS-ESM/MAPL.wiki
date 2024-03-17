@@ -7,7 +7,7 @@
 | ✅     | gfortran | 13.2    | MAPL2  | OSX    |  |
 | ❌     | gfortran | 13.2    | MAPL3  | OSX    | Some pfio tests fail (non-reproducible) |
 | ✅     | gfortran | 13.2    | MAPL2  | Linux  |  |
-|        | gfortran | 13.2    | MAPL3  | Linux    | 3 CTests fail:  udunits2f (xml path), generic3g (xml path), geom_mgr (patched)|
+|        | gfortran | 13.2    | MAPL3  | Linux    | 4 CTests fail:  ExtData*_case12, udunits2f & generic3g (xml path, geom_mgr (patched)|
 |        | ifort | 2021.06    | MAPL2  | linux    |  |
 |        | ifort | 2021.06    | MAPL3  | linux    |  |
 |        | ifort | 2021.10    | MAPL2  | linux    |  |
