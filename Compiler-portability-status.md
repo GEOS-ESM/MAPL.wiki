@@ -14,6 +14,8 @@
 | ❌  |    | ifort | 2021.11    | MAPL3  | SLES15    |  |
 |    |    | ifx | 2024.0.0    | MAPL2  | SLES15    |  |
 |    |    | ifx | 2024.0.0    | MAPL3  | SLES15    |  |
+|      |  | nag      | 7.2.01  | MAPL2  | RHEL8    | waiting on license |
+|      |  | nag      | 7.2.01  | MAPL3  | RHEL8    | waiting on license |
 
 
 
