@@ -27,7 +27,7 @@
 |  ✅    | ❌ | nag      | 7.2.01  | MAPL3  | RHEL8    | (8), (9) |
 
 
-### Notes
+# Notes
 
 1. hang on `bundleio_tests_latlon`
 2. fail on `ExtData1G_case12`
