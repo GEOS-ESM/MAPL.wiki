@@ -18,7 +18,7 @@
 | ✅  | ✅  | gfortran | 13.2    | MAPL2  | SLES15  |  |
 |  ✅ | ❌  | gfortran | 13.2    | MAPL3  | SLES15    | (2) and ExtData2G_case12  |
 | ✅   |  ✅  | ifort | 2021.06    | MAPL2  | SLES15    |  |
-|    |    | ifort | 2021.06    | MAPL3  | SLES15    |  |
+|  ✅  |  ✅  | ifort | 2021.06    | MAPL3  | SLES15    |  |
 | ✅ | ✅ | ifort | 2021.11    | MAPL2  | SLES15    |  |
 | ✅  |  ❌  | ifort | 2021.11    | MAPL3  | SLES15    | (5) |
 | ✅   |  ❌  | ifx | 2024.0.0    | MAPL2  | SLES15    | (6) |
