@@ -31,7 +31,7 @@ If you combined import/export/internal state has several hundred fields it can b
 ## Spec File Format
 
 ### CSV (Comma Separated Value)
-The first way to specify the input spec file for the ACG is via CSV or comma separated value type file. The input spec file can specify all 3 component states, the import/export/internal. The file consists of a keyword to denote which of those 3 states it is, a row of entries separated by a `|` character whose name what that columns represents. Then a series of rows, that each specify a variable specification. For example, here how you would do the export state:
+The first way to specify the input spec file for the ACG is via CSV or comma separated value type file. The input spec file can specify all 3 component states, the import/export/internal. The file consists of a keyword to denote which of those 3 states it is, a row of entries separated by a `|` character whose name what that columns represents. Then a series of rows, that each specify a variable specification. For example, here how you would do the export state, thing of a each line as a MAPL_AddExportSpec, the first one for is of a field named `DUMASS`.
 ```
 category: EXPORT
 #----------------------------------------------------------------------------------------
@@ -48,6 +48,8 @@ category: EXPORT
  DUSCACOEF     | m-1        | xyz  | C    | size(self%wavelengths_profile) | Dust Scattering Coefficient
 ```
 Notice one annoyance about this format is that if a particular entry does not need to specify, you still must a blank entry there. For for example the first item, `DUMASS` has no `UNGRIDDED` entry, but you still must have the blank column there. Likewise, you decide something needs a new column, you have to insert a whole column.
+
+#### Allowed columns
 
 ### YAML
 This will be implemented in the future.
