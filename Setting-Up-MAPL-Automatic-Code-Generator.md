@@ -72,7 +72,7 @@ FRIENDLYTO:
 This will be implemented in the future.
 
 # Edit source code.
-For each Spec in the specs file, remove:
+Assuming you are converting that does not use the ACG, to code that does you must do the following. For each Spec in the specs file, remove:
 1. the `MAPL_Add...Spec` call.
 2. the corresponding pointer declaration.
 3. the `MAPL_GetPointer` call.
