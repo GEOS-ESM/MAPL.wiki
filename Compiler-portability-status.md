@@ -6,14 +6,14 @@
 |      |  | nag      | 7.2.01  | MAPL3  | macOS    | waiting on license |
 | ✅  | ✅  | gfortran | 13.2    | MAPL2  | macOS    |  |
 | ✅  | ❌  | gfortran | 13.2    | MAPL3  | macOS    | Some pfio tests fail (non-reproducible) |
-| ✅  | ✅  | gfortran | 13.2    | MAPL2  | Linux  |  |
-|  ✅ | ❌  | gfortran | 13.2    | MAPL3  | Linux    | Fail ExtData*_case12 |
-|    |    | ifort | 2021.06    | MAPL2  | Linux    |  |
-|    |    | ifort | 2021.06    | MAPL3  | Linux    |  |
-|    |    | ifort | 2021.11    | MAPL2  | Linux    |  |
-|    |    | ifort | 2021.11    | MAPL3  | Linux    |  |
-|    |    | ifx | 2024.0.0    | MAPL2  | Linux    |  |
-|    |    | ifx | 2024.0.0    | MAPL3  | Linux    |  |
+| ✅  | ✅  | gfortran | 13.2    | MAPL2  | SLES15  |  |
+|  ✅ | ❌  | gfortran | 13.2    | MAPL3  | SLES15    | Fail ExtData*_case12 |
+|    |    | ifort | 2021.06    | MAPL2  | SLES15    |  |
+|    |    | ifort | 2021.06    | MAPL3  | SLES15    |  |
+|    |    | ifort | 2021.11    | MAPL2  | SLES15    |  |
+|    |    | ifort | 2021.11    | MAPL3  | SLES15    |  |
+|    |    | ifx | 2024.0.0    | MAPL2  | SLES15    |  |
+|    |    | ifx | 2024.0.0    | MAPL3  | SLES15    |  |
 
 
 
