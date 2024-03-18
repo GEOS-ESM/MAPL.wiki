@@ -24,7 +24,7 @@
 | ✅   |  ❌  | ifx | 2024.0.0    | MAPL2  | SLES15    | (6) |
 | ✅   |  ❌  | ifx | 2024.0.0    | MAPL3  | SLES15    | (7) |
 |  ❌    |  | nag      | 7.2.01  | MAPL2  | RHEL8    | (3) |
-|  ✅    |  | nag      | 7.2.01  | MAPL3  | RHEL8    | (8) |
+|  ✅    | ❌ | nag      | 7.2.01  | MAPL3  | RHEL8    | (8), (9) |
 
 
 ### Notes
@@ -42,6 +42,7 @@
 ../../lib/libudunits2f.so: undefined reference to `dladdr'
 collect2: error: ld returned 1 exit status
 ```
+9. After "fixing" (8), *ALL* ExtData tests fail.
 
   ✅ 
 
