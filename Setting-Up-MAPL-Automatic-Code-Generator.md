@@ -26,7 +26,9 @@ real, pointer :: v(:,:,:)
 
 call MAPL_GetPointer(IMPORT, v, 'V",rc=status)
 ```
-If you combined import/export/internal state has several hundred fields it can become a lot of code. The ACG essentially generates the code above into an include file you can then include in your component.
+If you combined import/export/internal state has several hundred fields it can become a lot of code. The ACG essentially generates the code above into several include files you can then include in your component. In general the AddVarSpecs will be in one include file, the variable declarations will be in another, and the MAPL_GetPointers, will be in yet another file.
+
+**Note that the variable declaration for the pointer, is the SAME NAME AS THE SHORT NAME. So anywhere you would use the pointer it will be the short name!**
 
 ## Spec File Format
 
