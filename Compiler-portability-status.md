@@ -11,9 +11,9 @@
 |    |    | ifort | 2021.06    | MAPL2  | SLES15    |  |
 |    |    | ifort | 2021.06    | MAPL3  | SLES15    |  |
 | ✅ | ✅ | ifort | 2021.11    | MAPL2  | SLES15    |  |
-| ❌  |    | ifort | 2021.11    | MAPL3  | SLES15    | (5) |
+| ✅  |  ❌  | ifort | 2021.11    | MAPL3  | SLES15    | (5) |
 | ✅   |  ❌  | ifx | 2024.0.0    | MAPL2  | SLES15    | (6) |
-| ❌   |    | ifx | 2024.0.0    | MAPL3  | SLES15    | (7) |
+| ✅   |  ❌  | ifx | 2024.0.0    | MAPL3  | SLES15    | (7) |
 |      |  | nag      | 7.2.01  | MAPL2  | RHEL8    | Trying to build Open MPI |
 |      |  | nag      | 7.2.01  | MAPL3  | RHEL8    | Trying to build Open MPI |
 
