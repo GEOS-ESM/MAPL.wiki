@@ -14,7 +14,7 @@
 | ✅  |  ❌  | ifort | 2021.11    | MAPL3  | SLES15    | (5) |
 | ✅   |  ❌  | ifx | 2024.0.0    | MAPL2  | SLES15    | (6) |
 | ✅   |  ❌  | ifx | 2024.0.0    | MAPL3  | SLES15    | (7) |
-|      |  | nag      | 7.2.01  | MAPL2  | RHEL8    | Trying to build Open MPI |
+|  ❌    |  | nag      | 7.2.01  | MAPL2  | RHEL8    | (3) |
 |      |  | nag      | 7.2.01  | MAPL3  | RHEL8    | Trying to build Open MPI |
 
 
@@ -22,7 +22,7 @@
 
 1. hang on `bundleio_tests_latlon`
 2. fail on `ExtData1G_case12`
-3. Build fail with `ExtDataDriver.F90` 
+3. Build fail with `ExtDataDriverMod.F90` 
 4. Some pfio tests fail (non-reproducible) 
 5. Fail `MAPL.generic3g.tests`
 6. All tests fail save `test_ShaveMantissa_`, `MAPL.generic.tests`, `MAPL.field_utils.tests`, `MAPL.shared.tests`
