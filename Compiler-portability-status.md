@@ -10,8 +10,8 @@
 |        | gfortran | 13.2    | MAPL3  | Linux    | 4 CTests fail:  ExtData*_case12, udunits2f & generic3g (xml path, geom_mgr (patched)|
 |        | ifort | 2021.06    | MAPL2  | linux    |  |
 |        | ifort | 2021.06    | MAPL3  | linux    |  |
-|        | ifort | 2021.10    | MAPL2  | linux    |  |
-|        | ifort | 2021.10    | MAPL3  | linux    |  |
+|        | ifort | 2021.11    | MAPL2  | linux    |  |
+|        | ifort | 2021.11    | MAPL3  | linux    |  |
 |        | ifx | ???    | MAPL2  | linux    |  |
 |        | ifx | ???    | MAPL3  | linux    |  |
 
