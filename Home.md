@@ -21,6 +21,10 @@ We organize them in sections for faster access.
 - [Building and Testing MAPL as a standalone](https://github.com/GEOS-ESM/MAPL/wiki/Building-and-Testing-MAPL-as-a-standalone)
 - [Command Line Options Available When Using MAPL_Cap](https://github.com/GEOS-ESM/MAPL/wiki/Command-Line-Options-Available-When-Using-MAPL_Cap)
 
+## MAPL portability
+
+- [Status of targeted compilers](https://github.com/GEOS-ESM/MAPL/wiki/Compiler-portability-status)
+
 ## MAPL v3
 
 - [MAPL V3 interface changes](https://github.com/GEOS-ESM/MAPL/wiki/MAPL-V3-interface-changes)
