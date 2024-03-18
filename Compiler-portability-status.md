@@ -1,5 +1,5 @@
 | Build Status | Run Status | Compiler | Version | MAPL   | OS     | Notes |
-|--- | --- |--- | --- | ---   | ---     | --- |
+| :---: | :---: |--- | --- | ---   | ---     | --- |
 |  ❌  |  | nag      | 7.1.40  | MAPL2  | macOS    | (1) hang on `bundleio_tests_latlon` (2) fail on `ExtData1G_case12` |
 |  ❌  |  | nag      | 7.1.40  | MAPL3  | macOS    | (1) hang on `bundleio_tests_latlon` |
 |      |  | nag      | 7.2.01  | MAPL2  | macOS    | waiting on license |
