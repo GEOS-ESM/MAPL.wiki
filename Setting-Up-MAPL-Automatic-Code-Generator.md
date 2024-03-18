@@ -53,6 +53,18 @@ Notice one annoyance about this format is that if a particular entry does not ne
 In general several columns are not option in a practical sense, in that you need to specify a name, and dimensionality etc..
 Here we will enumerate all allowed columns, note that one or more columns are only applicable to specific state types (import/export/internal) and this will be noted if so.
 
+```
+NAME: This is the short name of the add varspec. I.E. the name the field you are adding, non-optional
+UNITS: units to be added to the field
+DIMS:
+VLOC:
+RESTART: 
+LONG NAME: long name attached to the field
+COND:
+UNGRIDDED: 
+ADD2EXPORT:
+FRIENDLYTO:
+
 ### YAML
 This will be implemented in the future.
 
