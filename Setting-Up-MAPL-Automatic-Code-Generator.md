@@ -26,7 +26,13 @@ real, pointer :: v(:,:,:)
 
 call MAPL_GetPointer(IMPORT, v, 'V",rc=status)
 ```
-If you combined import/export/internal state has several hundred fields it can become a lot of code. The ACG essential generates the code above into an include file you can then include in your component.
+If you combined import/export/internal state has several hundred fields it can become a lot of code. The ACG essentially generates the code above into an include file you can then include in your component.
+
+## Spec File Format
+
+### CSV (Comma Separated Value)
+
+### YAML
 
 # Edit source code.
 For each Spec in the specs file, remove:
