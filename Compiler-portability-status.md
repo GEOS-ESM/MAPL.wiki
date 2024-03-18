@@ -6,8 +6,8 @@
 |  ✅  | ❌  | nag      | 7.1.40  | MAPL3  | macOS 14   | (1)  |
 |  ❌    |  | nag      | 7.2.01  | MAPL2  | macOS 14   | (3) |
 |   ✅   | ❌ | nag      | 7.2.01  | MAPL3  | macOS 14   |  (1) ExtData2G_case12 |
-| ✅  | ✅  | gfortran | 12.3    | MAPL2  | macOS 14   |  |
-| ✅  | ✅  | gfortran | 12.3    | MAPL3  | macOS 14   |  |
+|   |   | gfortran | 12.3    | MAPL2  | macOS 14   |  |
+|   |   | gfortran | 12.3    | MAPL3  | macOS 14   |  |
 | ✅  | ✅  | gfortran | 13.2    | MAPL2  | macOS 14   |  |
 | ✅  | ❌  | gfortran | 13.2    | MAPL3  | macOS 14   | (4) |
 
