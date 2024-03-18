@@ -13,7 +13,7 @@
 |        | ifort | 2021.10    | MAPL2  | linux    |  |
 |        | ifort | 2021.10    | MAPL3  | linux    |  |
 |        | ifx | ???    | MAPL2  | linux    |  |
-|        | xfx | ???    | MAPL3  | linux    |  |
+|        | ifx | ???    | MAPL3  | linux    |  |
 
 
 
