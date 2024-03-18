@@ -50,6 +50,8 @@ category: EXPORT
 Notice one annoyance about this format is that if a particular entry does not need to specify, you still must a blank entry there. For for example the first item, `DUMASS` has no `UNGRIDDED` entry, but you still must have the blank column there. Likewise, you decide something needs a new column, you have to insert a whole column.
 
 #### Allowed columns
+In general several columns are not option in a practical sense, in that you need to specify a name, and dimensionality etc..
+Here we will enumerate all allowed columns, note that one or more columns are only applicable to specific state types (import/export/internal) and this will be noted if so.
 
 ### YAML
 This will be implemented in the future.
