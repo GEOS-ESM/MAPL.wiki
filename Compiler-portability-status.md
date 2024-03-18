@@ -24,7 +24,8 @@
 2. fail on `ExtData1G_case12`
 3. Build fail with `ExtDataDriver.F90` 
 4. Some pfio tests fail (non-reproducible) 
-5. Compiler error
+5. Compiler errors
+   1. `geom_mgr`
 ```
 /discover/swdev/tclune/GEOS-ESM/MAPL3/geom_mgr/latlon/LatLonGeomSpec_smod.F90(194): error #6115: A separate interface body must have been declared in the program unit or an ancestor of the program unit for the separate module procedure.   [SUPPORTS_HCONFIG]
    logical module function supports_hconfig(this, hconfig, rc) result(supports)
