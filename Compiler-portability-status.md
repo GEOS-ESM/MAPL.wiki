@@ -11,7 +11,7 @@
 |    |    | ifort | 2021.06    | MAPL2  | SLES15    |  |
 |    |    | ifort | 2021.06    | MAPL3  | SLES15    |  |
 | ✅ | ✅ | ifort | 2021.11    | MAPL2  | SLES15    |  |
-| ❌  |    | ifort | 2021.11    | MAPL3  | SLES15    | (6) |
+| ❌  |    | ifort | 2021.11    | MAPL3  | SLES15    | (5, 6) |
 |    |    | ifx | 2024.0.0    | MAPL2  | SLES15    |  |
 |    |    | ifx | 2024.0.0    | MAPL3  | SLES15    |  |
 |      |  | nag      | 7.2.01  | MAPL2  | RHEL8    | Trying to build Open MPI |
@@ -29,6 +29,7 @@
 /discover/swdev/tclune/GEOS-ESM/MAPL3/geom_mgr/latlon/LatLonGeomSpec_smod.F90(194): error #6115: A separate interface body must have been declared in the program unit or an ancestor of the program unit for the separate module procedure.   [SUPPORTS_HCONFIG]
    logical module function supports_hconfig(this, hconfig, rc) result(supports)
 ```
+6. Fail `MAPL.generic3g.tests`
 
 
 
