@@ -3,7 +3,7 @@
 |  ✅  |  ❌ | nag      | 7.1.40  | MAPL2  | macOS    | (1, 2)  |
 |  ✅  | ❌  | nag      | 7.1.40  | MAPL3  | macOS    | (1)  |
 |  ❌    |  | nag      | 7.2.01  | MAPL2  | macOS    | (3) |
-|      |  | nag      | 7.2.01  | MAPL3  | macOS    |   |
+|   ✅   | ❌ | nag      | 7.2.01  | MAPL3  | macOS    |  (1) |
 | ✅  | ✅  | gfortran | 13.2    | MAPL2  | macOS    |  |
 | ✅  | ❌  | gfortran | 13.2    | MAPL3  | macOS    | (4) |
 | ✅  | ✅  | gfortran | 13.2    | MAPL2  | SLES15  |  |
@@ -24,8 +24,7 @@
 2. fail on `ExtData1G_case12`
 3. Build fail with `ExtDataDriver.F90` 
 4. Some pfio tests fail (non-reproducible) 
-5. Compiler errors
-   1. `geom_mgr`
+5. Compiler error
 ```
 /discover/swdev/tclune/GEOS-ESM/MAPL3/geom_mgr/latlon/LatLonGeomSpec_smod.F90(194): error #6115: A separate interface body must have been declared in the program unit or an ancestor of the program unit for the separate module procedure.   [SUPPORTS_HCONFIG]
    logical module function supports_hconfig(this, hconfig, rc) result(supports)
