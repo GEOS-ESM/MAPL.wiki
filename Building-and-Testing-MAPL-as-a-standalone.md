@@ -12,7 +12,7 @@ git clone git@github.com:GEOS-ESM/MAPL.git
 git clone git@github.com:GEOS-ESM/MAPL.git MAPL_v2.44.2
 # Either way cd to the cloned directory, either "MAPL" or some other name if you did that.
 cd MAPL
-# checkout the version of MAPL you. I'll use v2.44.2 as an example
+# checkout the version of MAPL you want. I'll use v2.44.2 as an example
 git checkout v2.442.
 mepo clone
 # From here you would probably want a compute node to do the build
