@@ -17,6 +17,7 @@ git checkout v2.44.2
 mepo clone
 # From here you would probably want a compute node to do the build
 # If you do more than -j2 on a login node NCCS/NAS will get mad
+# and it will take longer
 source ESMA_env/g5_modules
 mkdir build
 cd build
