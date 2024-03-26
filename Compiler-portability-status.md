@@ -9,6 +9,11 @@
 |  ❌    |  | nag      | 7.2.01  | MAPL2  | macOS 14   | (3) |
 |   ✅   | ❌ | nag      | 7.2.01  | MAPL3  | macOS 14   |  (1) ExtData2G_case12 |
 
+1. hang on `bundleio_tests_latlon`
+2. fail on `ExtData1G_case12`
+3. Build fail with `ExtDataDriverMod.F90` 
+
+
 ## GNU
 
 | Build Status | Run Status | Compiler | Version | MAPL   | OS     | Notes |
@@ -16,7 +21,10 @@
 |   |   | gfortran | 12.3    | MAPL2  | macOS 14   |  |
 |   |   | gfortran | 12.3    | MAPL3  | macOS 14   |  |
 | ✅  | ✅  | gfortran | 13.2    | MAPL2  | macOS 14   |  |
-| ✅  | ❌  | gfortran | 13.2    | MAPL3  | macOS 14   | (4) |
+| ✅  | ❌  | gfortran | 13.2    | MAPL3  | macOS 14   | (1) |
+
+1. Some pfio tests fail (non-reproducible) 
+
 
 # Linux
 
@@ -27,51 +35,54 @@
 | ✅   |  ✅  | ifort | 2021.06    | MAPL2  | SLES15    |  |
 |  ✅  |  ✅  | ifort | 2021.06    | MAPL3  | SLES15    |  |
 | ✅ | ✅ | ifort | 2021.11    | MAPL2  | SLES15    |  |
-| ✅  |  ❌  | ifort | 2021.11    | MAPL3  | SLES15    | (5) |
+| ✅  |  ❌  | ifort | 2021.11    | MAPL3  | SLES15    | (1) |
+
+1. Fail `MAPL.generic3g.tests`
+
 
 ### ifx
 
 | Build Status | Run Status | Compiler | Version | MAPL   | OS     | Notes |
 | :---: | :---: |--- | --- | ---   | ---     | --- |
-| ✅   |  ❌  | ifx | 2024.0.0    | MAPL2  | SLES15    | (6) |
-| ✅   |  ❌  | ifx | 2024.0.0    | MAPL3  | SLES15    | (7) |
+| ✅   |  ❌  | ifx | 2024.0.0    | MAPL2  | SLES15    | (1) |
+| ✅   |  ❌  | ifx | 2024.0.0    | MAPL3  | SLES15    | (2) |
+
+1. All tests fail save `test_ShaveMantissa_`, `MAPL.generic.tests`, `MAPL.field_utils.tests`, `MAPL.shared.tests`
+2. All tests fail save `test_ShaveMantissa_`, `udunits2f.tests`, `MAPL.generic.tests`, `MAPL.field_utils.tests`, `MAPL.shared.tests`
+
 
 ### GCC
 
 | Build Status | Run Status | Compiler | Version | MAPL   | OS     | Notes |
 | :---: | :---: |--- | --- | ---   | ---     | --- |
 | ✅  | ✅  | gfortran | 12.3    | MAPL2  | SLES15  |  |
-|  ✅ |  ✅  | gfortran | 12.3    | MAPL3  | SLES15    | (2) and ExtData2G_case12  |
+|  ✅ |  ✅  | gfortran | 12.3    | MAPL3  | SLES15    | (1) and ExtData2G_case12  |
 | ✅  | ✅  | gfortran | 13.2    | MAPL2  | SLES15  |  |
-|  ✅ | ❌  | gfortran | 13.2    | MAPL3  | SLES15    | (2) and ExtData2G_case12  |
+|  ✅ | ❌  | gfortran | 13.2    | MAPL3  | SLES15    | (1) and ExtData2G_case12  |
+
+1. hang on `bundleio_tests_latlon`
+
 
 ### NAG
 
-
+As of 2024-Mar-26
 
 | Build Status | Run Status | Compiler | Version | MAPL   | OS     | Notes |
 | :---: | :---: |--- | --- | ---   | ---     | --- |
-|  ❌    |  | nag      | 7.2.01  | MAPL2  | RHEL8    | (3) |
-|  ✅    | ❌ | nag      | 7.2.01  | MAPL3  | RHEL8    | (8), (9) |
+|   ✅    | ✅  | nag      | 7.2.01  | MAPL2  | RHEL8    | (1), (2) |
+|  ✅    | ❌ | nag      | 7.2.01  | MAPL3  | RHEL8    | (3), (4) |
+
+1. Works with MAPL `develop` (→ 2.45)
+2. Passes all `ESSENTIAL` tests, aka `ctest -LE 'PERFORMANCE|EXTDATA1G_BIG_TESTS|EXTDATA2G_BIG_TESTS' --output-on-failure`
+3. Using `ctest` command in (2), *ALL* ExtData tests fail.
 
 
-# Notes
-
-1. hang on `bundleio_tests_latlon`
-2. fail on `ExtData1G_case12`
-3. Build fail with `ExtDataDriverMod.F90` 
-4. Some pfio tests fail (non-reproducible) 
-5. Fail `MAPL.generic3g.tests`
-6. All tests fail save `test_ShaveMantissa_`, `MAPL.generic.tests`, `MAPL.field_utils.tests`, `MAPL.shared.tests`
-7. All tests fail save `test_ShaveMantissa_`, `udunits2f.tests`, `MAPL.generic.tests`, `MAPL.field_utils.tests`, `MAPL.shared.tests`
-8. Linking failure for udunits2
-```
-[ 48%] Linking Fortran executable udunits2f.tests
-../../lib/libudunits2f.so: undefined reference to `dladdr'
-collect2: error: ld returned 1 exit status
-```
-9. After "fixing" (8), *ALL* ExtData tests fail.
+<!---
+This is a comment block so we can hide our emoji for copying
 
   ✅ 
 
   ❌  
+
+-->
+
