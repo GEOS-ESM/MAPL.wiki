@@ -4,9 +4,11 @@ MAPL can be built by itself as long as you have the dependencies. If you are ins
 If you have an account as NAS or NCCS it is **really, really simple** to build MAPL (we promise) since we maintain all the dependencies. There is no need to read beyond this section. You will need "mepo" in your path, ask the SI team if you don't know what that means. 
 Once you have mepo in your path, it is as simple as this. 
 ```
+# Note that this command, up to the memo clone must be done on a login node. The computer nodes can't see the internet
 git clone git@github.com:GEOS-ESM/MAPL.git
 cd MAPL
 mepo clone
+# From here you would probably want a compute node to do the build
 source ESMA_env/g5_modules
 mkdir build
 cd build
