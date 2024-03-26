@@ -16,10 +16,17 @@
 
 ## GNU
 
+### GNU 12
+
 | Build Status | Run Status | Compiler | Version | MAPL   | OS     | Notes |
 | :---: | :---: |--- | --- | ---   | ---     | --- |
 |   |   | gfortran | 12.3    | MAPL2  | macOS 14   |  |
 |   |   | gfortran | 12.3    | MAPL3  | macOS 14   |  |
+
+### GNU 13
+
+| Build Status | Run Status | Compiler | Version | MAPL   | OS     | Notes |
+| :---: | :---: |--- | --- | ---   | ---     | --- |
 | ✅  | ✅  | gfortran | 13.2    | MAPL2  | macOS 14   |  |
 | ✅  | ❌  | gfortran | 13.2    | MAPL3  | macOS 14   | (1) |
 
@@ -53,15 +60,25 @@
 
 ## GNU
 
+### GNU 12
+
 | Build Status | Run Status | Compiler | Version | MAPL   | OS     | Notes |
 | :---: | :---: |--- | --- | ---   | ---     | --- |
 | ✅  | ✅  | gfortran | 12.3    | MAPL2  | SLES15  |  |
 |  ✅ |  ✅  | gfortran | 12.3    | MAPL3  | SLES15    | (1) and ExtData2G_case12  |
+|   |   | gfortran | 12.1    | MAPL2  | RHEL8  |  |
+|   |    | gfortran | 12.1    | MAPL3  | RHEL8    | (1) and ExtData2G_case12  |
+
+### GNU 13
+
+| Build Status | Run Status | Compiler | Version | MAPL   | OS     | Notes |
+| :---: | :---: |--- | --- | ---   | ---     | --- |
 | ✅  | ✅  | gfortran | 13.2    | MAPL2  | SLES15  |  |
 |  ✅ | ❌  | gfortran | 13.2    | MAPL3  | SLES15    | (1) and ExtData2G_case12  |
+|   |  | gfortran | 13.2    | MAPL2  | RHEL8  |  |
+|   |   | gfortran | 13.2    | MAPL3  | RHEL8    | (1) and ExtData2G_case12  |
 
 1. hang on `bundleio_tests_latlon`
-
 
 ## NAG
 
