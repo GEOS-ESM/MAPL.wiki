@@ -1,11 +1,18 @@
 # macOS
 
+## NAG
+
 | Build Status | Run Status | Compiler | Version | MAPL   | OS     | Notes |
 | :---: | :---: |--- | --- | ---   | ---     | --- |
 |  ✅  |  ❌ | nag      | 7.1.40  | MAPL2  | macOS 14  | (1, 2)  |
 |  ✅  | ❌  | nag      | 7.1.40  | MAPL3  | macOS 14   | (1)  |
 |  ❌    |  | nag      | 7.2.01  | MAPL2  | macOS 14   | (3) |
 |   ✅   | ❌ | nag      | 7.2.01  | MAPL3  | macOS 14   |  (1) ExtData2G_case12 |
+
+## GNU
+
+| Build Status | Run Status | Compiler | Version | MAPL   | OS     | Notes |
+| :---: | :---: |--- | --- | ---   | ---     | --- |
 |   |   | gfortran | 12.3    | MAPL2  | macOS 14   |  |
 |   |   | gfortran | 12.3    | MAPL3  | macOS 14   |  |
 | ✅  | ✅  | gfortran | 13.2    | MAPL2  | macOS 14   |  |
@@ -13,16 +20,37 @@
 
 # Linux
 
+### ifort
+
 | Build Status | Run Status | Compiler | Version | MAPL   | OS     | Notes |
 | :---: | :---: |--- | --- | ---   | ---     | --- |
-| ✅  | ✅  | gfortran | 13.2    | MAPL2  | SLES15  |  |
-|  ✅ | ❌  | gfortran | 13.2    | MAPL3  | SLES15    | (2) and ExtData2G_case12  |
 | ✅   |  ✅  | ifort | 2021.06    | MAPL2  | SLES15    |  |
 |  ✅  |  ✅  | ifort | 2021.06    | MAPL3  | SLES15    |  |
 | ✅ | ✅ | ifort | 2021.11    | MAPL2  | SLES15    |  |
 | ✅  |  ❌  | ifort | 2021.11    | MAPL3  | SLES15    | (5) |
+
+### ifx
+
+| Build Status | Run Status | Compiler | Version | MAPL   | OS     | Notes |
+| :---: | :---: |--- | --- | ---   | ---     | --- |
 | ✅   |  ❌  | ifx | 2024.0.0    | MAPL2  | SLES15    | (6) |
 | ✅   |  ❌  | ifx | 2024.0.0    | MAPL3  | SLES15    | (7) |
+
+### GCC
+
+| Build Status | Run Status | Compiler | Version | MAPL   | OS     | Notes |
+| :---: | :---: |--- | --- | ---   | ---     | --- |
+| ✅  | ✅  | gfortran | 12.3    | MAPL2  | SLES15  |  |
+|  ✅ |  ✅  | gfortran | 12.3    | MAPL3  | SLES15    | (2) and ExtData2G_case12  |
+| ✅  | ✅  | gfortran | 13.2    | MAPL2  | SLES15  |  |
+|  ✅ | ❌  | gfortran | 13.2    | MAPL3  | SLES15    | (2) and ExtData2G_case12  |
+
+### NAG
+
+
+
+| Build Status | Run Status | Compiler | Version | MAPL   | OS     | Notes |
+| :---: | :---: |--- | --- | ---   | ---     | --- |
 |  ❌    |  | nag      | 7.2.01  | MAPL2  | RHEL8    | (3) |
 |  ✅    | ❌ | nag      | 7.2.01  | MAPL3  | RHEL8    | (8), (9) |
 
