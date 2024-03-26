@@ -64,10 +64,13 @@
 
 | Build Status | Run Status | Compiler | Version | MAPL   | OS     | Notes |
 | :---: | :---: |--- | --- | ---   | ---     | --- |
-| ✅  | ✅  | gfortran | 12.3    | MAPL2  | SLES15  |  |
-|  ✅ |  ✅  | gfortran | 12.3    | MAPL3  | SLES15    | (1) and ExtData2G_case12  |
-|   |   | gfortran | 12.1    | MAPL2  | RHEL8  |  |
-|   |    | gfortran | 12.1    | MAPL3  | RHEL8    | (1) and ExtData2G_case12  |
+| ✅  | ✅  | gfortran | 12.3    | MAPL2  | SLES15  |  (1) |
+|  ✅ |  ✅  | gfortran | 12.3    | MAPL3  | SLES15    | (1), (2)  |
+| ✅  | ✅  | gfortran | 12.1    | MAPL2  | RHEL8  | (1) |
+| ✅  |  ✅  | gfortran | 12.1    | MAPL3  | RHEL8    | (1)  |
+
+1. Passes all `ESSENTIAL` tests, aka `ctest -LE 'PERFORMANCE|EXTDATA1G_BIG_TESTS|EXTDATA2G_BIG_TESTS' --output-on-failure`
+2. hang on `bundleio_tests_latlon`
 
 ### GNU 13
 
@@ -76,7 +79,7 @@
 | ✅  | ✅  | gfortran | 13.2    | MAPL2  | SLES15  |  |
 |  ✅ | ❌  | gfortran | 13.2    | MAPL3  | SLES15    | (1) and ExtData2G_case12  |
 |   |  | gfortran | 13.2    | MAPL2  | RHEL8  |  |
-|   |   | gfortran | 13.2    | MAPL3  | RHEL8    | (1) and ExtData2G_case12  |
+|   |   | gfortran | 13.2    | MAPL3  | RHEL8    |   |
 
 1. hang on `bundleio_tests_latlon`
 
