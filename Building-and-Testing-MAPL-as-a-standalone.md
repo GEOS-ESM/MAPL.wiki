@@ -8,7 +8,7 @@ Once you have mepo in your path, it is as simple as this.
 # The compute nodes can't see the internet
 # Note by default the clone will be to a directory named MAPL.
 git clone git@github.com:GEOS-ESM/MAPL.git
-# If you wan the in a different directory, in this example I'll call it MAPL_v2.44.2 you can do this
+# If you want the checkout in a different directory, in this example I'll call it MAPL_v2.44.2 you can do this
 git clone git@github.com:GEOS-ESM/MAPL.git MAPL_v2.44.2
 # Either way cd to the cloned directory, either "MAPL" or some other name if you did that.
 cd MAPL
