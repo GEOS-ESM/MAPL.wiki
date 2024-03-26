@@ -28,7 +28,7 @@
 
 # Linux
 
-### ifort
+## ifort
 
 | Build Status | Run Status | Compiler | Version | MAPL   | OS     | Notes |
 | :---: | :---: |--- | --- | ---   | ---     | --- |
@@ -40,7 +40,7 @@
 1. Fail `MAPL.generic3g.tests`
 
 
-### ifx
+## ifx
 
 | Build Status | Run Status | Compiler | Version | MAPL   | OS     | Notes |
 | :---: | :---: |--- | --- | ---   | ---     | --- |
@@ -51,7 +51,7 @@
 2. All tests fail save `test_ShaveMantissa_`, `udunits2f.tests`, `MAPL.generic.tests`, `MAPL.field_utils.tests`, `MAPL.shared.tests`
 
 
-### GCC
+## GNU
 
 | Build Status | Run Status | Compiler | Version | MAPL   | OS     | Notes |
 | :---: | :---: |--- | --- | ---   | ---     | --- |
@@ -63,7 +63,7 @@
 1. hang on `bundleio_tests_latlon`
 
 
-### NAG
+## NAG
 
 As of 2024-Mar-26
 
