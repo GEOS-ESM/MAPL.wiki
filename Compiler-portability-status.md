@@ -76,12 +76,12 @@
 
 | Build Status | Run Status | Compiler | Version | MAPL   | OS     | Notes |
 | :---: | :---: |--- | --- | ---   | ---     | --- |
-| ✅  | ✅  | gfortran | 13.2    | MAPL2  | SLES15  |  |
-|  ✅ | ❌  | gfortran | 13.2    | MAPL3  | SLES15    | (1) and ExtData2G_case12  |
+| ✅  | ✅  | gfortran | 13.2    | MAPL2  | SLES15  | (1) |
+|  ✅ | ✅  | gfortran | 13.2    | MAPL3  | SLES15    | (1)   |
 |   |  | gfortran | 13.2    | MAPL2  | RHEL8  |  |
 |   |   | gfortran | 13.2    | MAPL3  | RHEL8    |   |
 
-1. hang on `bundleio_tests_latlon`
+1. Requires Baselibs 7.22+
 
 ## NAG
 
