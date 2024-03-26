@@ -7,6 +7,8 @@ Once you have mepo in your path, it is as simple as this.
 # Note that this command, up to the memo clone must be done on a login node. The computer nodes can't see the internet
 git clone git@github.com:GEOS-ESM/MAPL.git
 cd MAPL
+# checkout the version of MAPL you. I'll use v2.44.2 as an example
+git checkout v2.442.
 mepo clone
 # From here you would probably want a compute node to do the build
 source ESMA_env/g5_modules
