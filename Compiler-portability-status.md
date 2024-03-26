@@ -9,7 +9,7 @@
 |  ❌    |  | nag      | 7.2.01  | MAPL2  | macOS 14   | (3) |
 |   ✅   | ❌ | nag      | 7.2.01  | MAPL3  | macOS 14   |  (1) ExtData2G_case12 |
 
-1. hang on `bundleio_tests_latlon`
+1. random hang on `bundleio_tests_latlon`
 2. fail on `ExtData1G_case12`
 3. Build fail with `ExtDataDriverMod.F90` 
 
@@ -70,7 +70,7 @@
 | ✅  |  ✅  | gfortran | 12.1    | MAPL3  | RHEL8    | (1)  |
 
 1. Passes all `ESSENTIAL` tests, aka `ctest -LE 'PERFORMANCE|EXTDATA1G_BIG_TESTS|EXTDATA2G_BIG_TESTS' --output-on-failure`
-2. hang on `bundleio_tests_latlon`
+2. Random hang on `bundleio_tests_latlon`
 
 ### GNU 13
 
