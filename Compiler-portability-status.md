@@ -4,14 +4,14 @@
 
 | Build Status | Run Status | Compiler | Version | MAPL   | OS     | Notes |
 | :---: | :---: |--- | --- | ---   | ---     | --- |
-|  ✅  |  ❌ | nag      | 7.1.40  | MAPL2  | macOS 14  | (1, 2)  |
-|  ✅  | ❌  | nag      | 7.1.40  | MAPL3  | macOS 14   | (1)  |
-|  ❌    |  | nag      | 7.2.01  | MAPL2  | macOS 14   | (3) |
-|   ✅   | ❌ | nag      | 7.2.01  | MAPL3  | macOS 14   |  (1) ExtData2G_case12 |
+|  ✅  |  ❌ | nag      | 7.1.40  | MAPL2  | macOS 14  | (1)  |
+|  ✅  | ❌  | nag      | 7.1.40  | MAPL3  | macOS 14   |  |
+|  ✅    |  | nag      | 7.2.01  | MAPL2  | macOS 14   | (2) |
+|   ✅   | ❌ | nag      | 7.2.01  | MAPL3  | macOS 14   |  (2)  |
 
-1. random hang on `bundleio_tests_latlon`
-2. fail on `ExtData1G_case12`
-3. Build fail with `ExtDataDriverMod.F90` 
+
+1. fail on `ExtData1G_case12`
+2. all ExtData tests fail
 
 
 ## GNU
