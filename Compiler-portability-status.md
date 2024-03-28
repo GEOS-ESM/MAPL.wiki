@@ -6,12 +6,12 @@
 | :---: | :---: |--- | --- | ---   | ---     | --- |
 |  ✅  |  ❌ | nag      | 7.1.40  | MAPL2  | macOS 14  | (1)  |
 |  ✅  | ❌  | nag      | 7.1.40  | MAPL3  | macOS 14   |  |
-|  ✅    | ❌ | nag      | 7.2.01  | MAPL2  | macOS 14   | (2) |
-|   ✅   | ❌ | nag      | 7.2.01  | MAPL3  | macOS 14   |  (2)  |
+|  ✅    | ✅ | nag      | 7.2.01  | MAPL2  | macOS 14   | |
+|   ✅   | ✅ | nag      | 7.2.01  | MAPL3  | macOS 14   |  |
 
 
 1. fail on `ExtData1G_case12`
-2. all ExtData tests fail
+
 
 
 ## GNU
