@@ -144,7 +144,7 @@ collections:
     delimiter = '.'
     fields:
       # basic single field output
-      - {name: AGCM.PHIS, alias: phis, regrid_method: vote,  vertical_method: ..., time_regrid: min/max/mean, units: 'ft', chunking: [90, 45, 1, 1] }
+      phis: {expr: AGCM.PHIS, regrid_method: vote,  vertical_method: ..., time_regrid: min/max/mean, units: 'ft', chunking: [90, 45, 1, 1] }
       - AGCM.PHIS     #  Gocart has . in name..., sigh
 
       # debate if we should allow both or only 1 or the other if no alias desired
