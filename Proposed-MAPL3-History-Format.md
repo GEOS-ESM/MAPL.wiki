@@ -142,7 +142,7 @@ collections:
     chunking: [180,90,1,1]
     # The idea here is that the delimiter is how you separate the component/field
     delimiter = '.'
-    fields:
+    var_list:
       # basic single field output
       PHIS: {expr: AGCM.PHIS, regrid_method: vote,  vertical_method: ..., time_regrid: min/max/mean, units: 'ft', chunking: [90, 45, 1, 1] }
       PHIS: {expr: AGCM.PHIS}   #  Gocart has . in name..., sigh
