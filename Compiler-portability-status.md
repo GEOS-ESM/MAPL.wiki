@@ -78,8 +78,8 @@
 | :---: | :---: |--- | --- | ---   | ---     | --- |
 | ✅  | ✅  | gfortran | 13.2    | MAPL2  | SLES15  | (1) |
 |  ✅ | ✅  | gfortran | 13.2    | MAPL3  | SLES15    | (1)   |
-|   |  | gfortran | 13.2    | MAPL2  | RHEL8  |  |
-|   |   | gfortran | 13.2    | MAPL3  | RHEL8    |   |
+| ✅  | ✅ | gfortran | 13.2    | MAPL2  | RHEL8  | (1) |
+| ✅  | ✅  | gfortran | 13.2    | MAPL3  | RHEL8    | (1)  |
 
 1. Requires Baselibs 7.22+
 
