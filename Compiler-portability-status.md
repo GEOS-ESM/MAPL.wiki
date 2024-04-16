@@ -88,15 +88,13 @@
 
 ## NAG
 
-As of 2024-Mar-26
-
 | Build Status | Run Status | Compiler | Version | MAPL   | OS     | Notes |
 | :---: | :---: |--- | --- | ---   | ---     | --- |
 |   ✅    | ✅  | nag      | 7.2.01  | MAPL2  | RHEL8    | (1), (2) |
 |  ✅    | ❌ | nag      | 7.2.01  | MAPL3  | RHEL8    | (3), (4) |
 
 1. Works with MAPL `develop` (→ 2.45)
-2. Passes all `ESSENTIAL` tests, aka `ctest -LE 'PERFORMANCE|EXTDATA1G_BIG_TESTS|EXTDATA2G_BIG_TESTS' --output-on-failure`
+2. Passes all `ESSENTIAL` tests, aka `ctest -L 'ESSENTIAL' --output-on-failure`
 3. Using `ctest` command in (2), *ALL* ExtData tests fail.
 
 
