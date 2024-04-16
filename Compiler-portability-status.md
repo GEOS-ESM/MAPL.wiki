@@ -43,6 +43,8 @@
 |  ✅  |  ✅  | ifort | 2021.06    | MAPL3  | SLES15    |  |
 | ✅ | ✅ | ifort | 2021.11    | MAPL2  | SLES15    |  |
 | ✅  |  ❌  | ifort | 2021.11    | MAPL3  | SLES15    | (1) |
+|  |  | ifort | 2021.12    | MAPL2  | RHEL8    |  |
+|   |    | ifort | 2021.12    | MAPL3  | RHEL8    |  |
 
 1. Fail `MAPL.generic3g.tests`
 
@@ -53,7 +55,8 @@
 | :---: | :---: |--- | --- | ---   | ---     | --- |
 | ✅   |  ❌  | ifx | 2024.0.0    | MAPL2  | SLES15    | (1) |
 | ✅   |  ❌  | ifx | 2024.0.0    | MAPL3  | SLES15    | (2) |
-
+|    |    | ifx | 2024.1.0    | MAPL2  | RHEL8    |  |
+|    |    | ifx | 2024.1.0    | MAPL3  | RHEL8    |  |
 1. All tests fail save `test_ShaveMantissa_`, `MAPL.generic.tests`, `MAPL.field_utils.tests`, `MAPL.shared.tests`
 2. All tests fail save `test_ShaveMantissa_`, `udunits2f.tests`, `MAPL.generic.tests`, `MAPL.field_utils.tests`, `MAPL.shared.tests`
 
