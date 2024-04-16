@@ -58,7 +58,7 @@
 |    |    | ifx | 2024.1.0    | MAPL2  | RHEL8    |  |
 |    |    | ifx | 2024.1.0    | MAPL3  | RHEL8    |  |
 1. All tests fail save `test_ShaveMantissa_`, `MAPL.generic.tests`, `MAPL.field_utils.tests`, `MAPL.shared.tests`
-2. All tests fail save `test_ShaveMantissa_`, `udunits2f.tests`, `MAPL.generic.tests`, `MAPL.field_utils.tests`, `MAPL.shared.tests`
+2. All tests fail save `test_ShaveMantissa_`, `udunits2f.tests`, `MAPL.generic.tests`, `basic_captest`, `MAPL.history3g.tests`, `MAPL.geom_mgr.tests`, `MAPL.regridder_mgr.tests`, `MAPL.field_utils.tests`, `MAPL.shared.tests`
 
 
 ## GNU
