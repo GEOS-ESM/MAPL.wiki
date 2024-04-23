@@ -58,7 +58,7 @@ These are the top 10 files in time of compilation.
 
 ## Obtaining Trace
 
-To get the profile trace, we will rely on the ninjatracing code by @nico:
+To get the profile trace, we will use the ninjatracing code by [@nico](https://github.com/nico):
 
 https://github.com/nico/ninjatracing
 
