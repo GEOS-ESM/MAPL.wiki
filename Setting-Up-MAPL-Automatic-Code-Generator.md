@@ -56,7 +56,7 @@ In general several columns are not option in a practical sense, in that you need
 Here we will enumerate all allowed columns, note that one or more columns are only applicable to specific state types (import/export/internal) and this will be noted if so.
 
 ```
-NAME: This is the short name of the add varspec. I.E. the name the field you are adding, non-optional
+NAME: This is the short name of the add varspec. I.E. the name the field you are adding, non-optional. If 
 UNITS: units to be added to the field
 DIMS:
 VLOC:
@@ -67,7 +67,8 @@ UNGRIDDED:
 ADD2EXPORT:
 FRIENDLYTO:
 ```
-
+#### "*" in SHORT and LONG NAMES
+Both the `NAME` and `LONG NAME` can be proceeded by a `*`. This means that when the file is processed, the `*` is substituted with the component name. In this way the same file can be shared by multiples instances of a component.
 ### YAML
 This will be implemented in the future.
 
