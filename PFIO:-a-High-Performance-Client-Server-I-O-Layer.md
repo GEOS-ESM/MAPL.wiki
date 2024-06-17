@@ -132,25 +132,24 @@ mpirun -np npes executable_file –npes_model n1 --npes_output_server n2
 
 - Note that $npes$ is not necessary equal to $n1+n2$.
 - The `client` (model) will use the minimum number of nodes that contain $n1$ cores. 
-     - For example, if each node has `n` processors, then $npes = \lceil \frac{n1}{n} \rceil \times n + n$.
+     - For example, if each node has `n` processors, then $npes = \lceil \frac{n1}{n} \rceil \times n + n2$.
 - If  `--isolate_nodes` is set to false (by default, it is true), the `oserver` and `client` can co-exist in the same node, and $npes = n1 + n2$.
 - `--npes_output_server n2` can be replaced by  `--nodes_output_server n2`. Then the $npes = \lceil \frac{n1}{n} \rceil \times n + n2 \times n$.
 
 #### `n1` processes for the model and `n2` processes for the `MultiGroupServer`
 
 ```bash
-mpirun -np npes executable_file –npes_model n1 --npes_output_server n2 --oserver_type multigroup --npes_backend_pernode n3
+mpirun -np npes executable_file –npes_model n1 --nodes_output_server n2 --oserver_type multigroup --npes_backend_pernode n3
 ```
 
 - For each node of oserver, $n3$ processes are used as backend.
 - For example, if each node has $n$ cores, then $npes = \lceil \frac{n1}{n} \rceil \times n + n2 \times n$.
 - The frontend has $n2 \times (n-n3)$ processes and the backend has $n3 \times n$ processes.
-- The frontend has $\lceil \frac{n2}{n} \rceil \times (n-n3)$ processes and the backend has $n3 \times n$ processes.
 
 #### Passing a vector of `oservers`
 
 ```bash
-mpirun -np npes executable_file –npes_model n1  --npes_output_server n2 n3 n4
+mpirun -np npes executable_file –npes_model n1  --nodes_output_server n2 n3 n4
 ```
 
 - The command creates $n2$-node, $n3$-nodes and $n4$-nodes `MpiServer`.
@@ -162,7 +161,7 @@ mpirun -np npes executable_file –npes_model n1  --npes_output_server n2 n3 n4
 #### Passing a vector of `oservers` and the `MultiGroupServer`
 
 ```bash
-mpirun -np npes executable_file –npes_model n1  --npes_output_server n2 n3 n4 --oserver_type multigroup --npes_backend_pernode n5
+mpirun -np npes executable_file –npes_model n1  --nodes_output_server n2 n3 n4 --oserver_type multigroup --npes_backend_pernode n5
 ```
 
 - The command creates $n2$-node, $n3$-nodes and $n4$-nodes `MultiGroupServer`.
