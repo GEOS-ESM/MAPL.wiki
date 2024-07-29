@@ -17,7 +17,16 @@ For this I will attempt to follow what the CF convention says
 First we must find the coordinate variable (i.e. a variable with a name matching a dimension) that corresponds to the vertical dimension. [According to the CF conventions](https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#vertical-coordinate), such a variable will be either have `units` of pressure (height) OR the presents of the `positive` attribute. Therefore the first step is to identify this variable if it exists. Once we have found it there are two possibilities.
 
 ## Pressure(Height) Coorinate
-The first option is if the vertical coordinate presents a [dimensional](https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#units) pressure (height). In that case the units will clearly be a units of vertical height in units of length or units of pressure. Since this has not dependence on the horizontal coordinate this is a single 1D array to read which can be used for each column to regrid to model levels.
+The first option is if the vertical coordinate presents a [dimensional](https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#units) pressure (height). In that case the units will clearly be a units of vertical height in units of length or units of pressure. Since this has not dependence on the horizontal coordinate this is a single 1D array to read which can be used for each column to regrid to model levels. An example level variable is given below:
+```
+float lev(lev) ;
+  lev:units = "hPa" ;
+  lev:long_name = "air _pressure" ;
+  lev:positive = "down" ;
+  lev:standard_name = "air_pressure" ;
+```
+
+
 
 ## GEOS Model levels
 The second option is the vertical coordinate represents a [dimensionless](https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#dimensionless-units) unit. As specified in the CF convention dimensional variables may have no `units` attribute. In this case the presence of the `positive` attribute will be the give away the this is the vertical coordinate. Note that the [CF convention says](https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#dimensionless-vertical-coordinate) the user may optionally give a unit of `level`, `layer`, or `sigma_level` for backwards compliance with COARDS but this is not part of the CF standard.
