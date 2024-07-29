@@ -39,7 +39,7 @@ The second option is the vertical coordinate represents a [dimensionless](https:
 Once we have identified the vertical coordinate as a dimensionless vertical coordinate we need to look for further information. [CF defines the GEOS model levels](https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#parametric-vertical-coordinate) as a parametric coordinate. In other words the actual dimensional vertical coordinate cannot be store as as 1D array but depends on the horizontal location. The `standard_name` vertical coordinate is used to find the definition of the associated dimensional vertical coordinate. The `formula_terms` attribute defines what other variables in the file are needed to compute the dimensional coordinate. GEOS uses [hybrid sigma](https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#_atmosphere_hybrid_sigma_pressure_coordinate) and the correct `standard_name` and `formula_terms` can be found in the link but are repeated here:
 ```
 float lev(lev) ;
-  lev:long_name = "sigma at layer midpoints" ;
+  lev:long_name = "???" ;
   lev:positive = "down" ;
   lev:standard_name = "atmosphere_hybrid_sigma_pressure_coordinate" ;
   lev:formula_terms = ""a: var1 b: var2 ps: var3 p0: var4"" ;
