@@ -54,12 +54,21 @@ Note that our current History output nor the files prepared and ingested by ExtD
 
 ## History
 Output on GEOS model levels:
-```        double lev(lev) ;
-                lev:long_name = "vertical level" ;
-                lev:units = "layer" ;
-                lev:positive = "down" ;
-                lev:coordinate = "eta" ;
-                lev:standard_name = "model_layers" ;
 ```
-
+double lev(lev) ;
+       lev:long_name = "vertical level" ;
+       lev:units = "layer" ;
+       lev:positive = "down" ;
+       lev:coordinate = "eta" ;
+       lev:standard_name = "model_layers" ;
+```
+and output on fixed pressure levels:
+```
+double lev(lev) ;
+       lev:long_name = "vertical level" ;
+       lev:units = "hPa" ;
+       lev:positive = "down" ;
+       lev:coordinate = "PLE" ;
+       lev:standard_name = "PLE_level" ;
+```
 ## ExtData
