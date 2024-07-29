@@ -79,4 +79,4 @@ double lev(lev) ;
 ## ExtData
 Currently ExtData uses the following algorithm to find the coordinate variable for the vertical. This is not following what CF says to do.
 1. It first checks the there a variable named `lev` or `height`. 
-2. If this is not found, check the units of each variable until it finds on that matches `hPa`, `mb`, `sigma_level, or `millibar`.
+2. If this is not found, check the units of each variable until it finds on that matches `hPa`, `mb`, `sigma_level', or `millibar`.
