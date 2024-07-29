@@ -1,7 +1,7 @@
 # Regridding Cases and Current Source Code
 ## Model Levels to Model Levels
 
-We have at least 3 versions of the same code to do this:
+We have at least 3 versions of the same code to do this, but I think Bill has said in the past the on in GMAO_Shared/GEOS_Shared is probably the one we should look at. It's what MKIAU uses for example to do the vertical remapping if needed.
 
 [SJ Code in GMAO_Shared/Hermes](https://github.com/GEOS-ESM/GMAO_Shared/blob/main/GMAO_hermes/m_mapz.F#L688)
 
