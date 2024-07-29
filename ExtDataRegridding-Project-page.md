@@ -14,3 +14,4 @@ For this I will attempt to follow what the CF convention says
 # User Has Said No Regridding
 
 # User Allows Regridding
+First we must find the coordinate variable (i.e. a variable with a name matching a dimension) that corresponds to the vertical dimension. [According to the CF conventions](https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#vertical-coordinate), such a variable will be either have `units` of pressure (height) OR the presents of the `positive` attribute.
