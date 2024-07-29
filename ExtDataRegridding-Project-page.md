@@ -9,7 +9,7 @@
 
 # File Metadata Proposal or What We are Looking For
 
-For this I will attempt to follow what the CF convention says
+For this I will attempt to follow what the CF convention says we should do and be putting in the files to correctly identify the vertical information.
 
 First we must find the coordinate variable (i.e. a variable with a name matching a dimension) that corresponds to the vertical dimension. [According to the CF conventions](https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#vertical-coordinate), such a variable will be either have `units` of pressure (height) OR the presents of the `positive` attribute. Therefore the first step is to identify this variable if it exists. Once we have found it there are two possibilities. Note that for the following it is worth to review what CF says about [dimensional vs dimensionless variables](https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#units)
 
