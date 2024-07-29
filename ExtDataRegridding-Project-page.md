@@ -6,8 +6,10 @@
 [SJ Code in FV3](https://github.com/GEOS-ESM/GFDL_atmos_cubed_sphere/blob/geos/main/model/fv_mapz.F90#L1436)
 
 ## Model Levels to Fixed Pressure (Heights)
+[Code used by History to do model to pressure level regridding.](https://github.com/GEOS-ESM/MAPL/blob/main/base/MAPL_VerticalMethods.F90#L329)
 
 ## Fixed Pressure (Heights) to Model Levels
+[Module Jules wrote to perform pressure level to GEOS model level interpolation.](https://github.com/GEOS-ESM/MAPL/blob/main/base/MAPL_VerticalInterpMod.F90)
 
 # File Metadata Proposal or What We are Looking For
 
