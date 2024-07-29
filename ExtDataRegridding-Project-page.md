@@ -53,5 +53,13 @@ Note that our current History output nor the files prepared and ingested by ExtD
 # What Do We Currently Do/Support
 
 ## History
+Output on GEOS model levels:
+```        double lev(lev) ;
+                lev:long_name = "vertical level" ;
+                lev:units = "layer" ;
+                lev:positive = "down" ;
+                lev:coordinate = "eta" ;
+                lev:standard_name = "model_layers" ;
+```
 
 ## ExtData
