@@ -54,7 +54,7 @@ Given all this information we can determine the input file is on GEOS model leve
 ## Problems
 Note that our current History output nor the files prepared and ingested by ExtData in many cases do not follow this standard. **For example we some input data for ExtData that is on model levels with units of pressure.**
 
-Also the current `AK/BK` values are hard coded in source code in GMAO_Shared so not in an easy place to get at them. Nor do I think dynamics exports them if we wanted to write them say in History output
+Also the current `AK/BK` values, rather than in say a simple ASCII file we keep or YAML file, are hard coded in source code in GMAO_Shared so not in an easy place to get at them. Nor do I think dynamics exports them if we wanted to write them say in History output.
 
 # What Do We Currently Do/Support
 
