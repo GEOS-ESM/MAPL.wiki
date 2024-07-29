@@ -45,3 +45,9 @@ Given all this information we can determine the input file is on GEOS model leve
 
 ## Problems
 Note that our current History output nor the files prepared and ingested by ExtData in many cases do not follow this standard.
+
+# What Do We Currently Do/Support
+
+## History
+
+##ExtData
