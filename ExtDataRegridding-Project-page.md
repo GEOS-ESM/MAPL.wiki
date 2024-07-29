@@ -1,7 +1,9 @@
 # Regridding Cases and Current Source Code
 ## Model Levels to Model Levels
 
-[SJ Code in GMAO_Shared](https://github.com/GEOS-ESM/GMAO_Shared/blob/main/GMAO_hermes/m_mapz.F#L688)
+[SJ Code in GMAO_Shared/Hermes](https://github.com/GEOS-ESM/GMAO_Shared/blob/main/GMAO_hermes/m_mapz.F#L688)
+[SJ Code in GMAO_Shared/GEOS_Shared](https://github.com/GEOS-ESM/GMAO_Shared/blob/main/GEOS_Shared/GEOS_GmapMod.F90)
+[SJ Code in FV3](https://github.com/GEOS-ESM/GFDL_atmos_cubed_sphere/blob/geos/main/model/fv_mapz.F90#L1436)
 
 ## Model Levels to Fixed Pressure (Heights)
 
