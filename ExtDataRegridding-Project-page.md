@@ -14,4 +14,24 @@ For this I will attempt to follow what the CF convention says
 # User Has Said No Regridding
 
 # User Allows Regridding
-First we must find the coordinate variable (i.e. a variable with a name matching a dimension) that corresponds to the vertical dimension. [According to the CF conventions](https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#vertical-coordinate), such a variable will be either have `units` of pressure (height) OR the presents of the `positive` attribute. Therefore the first step is to identify this variable if it exists.
+First we must find the coordinate variable (i.e. a variable with a name matching a dimension) that corresponds to the vertical dimension. [According to the CF conventions](https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#vertical-coordinate), such a variable will be either have `units` of pressure (height) OR the presents of the `positive` attribute. Therefore the first step is to identify this variable if it exists. Once we have found it there are two possibilities.
+
+## Pressure(Height) Coorinate
+The first option is if the vertical coordinate presents a [dimensional](https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#units) pressure (height). In that case the units will clearly be a units of vertical height in units of length or units of pressure. Since this has not dependence on the horizontal coordinate this is a single 1D array to read which can be used for each column to regrid to model levels.
+
+## GEOS Model levels
+The second option is the vertical coordinate represents a [dimensionless](https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#dimensionless-units) unit. As specified in the CF convention dimensional variables may have no `units` attribute. In this case the presence of the `positive` attribute will be the give away the this is the vertical coordinate. Note that the [CF convention says](https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#dimensionless-vertical-coordinate) the user may optionally give a unit of `level`, `layer`, or `sigma_level` for backwards compliance with COARDS but this is not part of the CF standard.
+
+Once we have identified the vertical coordinate as a dimensionless vertical coordinate we need to look for further information. [CF defines the GEOS model levels](https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#parametric-vertical-coordinate) as a parametric coordinate. In other words the actual dimensional vertical coordinate cannot be store as as 1D array but depends on the horizontal location. The `standard_name` vertical coordinate is used to find the definition of the associated dimensional vertical coordinate. The `formula_terms` attribute defines what other variables in the file are needed to compute the dimensional coordinate. GEOS uses [hybrid sigma](https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#_atmosphere_hybrid_sigma_pressure_coordinate) and the correct `standard_name` and `formula_terms` can be found in the link but are repeated here:
+```
+float lev(lev) ;
+  lev:long_name = "sigma at layer midpoints" ;
+  lev:positive = "down" ;
+  lev:standard_name = "atmosphere_hybrid_sigma_pressure_coordinate" ;
+  lev:formula_terms = ""a: var1 b: var2 ps: var3 p0: var4"" ;
+  lev:computed_standard_name = "air_pressure" ;
+```
+Where
+```
+p(t,k,j,i) = a(k)*p0 + b(k)*ps(t,j,i)
+```
