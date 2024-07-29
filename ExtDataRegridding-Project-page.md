@@ -48,11 +48,12 @@ p(t,k,j,i) = a(k)*p0 + b(k)*ps(t,j,i)
 Given all this information we can determine the input file is on GEOS model levels and these can be computed via the formula with information in the file. Note that once could also have PLE in the file but I would think for space reasons this would be undesireable.
 
 ## Problems
-Note that our current History output nor the files prepared and ingested by ExtData in many cases do not follow this standard.
+Note that our current History output nor the files prepared and ingested by ExtData in many cases do not follow this standard. **For example we some input data for ExtData that is on model levels with units of pressure.**
 
 # What Do We Currently Do/Support
 
 ## History
+Note that our output not CF compliant in cases.
 Output on GEOS model levels:
 ```
 double lev(lev) ;
