@@ -87,7 +87,7 @@ aka `make -j4 tests`
 | Build Status | Run Status | Compiler | Version | MAPL  | OS    | Notes | Date Tested |
 |:------------:|:----------:|----------|---------|-------|-------|-------|-------------|
 |      ✅       |     ✅      | gfortran | 14.2    | MAPL2 | RHEL8 |       | 2024-08-02  |
-|      ✅       |     ❌     | gfortran | 14.2    | MAPL3 | RHEL8 |  (1)      | 2024-08-02  |
+|      ✅       |     ✅      | gfortran | 14.2    | MAPL3 | RHEL8 | (1)   | 2024-08-02  |
 
 1. All tests run save a single test in `MAPL.profiler.tests`. Will be fixed in https://github.com/GEOS-ESM/MAPL/pull/2944
 
