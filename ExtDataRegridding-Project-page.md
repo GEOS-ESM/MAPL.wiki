@@ -109,11 +109,11 @@ float lev(lev) ;
   lev:standard_name = "model_level_number" ;
 
 float edge(edge) ;
-  lev:long_name = "atmosphere_hybrid_sigma_pressure_coordinate" ;
-  lev:positive = "down" ;
-  lev:standard_name = "atmosphere_hybrid_sigma_pressure_coordinate" ;
-  lev:formula_terms = ""ak: var1 bk: var2 PS: var3 p0: var4"" ;
-  lev:computed_standard_name = "air_pressure" ;
+  edge:long_name = "atmosphere_hybrid_sigma_pressure_coordinate" ;
+  edge:positive = "down" ;
+  edge:standard_name = "atmosphere_hybrid_sigma_pressure_coordinate" ;
+  edge:formula_terms = ""ak: var1 bk: var2 PS: var3 p0: var4"" ;
+  edge:computed_standard_name = "air_pressure" ;
 
 float O3(time, lev, lat, lon) ;
   O3:long_name = "ozone_mass_mixing_ratio" ;
