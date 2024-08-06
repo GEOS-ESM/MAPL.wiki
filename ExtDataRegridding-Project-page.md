@@ -105,7 +105,7 @@ dimensions:
         time = UNLIMITED ; // (1 currently)
 
 float lev(lev) ;
-  lev:long_name = "model_level_nubmer" ;
+  lev:long_name = "model_level_number" ;
   lev:standard_name = "model_level_number" ;
 float edge(edge) ;
   lev:long_name = "atmosphere_hybrid_sigma_pressure_coordinate" ;
@@ -117,4 +117,9 @@ float O3(time, lev, lat, lon) ;
   O3:long_name = "ozone_mass_mixing_ratio" ;
   O3:units = "kg kg-1" ;
   O3:standard_name = "ozone_mass_mixing_ratio" ;
+float PS(time, lat, lon) ;
+  PS:standard_name = "surface_air_pressure"
+  PS:units = "PA"
+float ak(edge) ;
+flaot bk(edge) ;
 ```
