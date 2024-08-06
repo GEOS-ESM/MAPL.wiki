@@ -125,5 +125,5 @@ float PS(time, lat, lon) ;
   PS:units = "PA"
 
 float ak(edge) ;
-flaot bk(edge) ;
+float bk(edge) ;
 ```
