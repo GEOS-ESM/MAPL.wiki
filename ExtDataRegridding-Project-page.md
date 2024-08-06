@@ -88,7 +88,7 @@ Currently ExtData uses the following algorithm to find the coordinate variable f
 Now to the real world. What we do know files will have. If we `LM` model levels, a variable on a file on level centers, and enough information to vertically regrid this then:
 1. The file will have a dimension of size `LM` with an associated coordinate variable
 2. The file will have a dimension of size `LM+1` with an associated coordinate variable.
-3. The coordinate variable of size `LM+1` will have standard name of `atmosphere_hybrid_sigma_pressure_coordinate` with the formula term attribute to describe how to compute PLE from other variables in the file.
+3. The coordinate variable of size `LM+1` will have standard name of `atmosphere_hybrid_sigma_pressure_coordinate` with the formula term attribute to describe how to compute PLE from other variables in the file (PS, AK, BK, PTOP).
 
 This leaves 2 questions
 1. What should the names of these variables be? CF is silent on this.
