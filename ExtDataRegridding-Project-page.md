@@ -122,7 +122,7 @@ float O3(time, lev, lat, lon) ;
 
 float PS(time, lat, lon) ;
   PS:standard_name = "surface_air_pressure"
-  PS:units = "PA"
+  PS:units = "Pa"
 
 float ak(edge) ;
 float bk(edge) ;
