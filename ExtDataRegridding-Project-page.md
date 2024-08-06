@@ -83,3 +83,13 @@ double lev(lev) ;
 Currently ExtData uses the following algorithm to find the coordinate variable for the vertical. This is not following what CF says to do.
 1. It first checks the there a variable named `lev` or `height`. 
 2. If this is not found, check the units of each variable until it finds on that matches `hPa`, `mb`, `sigma_level`, or `millibar`.
+
+# What Should Be in the Files for Center/Edge Variables.
+Now to the real world. What we do know files will have. If we `LM` model levels, a variable on a file on level centers, and enough information to vertically regrid this then:
+1. The file will have a dimension of size `LM` with an associated coordinate variable
+2. The file will have a dimension of size `LM+1` with an associated coordinate variable.
+3. The coordinate variable of size `LM+1` will have standard name of `atmosphere_hybrid_sigma_pressure_coordinate` with the formula term attribute to describe how to compute PLE from other variables in the file.
+
+This leaves 2 questions
+1. What should the names of these variables be? CF is silent on this.
+2. What should the standard name of be coordinate variable of size `LM` so we can say ah ah, this is the centers of the parametric coordinate heights. I can see no guidance in CF. There is [this section](https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#cell-boundaries), but I can't make much sense of this...
