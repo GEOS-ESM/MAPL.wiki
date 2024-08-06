@@ -92,4 +92,4 @@ Now to the real world. What we do know files will have. If we `LM` model levels,
 
 This leaves 2 questions
 1. What should the names of these variables be? CF is silent on this.
-2. What should the standard name of be coordinate variable of size `LM` so we can say ah ah, this is the centers of the parametric coordinate heights. I can see no guidance in CF. There is [this section](https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#cell-boundaries), but I can't make much sense of this...
+2. What should the standard name of be coordinate variable of size `LM` so we can say ah ah, this is the centers of the parametric coordinate heights. There is [this section](https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#cell-boundaries), but I can't make much sense of this... However, I see that a CF standard name is `model_level_number`. That's really what this coordinate represents, so that's what I would propose for the standard name of this coordinate variable.
