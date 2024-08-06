@@ -112,7 +112,7 @@ float edge(edge) ;
   lev:long_name = "atmosphere_hybrid_sigma_pressure_coordinate" ;
   lev:positive = "down" ;
   lev:standard_name = "atmosphere_hybrid_sigma_pressure_coordinate" ;
-  lev:formula_terms = ""a: var1 b: var2 ps: var3 p0: var4"" ;
+  lev:formula_terms = ""ak: var1 bk: var2 PS: var3 p0: var4"" ;
   lev:computed_standard_name = "air_pressure" ;
 
 float O3(time, lev, lat, lon) ;
