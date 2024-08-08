@@ -86,13 +86,14 @@ Currently ExtData uses the following algorithm to find the coordinate variable f
 
 # What Should Be in the Files for Center/Edge Variables.
 Now to the real world. What we do know files will have. If we `LM` model levels, a variable on a file on level centers, and enough information to vertically regrid this then:
-1. The file will have a dimension of size `LM` with an associated coordinate variable
-2. The file will have a dimension of size `LM+1` with an associated coordinate variable.
-3. The coordinate variable of size `LM+1` will have standard name of `atmosphere_hybrid_sigma_pressure_coordinate` with the formula term attribute to describe how to compute PLE from other variables in the file (PS, AK, BK, PTOP).
+1. The file will have to have a dimension of size `LM` with an associated coordinate variable
+2. The file will have to have a dimension of size `LM+1` with an associated coordinate variable.
+3. Reading the earlier section it seems the coordinate variable of size `LM+1` will have standard name of `atmosphere_hybrid_sigma_pressure_coordinate` with the formula term attribute to describe how to compute PLE from other variables in the file (PS, AK, BK, PTOP). But there is [this section](https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#cell-boundaries) which throws this into question.
 
-This leaves 2 questions
+This leaves some questions
 1. What should the names of these variables be? CF is silent on this.
-2. What should the standard name of be coordinate variable of size `LM` so we can say ah ah, this is the centers of the parametric coordinate heights. There is [this section](https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#cell-boundaries), but I can't make much sense of this... However, I see that a CF standard name is `model_level_number`. That's really what this coordinate represents, so that's what I would propose for the standard name of this coordinate variable.
+2. What should the standard name of be coordinate variable of size `LM` so we can say ah ah, this is the centers of the parametric coordinate heights, my first thought is that I see a CF standard name that is `model_level_number` so that's this should be, but then...
+3. There is [this section](https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#cell-boundaries), that says something edges vs centers, kind of... 
 
 ## Sample ncdump of proposed GEOS Model 72 Level File
 I'm omitting the lon and lat coordinate variables
@@ -134,3 +135,39 @@ float bk(edge) ;
 ```
 
 ## Or if we follow 7.1 of CF Standard
+```
+dimensions:
+        lon = 1440 ;
+        lat = 721 ;
+        lev = 72 ;
+        edge = 73 ;
+        time = UNLIMITED ; // (1 currently)
+
+float lev(lev) ;
+  lev:long_name = "model_level_number" ;
+  lev:standard_name = "model_level_number" ;
+
+float edge(edge) ;
+  edge:long_name = "atmosphere_hybrid_sigma_pressure_coordinate" ;
+  edge:positive = "down" ;
+  edge:standard_name = "atmosphere_hybrid_sigma_pressure_coordinate" ;
+  edge:formula_terms = ""ak: var1 bk: var2 PS: var3 p0: var4"" ;
+  edge:computed_standard_name = "air_pressure" ;
+
+float O3(time, lev, lat, lon) ;
+  O3:long_name = "ozone_mass_mixing_ratio" ;
+  O3:units = "kg kg-1" ;
+  O3:standard_name = "ozone_mass_mixing_ratio" ;
+
+float ZLE(time, edge, lat, lon) ;
+  ZLE:long_name = "height" ;
+  ZLE:units = "m" ;
+  ZLE:standard_name = "height" ;
+
+float PS(time, lat, lon) ;
+  PS:standard_name = "surface_air_pressure"
+  PS:units = "Pa"
+
+float ak(edge) ;
+float bk(edge) ;
+```
