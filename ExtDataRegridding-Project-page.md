@@ -96,8 +96,8 @@ This leaves some questions
 3. There is [this section](https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#cell-boundaries), that says something edges vs centers, kind of... 
 
 ## Sample ncdump of proposed GEOS Model 72 Level File
-I'm putting a sample ncdump of a hypothetical 72 level file. I've included data variables on both the center and edge to reflect the most general case. I'm omitting the lon and lat coordinate variables.
-```
+I'm putting a sample ncdump of a hypothetical 72 level file. I've included data variables on both the center and edge to reflect the 
+most complex use case. I've omitted the horizontal coordinates. This is what I would propose, you could say, we have not violated anything that CF says, in fact this what I got the from first reading 
 dimensions:
         lon = 1440 ;
         lat = 721 ;
