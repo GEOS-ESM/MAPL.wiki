@@ -136,7 +136,7 @@ float bk(edge) ;
 ```
 
 ## Or if we follow 7.1 of CF Standard
-This section says every coordinate variable should have a `bounds` attribute (which of course we should be doing for horizontal coordinates supposedly), which contains the vertices. A literally reading says we should be doing something like this. But then the problem, you still need an `LM+1` size dimension and coordinate variable, you can't store 3D data variables the way the suggest. What the heck do you call this. You still need to figure out, ok, this is the edges, that are defined by bounds of some other coordinate variable.
+This section says every coordinate variable should have a `bounds` attribute (which of course we should be doing for horizontal coordinates supposedly), which contains the vertices. A literally reading says we should be doing something like this. But then the problem, you still need an `LM+1` size dimension and coordinate variable, you can't store 3D data variables the way the suggest. What the heck do you call this (it `XXX`` in the example below). You still need to figure out, ok, this is the edges, that are defined by bounds of some other coordinate variable.
 
 The standard is just lacking here. Also their recommendations for storing bounds of say 2D grids while very general results in wasteful store. They acknowledge this, but then say, it doesn't matter, but it does in the real world once we are not talking about 1D arrays. But here is what they say we should, notice all the question marks. for the `edge` coordinate variable.
 
@@ -147,7 +147,7 @@ dimensions:
         lon = 1440 ;
         lat = 721 ;
         eta = 72 ;
-        edge = 73 ;
+        XXX = 73 ;
         time = UNLIMITED ; // (1 currently)
 
 float eta(eta) ;
@@ -161,17 +161,17 @@ float eta(eta) ;
 float eta_bnds(eta, 2) ;
   eta_bnds:formulta_terms = "ak: AK_bnds bk: BK_bnds ps: PS p0: P0" ;
 
-float edge(edge) ;
-  edge:long_name = ??? ;
-  edge:positive = ??? ;
-  edge:standard_name = ??? ;
+float XXX(XXX) ;
+  XXX:long_name = ??? ;
+  XXX:positive = ??? ;
+  XXX:standard_name = ??? ;
 
 float O3(time, eta, lat, lon) ;
   O3:long_name = "ozone_mass_mixing_ratio" ;
   O3:units = "kg kg-1" ;
   O3:standard_name = "ozone_mass_mixing_ratio" ;
 
-float ZLE(time, edge, lat, lon) ;
+float ZLE(time, XXX, lat, lon) ;
   ZLE:long_name = "height" ;
   ZLE:units = "m" ;
   ZLE:standard_name = "height" ;
