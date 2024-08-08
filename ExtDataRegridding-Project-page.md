@@ -99,7 +99,10 @@ So the questions
 
 ## Sample ncdump of proposed GEOS Model 72 Level File
 I'm putting a sample ncdump of a hypothetical 72 level file. I've included data variables on both the center and edge to reflect the 
-most complex use case. I've omitted the horizontal coordinates. This is what I would propose, you could say, we have not violated anything that CF says, in fact this what I got the from first reading. One could say the lev represents an [alternative coordinate.](https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#alternative-coordinates)
+most complex use case. I've omitted the horizontal coordinates. 
+
+### Proposal 1
+This is one proposal, you could say, we have not violated anything that CF says, in fact this what I got the from first reading. One could say the lev represents an [alternative coordinate.](https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#alternative-coordinates)
 
 ```
 dimensions:
@@ -139,7 +142,7 @@ float ak(edge) ;
 float bk(edge) ;
 ```
 
-## Or if we follow 7.1 of CF Standard
+### Or if we follow 7.1 of CF Standard
 This section says every coordinate variable should have a `bounds` attribute (which of course we should be doing for horizontal coordinates supposedly), which contains the vertices. A literally reading says we should be doing something like this. But then the problem, you still need an `LM+1` size dimension and coordinate variable, you can't store 3D data variables the way the suggest. What the heck do you call this (it `XXX`` in the example below). You still need to figure out, ok, this is the edges, that are defined by bounds of some other coordinate variable.
 
 The standard is just lacking here. Also their recommendations for storing bounds of say 2D grids while very general results in wasteful store. They acknowledge this, but then say, it doesn't matter, but it does in the real world once we are not talking about 1D arrays. But here is what they say we should, notice all the question marks. for the `edge` coordinate variable.
