@@ -32,8 +32,6 @@ float lev(lev) ;
   lev:standard_name = "air_pressure" ;
 ```
 
-
-
 ## GEOS Model levels
 The second option is the vertical coordinate represents a [dimensionless](https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#dimensionless-units) unit which define a [parametric vertical coordinate.](https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#parametric-v-coord). As specified in the CF convention dimensional variables may have no `units` attribute. In this case the presence of the `positive` attribute will be the give away the this is the vertical coordinate. Note that the [CF convention says](https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#dimensionless-vertical-coordinate) the user may optionally give a unit of `level`, `layer`, or `sigma_level` for backwards compliance with COARDS but this is not part of the CF standard so we should not rely on this.
 
@@ -188,3 +186,16 @@ float bk(eta) ;
 float AK_bnds(eta,2) ;
 float BK_bnds(eta,2) ;
 ```
+
+# Fixed Pressure Levels with Bounds
+```
+float lev(lev) ;
+  lev:units = "hPa" ;
+  lev:long_name = "air _pressure" ;
+  lev:positive = "down" ;
+  lev:standard_name = "air_pressure" ;
+  lev:bounds = "lev_bnds"
+
+float lev_bnds(lev, 2)
+```
+
