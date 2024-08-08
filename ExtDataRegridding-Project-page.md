@@ -90,10 +90,10 @@ Now to the real world. What we do know files will have. If we `LM` model levels,
 2. The file will have to have a dimension of size `LM+1` with an associated coordinate variable.
 3. Reading the earlier section it seems the coordinate variable of size `LM+1` will have standard name of `atmosphere_hybrid_sigma_pressure_coordinate` with the formula term attribute to describe how to compute PLE from other variables in the file (PS, AK, BK, PTOP). But there is [this section](https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#cell-boundaries) which throws this into question.
 
-This leaves some questions
+So the questions
 1. What should the names of these variables be? CF is silent on this.
 2. What should the standard name of be coordinate variable of size `LM` so we can say ah ah, this is the centers of the parametric coordinate heights, my first thought is that I see a CF standard name that is `model_level_number` so that's this should be, but then...
-3. There is [this section](https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#cell-boundaries), that says something edges vs centers, kind of... 
+3. There is [this section](https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#cell-boundaries), that is perhaps what we should be doing for any of cell boundaries including the vertical, but in practice we would not want to do this for any multidimensional coordinate...
 
 ## Sample ncdump of proposed GEOS Model 72 Level File
 I'm putting a sample ncdump of a hypothetical 72 level file. I've included data variables on both the center and edge to reflect the 
