@@ -121,9 +121,9 @@ float O3(time, lev, lat, lon) ;
   O3:standard_name = "ozone_mass_mixing_ratio" ;
 
 float ZLE(time, edge, lat, lon) ;
-  O3:long_name = "height" ;
-  O3:units = "m" ;
-  O3:standard_name = "height" ;
+  ZLE:long_name = "height" ;
+  ZLE:units = "m" ;
+  ZLE:standard_name = "height" ;
 
 float PS(time, lat, lon) ;
   PS:standard_name = "surface_air_pressure"
