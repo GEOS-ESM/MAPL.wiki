@@ -188,6 +188,7 @@ float BK_bnds(eta,2) ;
 ```
 
 # Fixed Pressure Levels with Bounds
+Of course what if you have fixed pressure levels and want to define edges or bounds. Well same problem, you could follow 7.1 and use the `bounds` attribute.
 ```
 float lev(lev) ;
   lev:units = "hPa" ;
