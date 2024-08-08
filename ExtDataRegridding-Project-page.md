@@ -158,7 +158,7 @@ float eta(eta) ;
   eta:computed_standard_name = "air_pressure" ;
   eta:bounds = "eta_bnds"
 
-float(eta_bnds(eta, 2) ;
+float eta_bnds(eta, 2) ;
   eta_bnds:formulta_terms = "ak: AK_bnds bk: BK_bnds ps: PS p0: P0" ;
 
 float edge(edge) ;
