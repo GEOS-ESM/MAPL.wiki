@@ -127,3 +127,5 @@ float PS(time, lat, lon) ;
 float ak(edge) ;
 float bk(edge) ;
 ```
+
+## Or if we follow 7.1 of CF Standard
