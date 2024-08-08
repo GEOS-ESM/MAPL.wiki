@@ -97,9 +97,8 @@ So the questions
 2. What should the standard name of be coordinate variable of size `LM` so we can say ah ah, this is the centers of the parametric coordinate heights, my first thought is that I see a CF standard name that is `model_level_number` so that's this should be, but then...
 3. There is [this section](https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#cell-boundaries), that is perhaps what we should be doing for any of cell boundaries including the vertical, but in practice we would not want to do this for any multidimensional coordinate...
 
-## Sample ncdump of proposed GEOS Model 72 Level File
-I'm putting a sample ncdump of a hypothetical 72 level file. I've included data variables on both the center and edge to reflect the 
-most complex use case. I've omitted the horizontal coordinates. 
+## Proposals for vertical metadata
+Here are two options that pretty follow CF. I'm putting a sample ncdump of a hypothetical 72 level file for each. I've included data variables on both the center and edge to reflect the most complex use case. I've omitted the horizontal coordinates. 
 
 ### Proposal 1
 This is one proposal, you could say, we have not violated anything that CF says, in fact this what I got the from first reading. One could say the lev represents an [alternative coordinate.](https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html#alternative-coordinates)
