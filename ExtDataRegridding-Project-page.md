@@ -156,7 +156,7 @@ dimensions:
         XXX = 73 ;
         time = UNLIMITED ; // (1 currently)
 
-float eta(eta) ;
+float eta_centers(eta) ;
   eta:long_name = "eta full levels" ;
   eta:positive = "down" ;
   eta:standard_name = "atmosphere_hybrid_sigma_pressure_coordinate" ;
@@ -167,7 +167,7 @@ float eta(eta) ;
 float eta_bnds(eta, 2) ;
   eta_bnds:formulta_terms = "ak: AK_bnds bk: BK_bnds ps: PS p0: P0" ;
 
-float XXX(XXX) ;
+float eta_edges(XXX) ;
   XXX:long_name = ??? ;
   XXX:positive = ??? ;
   XXX:standard_name = ??? ;
