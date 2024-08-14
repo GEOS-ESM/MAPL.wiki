@@ -152,25 +152,25 @@ Also, the actual ak and bk that we think of would be stored in the `AK_bnds` and
 dimensions:
         lon = 1440 ;
         lat = 721 ;
-        eta = 72 ;
-        XXX = 73 ;
+        eta_centers = 72 ;
+        eta_edges = 73 ;
         time = UNLIMITED ; // (1 currently)
 
 float eta_centers(eta) ;
-  eta:long_name = "eta full levels" ;
-  eta:positive = "down" ;
-  eta:standard_name = "atmosphere_hybrid_sigma_pressure_coordinate" ;
-  eta:formula_terms = "ak: AK bk: BK ps: PS p0: P04" ;
-  eta:computed_standard_name = "air_pressure" ;
-  eta:bounds = "eta_bnds"
+  eta_centers:long_name = "eta full levels" ;
+  eta_centers:positive = "down" ;
+  eta_centers:standard_name = "atmosphere_hybrid_sigma_pressure_coordinate" ;
+  eta_centers:formula_terms = "ak: AK bk: BK ps: PS p0: P04" ;
+  eta_centers:computed_standard_name = "air_pressure" ;
+  eta_centers:bounds = "eta_bnds"
 
 float eta_bnds(eta, 2) ;
   eta_bnds:formulta_terms = "ak: AK_bnds bk: BK_bnds ps: PS p0: P0" ;
 
-float eta_edges(XXX) ;
-  XXX:long_name = ??? ;
-  XXX:positive = ??? ;
-  XXX:standard_name = ??? ;
+float eta_edges(eta_edges) ;
+  eta_edges:long_name = ??? ;
+  eta_edges:positive = ??? ;
+  eta_edges:standard_name = ??? ;
 
 float O3(time, eta, lat, lon) ;
   O3:long_name = "ozone_mass_mixing_ratio" ;
@@ -186,8 +186,8 @@ float PS(time, lat, lon) ;
   PS:standard_name = "surface_air_pressure"
   PS:units = "Pa"
 
-float AK(eta) ;
-float bk(eta) ;
+float AK_centers(eta) ;
+float bk_centers(eta) ;
 
 float AK_bnds(eta,2) ;
 float BK_bnds(eta,2) ;
