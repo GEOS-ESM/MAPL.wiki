@@ -99,7 +99,7 @@ Samplings:
 ```
 
 * `extrapolation` - how to handle extrapolation outside of dataset, options "none" (default, if no data found that is bounded by the dataset fail), "clim" (treat first or last FULL year of the dataset as a climatology), "persist_closest" (simply persist the closest value if outside of the dataset, obviously this turns off time interpolation)
-* `time_interpolation` - logical, apply time interpolation (default true) or if false, persist last value in the past. Note that you will still see it updating the left and right brackets, this is needed to know when to swap, but rest assured, it is persisting the left bracket or last value in the past.
+* `time_interpolation` - logical, apply time interpolation (default true) or if false, persist last value in the past. **Note that you will still see it updating the left and right brackets, this is needed to know when to swap, but rest assured, it is persisting the left bracket or last value in the past.**
 * `update_reference_time` - Reference time used in conjunction with frequency to determine when the pointer is updated, by default this is the application start time.
 * `update_frequency` - ISO time duration, the frequency that the pointer will be updated, default is every time ExtData runs
 * `update_offset` - ISO time duration representing an offset applied to the current time when updating the pointer. Note the offset has NO effect on WHEN the pointer gets updated. This is an offset applied to the current time once it has been decided that it is time to update the pointer.
