@@ -57,7 +57,6 @@ Real throughput MB/s, Std Real throughput MB/s, file system MB/S, std file syste
 
 For restart_simulator.x
 ```
- ***************************************************
  Summary of run:
 Total data volume in megabytes:    126.99509
 Num readers:    1
