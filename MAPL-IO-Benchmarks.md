@@ -77,4 +77,33 @@ Real throughput MB/s, Std Real throughput MB/s, file system MB/S, std file syste
    725.60777       94.535516       1864.8030       85.786595
 ```
 
+## Example runs script
+```
+#!/bin/csh -f
+
+#######################################################################
+#                     Batch Parameters for Run Job
+#######################################################################
+
+#SBATCH --time=15:00
+#SBATCH --nodes=13 --ntasks-per-node=45
+#SBATCH --job-name=foos_RUN
+#SBATCH --constraint=cas
+#SBATCH --partition=preops
+#SBATCH --qos=benchmark
+#SBATCH --account=g0620
+#SBATCH --mail-type=ALL
+#@BATCH_NAME -o gcm_run.o@RSTDATE
+
+umask 022
+limit stacksize unlimited
+setenv ARCH `uname`
+setenv GEOSBIN /discover/swdev/bmauer/models/mapl_dev/MAPL/install-release/bin
+source $GEOSBIN/g5_modules
+
+rm checkpoint.nc4
+mpirun -np 96 $GEOSBIN/checkpoint_simulator.x
+mpirun -np 96 $GEOSBIN/restart_simulator.
+```
+
 # Benchmarking Using ExtDataDriver.x
