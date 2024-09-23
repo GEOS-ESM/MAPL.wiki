@@ -42,7 +42,8 @@ DO_READS: .true.
 ```
 
 ## Example Output
-For `checkpoint_simulator.x`, most of this is just reported what inputs were run. The important timing information is after the line that begins with `Real throughput ...`
+For `checkpoint_simulator.x`, most of this is just reported what inputs were run, should be self explanatory. The important timing information is after the line that begins with `Real throughput ...`.
+The first number of what was the data transfer rate, including the MPI. In other words. Given that you application has that total volume of data distributed across all processes how fast is it to do any MPI needed to gather and write the data. The next number is just the standard deviation if you had more than 1 trial. Next is the file system throughput, this is JUST the NetCDF throughput, i.e., once the data has been gathered to the number of writing processes, what is the total through across all of those processes. So this number will always be greater than the read=l throughput.
 ```
  Summary of run:
 Total data volume in megabytes:    126.99509
@@ -56,7 +57,7 @@ Real throughput MB/s, Std Real throughput MB/s, file system MB/S, std file syste
    902.47152       9.4040515       2244.2126       26.151517
 ```
 
-For `restart_simulator.x`
+For `restart_simulator.x` what was said above applies, just replace read with write and gather with scatter. So the real throughput is what is the throughput to get the data off disk and on the ultimate processors it needs be on using MPI, whereas the file system throughput is simply what is the throughput just to read.
 ```
  Summary of run:
 Total data volume in megabytes:    126.99509
