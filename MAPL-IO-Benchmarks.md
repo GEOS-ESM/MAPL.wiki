@@ -85,10 +85,10 @@ Real throughput MB/s, Std Real throughput MB/s, file system MB/S, std file syste
 #                     Batch Parameters for Run Job
 #######################################################################
 
-#SBATCH --time=15:00
-#SBATCH --nodes=13 --ntasks-per-node=45
+#SBATCH --time=5:00
+#SBATCH --nodes=1
 #SBATCH --job-name=foos_RUN
-#SBATCH --constraint=cas
+#SBATCH --constraint=mil
 #SBATCH --partition=preops
 #SBATCH --qos=benchmark
 #SBATCH --account=g0620
