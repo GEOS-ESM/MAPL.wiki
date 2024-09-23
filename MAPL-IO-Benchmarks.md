@@ -1,9 +1,17 @@
 # Introduction
 
-The MAPL library includes several low level IO benchmarks to measure read/write speeds and MPI performance. This will detail the various tests
+The MAPL library includes several low level IO benchmarks to measure read/write speeds and MPI performance. This will detail the various tests.    
+
+* **nx**: number of cells along edge of a cubed-sphere; 
+* **n_levs**: number of vertical levels
+* **n_writers**:  number of independent I/O streams
+* **n_tries**: number of times to write data to file; just for gathering better statistics
+
+Essentially a distributed 1D array of size `nx * nx * n_levs` is allocated across `n_writers` processes.  At each iteration, a file is opened and all (local) data are written to the file.
 
 # Raw IO Benchmark
-To be filled out by Tom Clune.
+
+The `raw_io` layer is intended to measure the I/O bandwidth of multiple streams writing to independent files.
 
 # Checkpoint and Restart Simulators
 MAPL has two executables that simulate writing (`checkpoint_simulator.x`) and reading (`restart_simulator.x`) GEOS cubed-sphere restarts. These simulate MPI and IO strategy employed for GEOS checkpoints. 
