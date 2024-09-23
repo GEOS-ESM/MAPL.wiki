@@ -6,4 +6,8 @@ The MAPL library includes several low level IO benchmarks to measure read/write 
 
 # Checkpoint Simulator
 
+## Example Input File
+
 # Restart simulator
+
+## Example Input File
