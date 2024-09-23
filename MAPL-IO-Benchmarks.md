@@ -3,6 +3,7 @@
 The MAPL library includes several low level IO benchmarks to measure read/write speeds and MPI performance. This will detail the various tests
 
 # Raw IO Benchmark
+To be filled out by Tom Clune.
 
 # Checkpoint and Restart Simulators
 MAPL has two executables that simulate writing (`checkpoint_simulator.x`) and reading (`restart_simulator.x`) GEOS cubed-sphere restarts. These simulate MPI and IO strategy employed for GEOS checkpoints. 
