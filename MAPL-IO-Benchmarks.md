@@ -38,4 +38,15 @@ NTRIALS: 2
 DO_READS: .true.
 ```
 
+## Example Output
+For checkpoint_simulator.x
+```
+...
+```
+
+For restart_simulator.x
+```
+
+```
+
 # Benchmarking Using ExtDataDriver.x
