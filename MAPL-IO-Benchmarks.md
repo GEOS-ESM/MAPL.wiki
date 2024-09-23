@@ -41,7 +41,7 @@ DO_READS: .true.
 ```
 
 ## Example Output
-For checkpoint_simulator.x
+For `checkpoint_simulator.x`, most of this is just reported what inputs were run. The important timing information is after the line that begins with `Real throughput ...`
 ```
  Summary of run:
 Total data volume in megabytes:    126.99509
@@ -55,7 +55,7 @@ Real throughput MB/s, Std Real throughput MB/s, file system MB/S, std file syste
    902.47152       9.4040515       2244.2126       26.151517
 ```
 
-For restart_simulator.x
+For `restart_simulator.x`
 ```
  Summary of run:
 Total data volume in megabytes:    126.99509
