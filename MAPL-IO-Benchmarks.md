@@ -7,7 +7,7 @@ The MAPL library includes several low level IO benchmarks to measure read/write 
 # Checkpoint and Restart Simulators
 MAPL has two executables that simulate writing (`checkpoint_simulator.x`) and reading (`restart_simulator.x`) GEOS cubed-sphere restarts. These simulate MPI and IO strategy employed for GEOS checkpoints. 
 
-**Note that the `restart_simulator.x` requires an input file so it makes sense to run both, the `checkpoint_simulator.x` first. **
+**Note that the `restart_simulator.x` requires an input file so it makes sense to run both, the `checkpoint_simulator.x` first.**
 
 The `checkpoint_simulator.x` can be configured to write at any cubed-sphere resolution, with any of levels, and with any number of individual 3D fields in the file. In addition the user can tweak other parameters with regards to the IO strategy such as change the number of processes that write or read the file, or even write to multiple files. Finally you can have it perform multiple trials.
 
