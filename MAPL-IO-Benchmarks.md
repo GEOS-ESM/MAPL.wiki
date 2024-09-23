@@ -11,9 +11,9 @@ For checkpoint_simulator.x
 ```
 NX: 4
 NY: 4
-IM_WORLD: 24
+IM_WORLD: 90
 LM: 137
-NUM_WRITERS: 12
+NUM_WRITERS: 1
 NUM_ARRAYS: 5
 SPLIT_FILE: .false.
 GATHER_3D: .false.
@@ -27,9 +27,9 @@ For restart_simulator.x
 ```
 NX: 4
 NY: 4
-IM_WORLD: 24
+IM_WORLD: 90
 LM: 137
-NUM_READERS: 12
+NUM_READERS: 1
 NUM_ARRAYS: 5
 SPLIT_FILE: .false.
 SCATTER_3D: .false.
