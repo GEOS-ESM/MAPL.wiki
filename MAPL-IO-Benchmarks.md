@@ -12,31 +12,32 @@ MAPL has two executables that simulate writing (`checkpoint_simulator.x`) and re
 ## Example Input Files
 For `checkpoint_simulator.x` the input file must be named `checkpoint_benchmark.rc`, note the stuff after the the `#` is comments to explain what the line means
 ```
-NX: 4
+NX: 4 # NX and NY are the decomposition of each face of the cubed sphere
 NY: 4
-IM_WORLD: 90
-LM: 137
-NUM_WRITERS: 1
-NUM_ARRAYS: 5
-SPLIT_FILE: .false.
-GATHER_3D: .false.
-WRITE_BARRIER: .false.
-NTRIALS: 2
-RANDOM_DATA: .true.
-DO_WRITES: .true.
+IM_WORLD: 90 # the cubed-sphere resolution to write
+LM: 137 # number of levels in each 3D variable
+NUM_WRITERS: 1 # number of processes that will write (must be multiple of 6
+NUM_ARRAYS: 5 # number of 3D arrays to write
+NTRIALS: 2 # number of trials
+# the rest of these are optional
+SPLIT_FILE: .false. # whether each process writes to it's own file or the same file default false
+GATHER_3D: .false. # whether to gather a level at a time or full variables, default false
+WRITE_BARRIER: .false. # put a barrier after the write
+RANDOM_DATA: .true. # whether to put random data in the array to be written
+DO_WRITES: .true. # whether to skip writing, so you can just time the MPI. default false
 ```
 
 For `restart_simulator.x` the input file must be named `restart_benchmark.rc`, note the stuff after the the `#` is comments to explain what the line means
 ```
 NX: 4 # NX and NY are the decomposition of each face of the cubed sphere
 NY: 4
-IM_WORLD: 90 # the cubed-sphere resolution to write
-LM: 137 # the number levels in each variable
-NUM_READERS: 1 # the number of processes to write, must be multiple of 6
-NUM_ARRAYS: 5 # number of 3D variables in the output
+IM_WORLD: 90 # the cubed-sphere resolution of the input file (must match input file)
+LM: 137 # the number levels in each variable in the input file (must match input file)
+NUM_READERS: 1 # the number of processes to read, must be multiple of 6
+NUM_ARRAYS: 5 # number of 3D variables in the input file (must match input file)
 NTRIALS: 2
 # The rest of these are optional
-SPLIT_FILE: .false. # whether each writing process writes to the same file or its piece to it's own file, default false
+SPLIT_FILE: .false. # whether each reading process reads to the same file or its piece to it's different files, default false
 SCATTER_3D: .false. # whether to scatter each level one at a time or whole 3D variables, default false
 read_BARRIER: .false. # put a barrier after reading each variable, default false
 DO_READS: .true. # do the reads or skip, default false, could be used if you just want time MPI
