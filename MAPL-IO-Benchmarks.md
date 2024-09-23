@@ -10,7 +10,7 @@ MAPL has two executables that simulate writing (`checkpoint_simulator.x`) and re
 **Note that the actual number of cores you must use in your `mpirun` command is `6*NY*NY` where `NX` and `NY` are defined in the input files.**
 
 ## Example Input Files
-For `checkpoint_simulator.x` the input file must be named `checkpoint_benchmark.rc`
+For `checkpoint_simulator.x` the input file must be named `checkpoint_benchmark.rc`, note the stuff after the the `#` is comments to explain what the line means
 ```
 NX: 4
 NY: 4
@@ -26,19 +26,20 @@ RANDOM_DATA: .true.
 DO_WRITES: .true.
 ```
 
-For `restart_simulator.x` the input file must be named `restart_benchmark.rc`
+For `restart_simulator.x` the input file must be named `restart_benchmark.rc`, note the stuff after the the `#` is comments to explain what the line means
 ```
-NX: 4
+NX: 4 # NX and NY are the decomposition of each face of the cubed sphere
 NY: 4
-IM_WORLD: 90
-LM: 137
-NUM_READERS: 1
-NUM_ARRAYS: 5
-SPLIT_FILE: .false.
-SCATTER_3D: .false.
-read_BARRIER: .false.
+IM_WORLD: 90 # the cubed-sphere resolution to write
+LM: 137 # the number levels in each variable
+NUM_READERS: 1 # the number of processes to write, must be multiple of 6
+NUM_ARRAYS: 5 # number of 3D variables in the output
 NTRIALS: 2
-DO_READS: .true.
+# The rest of these are optional
+SPLIT_FILE: .false. # whether each writing process writes to the same file or its piece to it's own file, default false
+SCATTER_3D: .false. # whether to scatter each level one at a time or whole 3D variables, default false
+read_BARRIER: .false. # put a barrier after reading each variable, default false
+DO_READS: .true. # do the reads or skip, default false, could be used if you just want time MPI
 ```
 
 ## Example Output
