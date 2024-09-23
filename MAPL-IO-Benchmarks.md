@@ -51,8 +51,6 @@ Number of trial:       2
 Application  time:    4.1891060
 Real throughput MB/s, Std Real throughput MB/s, file system MB/S, std file system MB/s
    902.47152       9.4040515       2244.2126       26.151517
- Trial            1
- Trial            2
 ```
 
 For restart_simulator.x
