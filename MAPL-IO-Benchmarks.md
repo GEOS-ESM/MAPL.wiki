@@ -4,10 +4,11 @@ The MAPL library includes several low level IO benchmarks to measure read/write 
 
 # Raw IO Benchmark
 
-# Checkpoint Simulator
+# Checkpoint and Restart Simulators
 
-## Example Input File
+## Example Input Files
+For checkpont_simulator.x
 
-# Restart simulator
+For restart_simulator.x
 
-## Example Input File
+# Benchmarking Using ExtDataDriver.x
