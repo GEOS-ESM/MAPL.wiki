@@ -54,8 +54,9 @@ of all program units that use that module (and their descendants).
 Therefore, because of the cascading effect, we will need to recompile all the descendant modules of the modified modules. 
 
 Even if a module procedure implementation in a submodule is changed, as long as the module procedure interface declared in the ancestor module remains the same, a recompilation would not be needed for the user of the module.
-The one of advantages of using submodules is that when one submodule is changed, recompilation is only needed for the submodule and its descendant submodules.
-This could reduce the rebuilding time for a complex system.
+One of the main advantages of using submodules is that when one submodule is changed, recompilation is only needed for the submodule and its descendant submodules.
+Submodules subsequently speed up the build process in addition minimising the number of files that are affected during a change.
+
 
 Submodules don’t make your code any faster (nor any slower), but they can lead to a dramatic improvement in programmer productivity through better partitioning and reduced build times.
 
