@@ -12,6 +12,7 @@ body is provided in the submodule.
 
 ### Definition
 A submodule is a program unit that extends a module or another submodule. 
+It may contain the definitions of procedures declared in a module or another submodule.
 
 Submodules can access the things declared in their parent module or submodule by host association - the source code can still access PRIVATE things in the same way that it could if it was still part of the physical source code of the parent.
 
@@ -21,7 +22,15 @@ The submodule feature allows the separation of:
 - routine and variable declarations (Fortran interfaces), and
 - routine implementations.
 
-A submodule contains the implementations of routines.
+A submodule contains the implementations of routines. 
+This can also serve as a purpose of hiding the source for the module from 
+entities who have no need to know it. 
+Another advantage of submodules is that they prevent compilation cascades 
+in situations of complex dependencies.
+
+
+The entities (variables, types, procedures) declared by the submodule are local to that submodule, 
+with the sole exception of separate module procedures that are declared in the ancestor module and defined in the submodule. 
 
 
 ### Access to parent's entities
@@ -64,5 +73,6 @@ I am wondering if the `USE` statement are moved to the parent module we may redu
 - [We All Live in a Yellow Submodule](https://stevelionel.com/drfortran/2015/07/07/doctor-fortran-in-we-all-live-in-a-yellow-submodule/#more-192), Doctor Fortran, July 2015.
 - [The new features of Fortran 2008](https://wg5-fortran.org/N1801-N1850/N1828.pdf), John Reid, May 2010.
 - [Progress on Fortran 2003 and the Technical Report on Enhanced Module Facilities](https://fortran.bcs.org/2004/ukfortran04.htm), John Reid, September 2021.
+- [Fortran Wiki - Submodules](https://fortranwiki.org/fortran/show/Submodules), April 2014.
 
 
