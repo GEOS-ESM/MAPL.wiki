@@ -165,7 +165,7 @@ float eta_centers(eta) ;
   eta_centers:bounds = "eta_bnds"
 
 float eta_bnds(eta, 2) ;
-  eta_bnds:formulta_terms = "ak: AK_bnds bk: BK_bnds ps: PS p0: P0" ;
+  eta_bnds:formula_terms = "ak: AK_bnds bk: BK_bnds ps: PS p0: P0" ;
 
 float eta_edges(eta_edges) ;
   eta_edges:long_name = ??? ;
