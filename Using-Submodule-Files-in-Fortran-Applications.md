@@ -66,8 +66,8 @@ Splitting a module into submodules can also reduce the memory requirement during
 
 |  Compiler | `discover` | `bucy` |
 | --- |  --- | --- |
-| GNU 13.3.0 |    |   44.73 |
-| GNU 14.2.0 |     | 44.42 |
+| GNU 13.3.0 | 54.58 |   44.73 |
+| GNU 14.2.0 | 55.42 | 44.42 |
 | Intel 2021.13.0 |  | 43.30 |
 | Intel 2024.2.0 | 44.52 | |
 | NAG 7.2-7215 | 210.07 | |
