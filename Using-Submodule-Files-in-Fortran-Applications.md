@@ -57,8 +57,9 @@ Even if a module procedure implementation in a submodule is changed, as long as 
 One of the main advantages of using submodules is that when one submodule is changed, recompilation is only needed for the submodule and its descendant submodules.
 Submodules subsequently speed up the build process in addition minimising the number of files that are affected during a change.
 
-
 Submodules don’t make your code any faster (nor any slower), but they can lead to a dramatic improvement in programmer productivity through better partitioning and reduced build times.
+
+Splitting a module into submodules can also reduce the memory requirement during compilation.
 
 ### Questions on submodules in MAPL
 
