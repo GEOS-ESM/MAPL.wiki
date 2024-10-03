@@ -61,11 +61,20 @@ Submodules don’t make your code any faster (nor any slower), but they can lead
 
 Splitting a module into submodules can also reduce the memory requirement during compilation.
 
-### Questions on submodules in MAPL
+### Compilation statistics for OuterMetaComponent with submodule files
 
-#### Question 1
-I observed that the most time consuming compilation submodule files are in general the ones containing `USE` statements. 
-I am wondering if the `USE` statement are moved to the parent module we may reduce the time it takes submodule files.
+
+|  Compiler | `discover` | `bucy` |
+| --- |  --- | --- |
+| GNU 13.3.0 |    |   44.73 |
+| GNU 14.2.0 |     | 44.42 |
+| Intel 2021.13.0 |  | 43.30 |
+| Intel 2024.2.0 | 44.52 | |
+| NAG 7.2-7215 | 210.07 | |
+| NAG 7.2.06 | | 52.77 |
+
+
+
 
 
 #### References
