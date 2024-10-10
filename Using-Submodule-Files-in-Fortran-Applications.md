@@ -73,6 +73,9 @@ We first compile the entire MAPL. Then we `touch` the `OuterMetaComponent.F90` f
 | ifx| 30.525 | 30.307|
 
 
+
+---
+
 |  Compiler | `discover` | `bucy` |
 | --- |  --- | --- |
 | GNU 13.3.0 | 54.58 |   44.73 |
