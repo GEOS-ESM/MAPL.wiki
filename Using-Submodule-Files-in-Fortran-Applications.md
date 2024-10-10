@@ -63,6 +63,15 @@ Splitting a module into submodules can also reduce the memory requirement during
 
 ### Compilation statistics for OuterMetaComponent with submodule files
 
+We first compile the entire MAPL. Then we `touch` the `OuterMetaComponent.F90` files and the `OuterMetaComponent` related submodules files. We measure the time it takes to recompile.
+
+|  Compiler | `discover` | `bucy` |
+| --- |  --- | --- |
+| gfortran | 31.978 |   25.612 |
+| nagfor | 23.324 | 17.088 |
+| ifort | 34.951 | 32.370 |
+| ifx| 30.525 | 30.307|
+
 
 |  Compiler | `discover` | `bucy` |
 | --- |  --- | --- |
