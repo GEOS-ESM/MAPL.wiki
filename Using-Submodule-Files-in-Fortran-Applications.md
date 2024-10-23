@@ -86,7 +86,16 @@ We first compile the entire MAPL. Then we `touch` the `OuterMetaComponent.F90` f
 | NAG 7.2.06 | | 52.77 |
 
 
+### Compilation statistics for StateRegistry with submodule files
 
+We broke the `StateRegistry` module into 28 submodules files. Here are the compilations statistics when we only compile the new `StateRegistry.F90` and the related submodule files with 8 threads.
+
+|  Compiler | `discover` | `bucy` |
+| --- |  --- | --- |
+| gfortran | 13.654 |    |
+| nagfor | 20.568 |  |
+| ifort | 22.114 |  |
+| ifx| 17.928 |  |
 
 
 #### References
