@@ -92,10 +92,10 @@ We broke the `StateRegistry` module into 28 submodules files. Here are the compi
 
 |  Compiler | `discover` | `bucy` |
 | --- |  --- | --- |
-| gfortran | 13.654 |    |
-| nagfor | 20.568 |  |
-| ifort | 22.114 |  |
-| ifx| 17.928 |  |
+| gfortran | 13.654 | 8.354   |
+| nagfor | 20.568 | 12.343 |
+| ifort | 22.114 | 13.756 |
+| ifx| 17.928 | 12.929 |
 
 
 #### References
