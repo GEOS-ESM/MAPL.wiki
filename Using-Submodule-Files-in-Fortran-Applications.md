@@ -86,9 +86,88 @@ We first compile the entire MAPL. Then we `touch` the `OuterMetaComponent.F90` f
 | NAG 7.2.06 | | 52.77 |
 
 
-### Compilation statistics for StateRegistry with submodule files
+### Compilation statistics for `StateRegistry` 
 
-We broke the `StateRegistry` module into 28 submodules files. Here are the compilations statistics when we only compile the new `StateRegistry.F90` and the related submodule files with 8 threads.
+#### `StateRegistry` without submodules
+
+The file `StateRegistry.F90` defines a module that has 31 internal procedures 
+spanning over 853 lines of code. On `bucy` (more consistent than `discover`),
+we compile the entire MAPL code and record the time it took to compile `StateRegistry.F90`.
+
+| Compiler | Time (s) |
+| --- | --- |
+| gfortran | 2.977  |
+| nagfor | 20.902  |
+| ifort | 1.962  |
+| ifx | 1.774  |
+
+Note that the above timing numbers are the same whether we do a serial or multi-thread compilation.
+
+#### `StateRegistry` with submodules
+
+We split the `StateRegistry` module into 28 submodules files. 
+The new `StateRegistry.F90` file now has 327 lines of code.
+We want to examine how the submodules affect compilation. 
+In particular, we want to answer the following questions:
+
+- 
+- Does the time it takes to compile individual submodule files less than the time to compile the parent module?
+- Do the submodule files facilitate the multi-threading compilation?
+
+
+| Files | gfortran | nagfor | ifort | ifx |
+| --- | --- | --- | --- | --- | 
+| add_family.F90   | 0.253  | 0.391    | 0.955 |  1.081   |
+| add_primary_spec.F90 | 0.289  | 0.429    | 1.022  | 1.130 |
+| add_spec.F90 | 0.286  | 1.134 | 0.428  |   1.012 | 1.134 |
+| add_subregistry.F90 | 0.268 | 0.381   | 0.940 |  1.080   | 
+| add_to_states.F90 | 1.000  |  1.169   | __1.576__  |  1.582  |
+| add_virtual_pt.F90 | 0.256  | 0.377    | 0.953  | 1.077    |
+| allocate.F90   | 0.257  | 0.381 | 0.995    | 1.125   | 
+| extend.F90   | 0.338  | 0.447 | 1.182    | 1.158  |  1.182  | 
+| filter.F90 | 0.257  |  1.888   | 0.936  |  1.081   | 
+| get_export_couplers   | 0.261  | 2.621 | 1.025 | 1.131 | 
+| get_extension_family.F90  | 0.255  | 0.351    | 0.940  | 1.088    | 
+| get_extensions.F90 | 0.252  | 0.366    | 0.980  | 1.101 |
+| get_import_couplers.F90   | 0.252  | 2.655 | 0.997 | 1.121    |  
+| get_primary_extension.F90 |  0.249 | 0.354 |  1.008 |  1.112   | 
+| get_subregistry_by_conn_pt.F90 | 0.246 | 0.350 | 0.935  |  1.074   |
+| get_subregistry_by_name.F90 | 0.256  |  0.355   | 0.942  | 1.071    | 
+| has_subregistry.F90 | 0.251 | 0.351   | 0.953  | 1.054    |
+| has_virtual_pt.F90   | 0.247  |  0.366 | 0.946  | 1.079    |
+| link_extension.F90  | 0.247  | 0.353 | 0.995 | 1.136    |  
+| num_owned_items.F90  | __0.246__  |  0.349 |  0.928 | 1.059    |  
+| propagate_exports_all.F90 | 0.253  |  0.361   | 0.935  | 1.085 |   
+| propagate_exports_subregistry.F90 | 0.253  | 1.908    | 0.953  | 1.084 |   
+| propagate_exports_virtual_pt.F90 | 0.69  | 0.363  | 0.951  |  1.069   |   
+| propagate_unsatisfied_imports_all.F90  | 0.249 | 0.359    | 0.936   | 1.113    |   
+| propagate_unsatisfied_imports_subregistry.F90 | 0.259 | 1.917 | 1.021  | 1.065   |   
+| propagate_unsatisfied_imports_virtual_pt.F90  | 0.266 | 0.359 | 1.024 | 1.156 |     
+| set_blanket_geometry.F90 | 0.250 |  2.625   | 1.000  | 1.156    |   
+| __StateRegistry.F90__ | __2.247__  | 0.362 | 0.927  | 1.058 | 
+| write_formatted.F90 | 0.263  | __3.469__ | 1.038 | 1.150    |    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+---
+
+Here are the compilations statistics when we only compile the new `StateRegistry.F90` and the related submodule files with 8 threads.
 
 |  Compiler | `discover` | `bucy` |
 | --- |  --- | --- |
