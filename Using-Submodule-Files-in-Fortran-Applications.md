@@ -92,7 +92,8 @@ We first compile the entire MAPL. Then we `touch` the `OuterMetaComponent.F90` f
 
 The file `StateRegistry.F90` defines a module that has 31 internal procedures 
 spanning over 853 lines of code. On `bucy` (more consistent than `discover`),
-we compile the entire MAPL code and record the time it took to compile `StateRegistry.F90`.
+we compile (debugging mode) the entire MAPL code and record the time it took 
+to compile `StateRegistry.F90`.
 
 | Compiler | Time (s) |
 | --- | --- |
@@ -110,13 +111,22 @@ The new `StateRegistry.F90` file now has 327 lines of code.
 We want to examine how the submodules affect compilation. 
 In particular, we want to answer the following questions:
 
-- 
 - Does the time it takes to compile individual submodule files less than the time to compile the parent module?
 - Do the submodule files facilitate the multi-threading compilation?
 
+The table below contains the times it took to compile (with 8 threads) each of the submodule files together with 
+`StateRegistry.F90` for the four compilers.
+The compilation statistics were generated with `ninja`. 
+We can make a couple of quick observations:
+
+- The new `StateRegistry.F90` file takes less time to compile than the original one, with a significant reduction for `nagfor`.
+- Some submodule files requires more compilation time than the parent module.
+- No submodule file is more compilation consuming than the original parent module.
+- Compiling all the files (`StateRegistry.F90` and associated submodules) takes more time than the original `StateRegistry.F90` file even in a multi-threading environment.
 
 | Files | gfortran | nagfor | ifort | ifx |
 | --- | --- | --- | --- | --- | 
+| `StateRegistry.F90` | __2.247__  | 0.362 | __0.927__  | 1.058 | 
 | add_family.F90   | 0.253  | 0.391    | 0.955 |  1.081   |
 | add_primary_spec.F90 | 0.289  | 0.429    | 1.022  | 1.130 |
 | add_spec.F90 | 0.286  | 1.134 | 0.428  |   1.012 | 1.134 |
@@ -144,7 +154,6 @@ In particular, we want to answer the following questions:
 | propagate_unsatisfied_imports_subregistry.F90 | 0.259 | 1.917 | 1.021  | 1.065   |   
 | propagate_unsatisfied_imports_virtual_pt.F90  | 0.266 | 0.359 | 1.024 | 1.156 |     
 | set_blanket_geometry.F90 | 0.250 |  2.625   | 1.000  | 1.156    |   
-| __StateRegistry.F90__ | __2.247__  | 0.362 | __0.927__  | 1.058 | 
 | write_formatted.F90 | 0.263  | __3.469__ | 1.038 | 1.150    |    
 
 
