@@ -157,9 +157,42 @@ We can make a couple of quick observations:
 | write_formatted.F90 | 0.263  | __3.469__ | 1.038 | 1.150    |    
 
 
+#### Compiling one file only
 
+We are attempting to compile the following program in included a file:
 
+```fortran
+      program test
+      implicit none
 
+      call subA()
+
+      contains
+              subroutine subA()
+              real :: a
+              a = 1.0
+              end subroutine subA
+      end program test
+```
+
+| Compiler   | Compilation option | real  | user  | sys |
+| ---        | ---                | ---   | ---   | --- |
+| __nagfor__ | none               | 0.098 | 0.062 | 0.027 |
+|            | `-O0` | 0.107 | 0.054 | 0.035 |
+|            | `-O2` |  0.124   | 0.060  | 0.044  |
+|            | `-O3` |   0.097  | 0.049  |  0.040 |
+| __gfortran__ | none | 0.070 | 0.037 | 0.023 |
+|            | `-O0` |  0.069 | 0.042 | 0.017  |
+|            | `-O2` |  0.096 | 0.044 | 0.020 |
+|            | `-O3` |  0.069   | 0.038   | 0.021  |
+| __ifx__    | none | 0.138 | 0.066 | 0.056 |
+|            | `-O0` | 0.189 | 0.060  | 0.054 |
+|            | `-O2` | 0.178  | 0.057  | 0.060  |
+|            | `-O3` | 0.131 | 0.055  | 0.060  |
+| __ifort__  | none | 0.108 | 0.049 | 0.053 |
+|            | `-O0` | 0.108 | 0.049 | 0.054 |
+|            | `-O2` | 0.107 | 0.047 | 0.054  |
+|            | `-O3` | 0.108 | 0.052  | 0.050  |
 
 
 
