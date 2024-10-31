@@ -159,7 +159,7 @@ We can make a couple of quick observations:
 
 #### Compiling one file only
 
-We are attempting to compile the following program in included a file:
+We are attempting to compile the following program included a single file:
 
 ```fortran
       program test
@@ -174,6 +174,8 @@ We are attempting to compile the following program in included a file:
               end subroutine subA
       end program test
 ```
+
+We record the time it takes to compile the program on `bucy`.
 
 | Compiler   | Compilation option | real  | user  | sys |
 | ---        | ---                | ---   | ---   | --- |
