@@ -7,13 +7,13 @@ Once you have mepo in your path, it is as simple as this.
 # Note that this command, up to and including the mepo clone must be done on a login node. 
 # The compute nodes can't see the internet
 # Note by default the clone will be to a directory named MAPL.
-git clone git@github.com:GEOS-ESM/MAPL.git
-# If you want the checkout in a different directory, in this example I'll call it MAPL_v2.44.2 you can do this
-git clone git@github.com:GEOS-ESM/MAPL.git MAPL_v2.44.2
+git clone --filter=blob:none git@github.com:GEOS-ESM/MAPL.git
+# If you want the checkout in a different directory, in this example I'll call it MAPL_v2.50.2 you can do this
+git clone --filter=blob:none git@github.com:GEOS-ESM/MAPL.git MAPL_v2.50.2
 # Either way cd to the cloned directory, either "MAPL" or some other name if you did that.
 cd MAPL
-# checkout the version of MAPL you want. I'll use v2.44.2 as an example
-git checkout v2.44.2
+# checkout the version of MAPL you want. I'll use v2.50.2 as an example, but you should checkout the [*latest* release](https://github.com/GEOS-ESM/MAPL/releases) (highest number on that page) 
+git checkout v2.50.2
 mepo clone
 # From here you would probably want a compute node to do the build
 # If you do more than -j2 on a login node NCCS/NAS will get mad
