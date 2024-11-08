@@ -142,10 +142,23 @@ https://github.com/GEOS-ESM/mepo/
 
 which is our tool to handle our subrepositories. mepo is a Python3 script that needs PyYAML, and all you need to do is add the repo to your path.  The easiest way to get mepo is via Spack, Brew or Pip:
 
+#### Pip
+
 ```
-pip|spack|brew install mepo
+pip install mepo
 ```
 
+#### Spack
+
+```
+spack install mepo
+```
+
+#### Brew
+
+```
+brew install gmao-si-team/packages/mepo
+```
 
 Once you have mepo:
 
