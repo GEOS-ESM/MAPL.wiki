@@ -30,9 +30,23 @@ As a side note, if you can do the above you can build the full GEOSgcm or GEOSad
 
 # Building Outside of NASA HPC systems
 
+While we support builds of MAPL on NASA HPC systems due to our maintenance of Baselibs on them, outside of NASA there are two paths. The easy path is Spack, the harder path is Building Baselibs yourself.
+
+## Spack Build (Recommended)
+
+MAPL is now in Spack, so all you need to do is:
+
+```
+spack install mapl
+```
+
+and you will get MAPL. As always, you can decorate this with compiler and MPI stacks.
+
+## Baselibs Build
+
 If you are not inside a NASA HPC system, it is more exciting, as you will have to build the dependencies yourself. If you are on a Linux system with a C and Fortran compiler with MPI, you could try build our GMAO baselibs. Assuming you have the compiler/mpi stack, in theory baselibs should build easily and that is detailed below. On macOS, you can also build baselibs but it may be a little more exciting. 
 
-# Dependencies
+### Dependencies
 
 MAPL has the following dependencies (really the easiest way to get the dependencies is to build our Baselibs):
 
@@ -55,7 +69,7 @@ Note 1:  The one dependency that could be eliminated here is FLAP.   It is only 
 
 Note 2:  We are assuming that MPI is available in the desired computing environment and offer no instructions for building and installing MPI.
 
-## Baselibs
+### Baselibs
 
 Baselibs can be obtained here:
 
@@ -72,23 +86,22 @@ $ export CXX=...
 
 Then, be certain that the MPI wrappers (mpif90/mpifort/..., mpicc, mpicxx) are in your path.
 
-### Building Baselibs with GNUmake
+### Building Baselibs with GNU Make
 
-In theory if the above is true you can build baselibs like so with GNUmake. For the sake of this example I will assume you want to build Baselibs v7.8.1 and note that I am assuming it is Intel MPI you are using if you have a different flavour of MPI you will need specify that. 
+In theory if the above is true you can build baselibs like so with GNUmake. For the sake of this example I will assume you want to build Baselibs v8.7.0 and note that I am assuming it is Intel MPI you are using if you have a different flavour of MPI you will need specify that. 
 ```
-mkdir ESMA-Baselibs-7.8.1
-cd ESMA-Baselibs-7.8.1
-wget https://github.com/GEOS-ESM/ESMA-Baselibs/releases/download/v7.8.1/ESMA-Baselibs-v7.8.1.COMPLETE.tar.xz
-cd ESMA-Baselibs-v7.8.1
+mkdir ESMA-Baselibs-8.7.0
+cd ESMA-Baselibs-8.7.0
+wget https://github.com/GEOS-ESM/ESMA-Baselibs/releases/download/v8.7.0/ESMA-Baselibs-v8.7.0.COMPLETE.tar.xz
+cd ESMA-Baselibs-v8.7.0
 make download
-make -j10 install ESMF_COMM=intelmpi BUILD=ESSENTIALS CONFIG_SETUP=ifort_2021.6.0-intelmpi_2021.6.0
+make -j10 install ESMF_COMM=intelmpi BUILD=ESSENTIALS CONFIG_SETUP=ifort_2021.13.0-intelmpi_2021.13.0
 ```
 
 Once Baselibs is built, you would need to point the g5_modules in your MAPL clone to the correct baselibs and make sure any modules you need are loaded on your system. From there you would build as detailed in the beginning of the document.
 
 ---
 
-Anything beyond this point is not for the faint of heart..., it's really much easier if you just build our baselibs. You have been warned and the following instructions have not been tested or may be incomplete.
 
 # Build MAPL
 
@@ -100,12 +113,17 @@ If you want to clone MAPL via Git, you'll also need to get mepo:
 
 https://github.com/GEOS-ESM/mepo/
 
-which is our tool to handle our subrepositories. mepo is a Python3 script that needs PyYAML, and all you need to do is add the repo to your path.
+which is our tool to handle our subrepositories. mepo is a Python3 script that needs PyYAML, and all you need to do is add the repo to your path.  The easiest way to get mepo is via Spack, Brew or Pip:
+
+```
+pip|spack|brew install mepo
+```
+
 
 Once you have mepo:
 
 ```
-git clone -b v3.25.2 https://github.com/GEOS-ESM/MAPL.git
+mepo clone -b v2.50.2 https://github.com/GEOS-ESM/MAPL.git
 cd MAPL
 mepo clone
 ```
@@ -116,12 +134,12 @@ Note that git clone is the only way to get non-tags of MAPL.
 
 The other easier way to get MAPL is via a "complete" tarfile. You can find these in the Assets for a version, such as here:
 
-https://github.com/GEOS-ESM/MAPL/releases/tag/v2.35.2
+https://github.com/GEOS-ESM/MAPL/releases/tag/v2.50.2
 
 where you will see:
 
 ```
-MAPL-v2.27.0.COMPLETE.tar.xz
+MAPL-v2.50.2.COMPLETE.tar.xz
 ```
 
 This tarfile has had `mepo` run on it and is "complete".
