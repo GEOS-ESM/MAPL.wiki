@@ -1,30 +1,60 @@
 # Introduction
 MAPL can be built by itself as long as you have the dependencies. If you are inside the NASA HPC ecosystem on NAS or NCCS computer clusters it is really simple since the SI Team maintains the dependencies needed.
 # Building at NAS or NCCS
-If you have an account as NAS or NCCS it is **really, really simple** to build MAPL (we promise) since we maintain all the dependencies. There is no need to read beyond this section. You will need "mepo" in your path, ask the SI team if you don't know what that means. 
-Once you have mepo in your path, it is as simple as this. 
+If you have an account as NAS or NCCS it is **really, really simple** to build MAPL (we promise) since we maintain all the dependencies. There is no need to read beyond this section. You will need "mepo" in your path. On NCCS:
+
 ```
-# Note that this command, up to and including the mepo clone must be done on a login node. 
-# The compute nodes can't see the internet
-# Note by default the clone will be to a directory named MAPL.
+module use -a /discover/swdev/gmao_SIteam/modulefiles-SLES15
+module load GEOSenv
+```
+or at NAS:
+```
+module use -a /nobackup/gmao_SIteam/modulefiles
+module load GEOSenv
+```
+
+Once you have mepo in your path, it
+```
+module load git cmake other/mepo
 git clone --filter=blob:none git@github.com:GEOS-ESM/MAPL.git
-# If you want the checkout in a different directory, in this example I'll call it MAPL_v2.50.2 you can do this
+```
+Note that this command, up to and including the mepo clone must be done on a login node since the compute nodes can't see the internet
+By default the clone will be to a directory named MAPL.
+
+
+If you want the checkout in a different directory, in this example I'll call it MAPL_v2.50.2 you can do this
+```
 git clone --filter=blob:none git@github.com:GEOS-ESM/MAPL.git MAPL_v2.50.2
-# Either way cd to the cloned directory, either "MAPL" or some other name if you did that.
+```
+
+Either way cd to the cloned directory, either "MAPL" or some other name if you did that.
+```
 cd MAPL
-# checkout the version of MAPL you want. I'll use v2.50.2 as an example, but you should checkout the [*latest* release](https://github.com/GEOS-ESM/MAPL/releases) (highest number on that page) 
+```
+Now, checkout the version of MAPL you want. I'll use v2.50.2 as an example, but you should checkout the [*latest* release](https://github.com/GEOS-ESM/MAPL/releases) (highest number on that page) 
+```
 git checkout v2.50.2
 mepo clone
-# From here you would probably want a compute node to do the build
-# If you do more than -j2 on a login node NCCS/NAS will get mad
-# and it will take longer
-source ESMA_env/g5_modules
-mkdir build
-cd build
-cmake ../ -DBASEDIR=$BASEDIR/Linux -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=../install
-make -j4 install
 ```
-Once you do this, you will have an install directory with libraries and executables created by MAPL. The instructions above will build the "Release" build which enables optimization flags and turns off some error checking like going past array bounds. We highly recommend for any development work to use the "Debug" built which turns off optimization flags and turns on error checking such as making sure arrays do not go out of bounds and uninitialized variables will be set to signaling NANs. To turn on the "Debug" built you simple replace <code>-DCMAKE_BUILD_TYPE=Release</code> with <code>-DCMAKE_BUILD_TYPE=Debug</code> in the cmake command when you build. Note you can even have multiple installations. Just build twice and point to a different installation directory in each!
+
+From here you would probably want a compute node to do the build. If you do more than -j2 on a login node NCCS/NAS will get mad and it will take longer. Next source `g5_modules` which loads our compiler, MPI stack, etc. If you are on bash:
+
+```
+source ESMA_env/g5_modules.sh
+```
+if using tcsh:
+```
+source ESMA_env/g5_modules
+```
+
+Now you can build MAPL. Assuming bash (because of `$(pwd)`):
+```
+cmake -B build -S . --install-prefix=$(pwd)/install -DCMAKE_BUILD_TYPE=Release
+cmake --build build --target install -j N
+```
+where `N` is at most 2 if on a login node, or ~10 on a compute node.
+
+Once you do this, you will have an install directory with libraries and executables created by MAPL. The instructions above will build the "Release" build which enables optimization flags and turns off some error checking like going past array bounds. We highly recommend for any development work to use the "Debug" built which turns off optimization flags and turns on error checking such as making sure arrays do not go out of bounds and uninitialized variables will be set to signaling NANs. To turn on the "Debug" built you simple replace `-DCMAKE_BUILD_TYPE=Release` with `-DCMAKE_BUILD_TYPE=Debug` in the cmake command when you build. Note you can even have multiple installations. Just build twice and point to a different installation directory in each!
 
 As a side note, if you can do the above you can build the full GEOSgcm or GEOSadas in the same manner, you just clone a different repo to start. We would recommend that you do that rather than use the parallel_build scripts in those repos. As you can see, building by hand is not hard and you will actually understand what is going on!
 
