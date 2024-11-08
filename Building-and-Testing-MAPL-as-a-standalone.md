@@ -83,11 +83,10 @@ MAPL has the following dependencies (really the easiest way to get the dependenc
 * MPI with Fortran interfaces
 * ESMF
     * NetCDF
-        * HDF
+        * HDF5
 * NetCDF-Fortran
     * NetCDF
-      * HDF
-* FLAP
+      * HDF5
 * ESMA_cmake
 * ecbuild
 * GFE ([Goddard Fortran Ecosystem](https://github.com/Goddard-Fortran-Ecosystem), omnibus repo for a collection of managed version of Fortran libraries written mostly by Tom Clune)
@@ -95,9 +94,7 @@ MAPL has the following dependencies (really the easiest way to get the dependenc
 Testing 
 * GFE
 
-Note 1:  The one dependency that could be eliminated here is FLAP.   It is only used in drivers for MAPL, and not in the unit tests.   We also expect to replace FLAP with fArgParse (part of GFE) in the future, which adds no complexity as it is already being used by the testing framework.
-
-Note 2:  We are assuming that MPI is available in the desired computing environment and offer no instructions for building and installing MPI.
+Note 1:  We are assuming that MPI is available in the desired computing environment and offer no instructions for building and installing MPI.
 
 ### Baselibs
 
