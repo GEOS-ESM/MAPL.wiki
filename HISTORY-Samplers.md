@@ -2,10 +2,12 @@
 
 Typically, Numerical Weather Prediction (NWP) models generate outputs on a specified grid. 
 If we want to obtain data at locations of interest (for instance stations), 
-we can use techniques such as the _Model Output Statistics (MOS)_ to statistically interpolate the model data to those locations.
+we can use offline techniques such as the _Model Output Statistics (MOS)_ to statistically interpolate the model data to those locations.
 
-`Samplers` is a HISTORY subcomponent that maps gridded model geophysical
+`Sampler` is a HISTORY subcomponent that maps gridded model geophysical
 variables onto observation locations, be it fixed ground stations, aircraft trajectories or satellite swath.
+
+With `Sampler`, we have the ability to configure the entire HISTORY pipeline to directly generate for any GEOS desired quantity at any location/region of interest. 
 
 The ESMF includes robust parallel and scalable functionality for interpolation and
 regridding.
