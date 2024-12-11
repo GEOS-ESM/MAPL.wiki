@@ -24,7 +24,7 @@ Is used to produce geophysical variables at a set of time-independent
 geospatial coordinates corresponding to fixed ground stations 
 (for instance NASA AERONET or NOAA GHCNd land surface stations).
 
-### Creating the list of stations
+### Station sampler: list of stations
 The user needs to create a csv file to list all the stations of interest.
 Each row should have at least the following information:
 
@@ -56,9 +56,11 @@ Greenbelt,-76.9,39.1
 Bismarck,-100.8,46.8
 ```
 
-### Settings in `HISTORY.rc`
+### Station sampler: settings in `HISTORY.rc`
 
-The following HISTORY rc file specific settings are needed:
+The `HIRTORY.rc` file settings for the station sampler follow the same
+syntax as described in the [MAPL History Component](https://github.com/GEOS-ESM/MAPL/wiki/MAPL-History-Component) document.
+However, there specific parameters are required to be able to exercise the station sampler:
 
 - __sampler_spec__: A string that needs to be set to `'station'`.
 - __station_id_file__: Full path to the file containing the list of stations and their locations (latitude and longitude).
