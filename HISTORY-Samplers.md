@@ -1,13 +1,13 @@
 # Introduction
 
-Typically, Numerical Weather Prediction (NWP) models generate outputs on a specified grid. 
+Typically, Numerical Weather Prediction (NWP) models generate outputs across a grid system, essentially providing weather information at specific points in space and time.
 If we want to obtain data at locations of interest (for instance stations), 
 we can use offline techniques such as the _Model Output Statistics (MOS)_ to statistically interpolate the model data to those locations.
 
 `Sampler` is a HISTORY subcomponent that maps gridded model geophysical
 variables onto observation locations, be it fixed ground stations, aircraft trajectories or satellite swath.
 
-With `Sampler`, we have the ability to configure the entire HISTORY pipeline to directly generate for any GEOS desired quantity at any location/region of interest. 
+With `Sampler`, we have the ability to configure the entire HISTORY pipeline to directly generate for any GEOS desired quantity at any static or time dependent location (or group of locations) of interest (stations, moving object trajectory, satellite swath, etc.). 
 
 The ESMF includes robust parallel and scalable functionality for interpolation and
 regridding.
@@ -19,12 +19,16 @@ Is used to produce geophysical variables at a set of time-independent
 geospatial coordinates corresponding to fixed ground stations.
 
 ## Trajectory Sampler
-Is used to produce geophysical variables at time-dependent geospatial
-coordinates corresponding to tracks of aircraft, balloons, ships or nadir-viewing
-spaceborne assets. This component can either be configured with an explicit list of
+Is used to produce any geophysical variables at time-dependent geospatial specific points along a defined path or trajectory through the atmosphere
+(corresponding to tracks of aircraft, balloons, ships or nadir-viewing
+spaceborne assets). 
+The goal is to provide a snapshot of atmospheric conditions as an object would experience them while moving through that path.
+
+This component can either be configured with an explicit list of
 coordinates (!, ", t), or by specifying a Two-Line Element (TLE) file describing an
 orbit, with orbital propagators such as the Simplified General Perturbations-4 (SGP4,
 see Vallado et al., 2006) used online for generating a sequence of geospatial locations.
+
 
 ## Swath Sampler 
 
