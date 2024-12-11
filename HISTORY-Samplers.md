@@ -3,14 +3,19 @@
 Typically, Numerical Weather Prediction (NWP) models generate outputs across a grid system, essentially providing weather information at specific points in space and time.
 If we want to obtain data at locations of interest (for instance stations), 
 we can use offline techniques such as the _Model Output Statistics (MOS)_ to statistically interpolate the model data to those locations.
+It is more attractive for models to have the capability to produce fields at any location
+and any frequency at runtime, instead of doing it offline.
 
+In recent years, ESMF has incorporated robust parallel and scalable functionality for interpolation and regridding. 
+This has allowed the GEOS model to be able to perform these tasks (interpolation and regridding) on the fly during the model integration.
+Initially, the GEOS model implemented the ability to read input data files and produce output files of different grid types and resolutions (horizontal and vertical).
+This work was expended with `Sampler`, a tool to generate data files at the user's prescribed locations (fixed or dynamic).
 `Sampler` is a HISTORY subcomponent that maps gridded model geophysical
 variables onto observation locations, be it fixed ground stations, aircraft trajectories or satellite swath.
 
 With `Sampler`, we have the ability to configure the entire HISTORY pipeline to directly generate for any GEOS desired quantity at any static or time dependent location (or group of locations) of interest (stations, moving object trajectory, satellite swath, etc.). 
 
-The ESMF includes robust parallel and scalable functionality for interpolation and
-regridding.
+In this document, we describe the different options for `Sampler` and explain how to use each of them while running the GEOS model.
 
 # Types of Samplers
 
@@ -39,6 +44,8 @@ station_name, station_latitude, station_longitude
 ```
 
 __Remark__: Since the most important parameters are the station name and its position, the source code will be refactored in the future so that the station file could include any number of columns as long as the key parameters are present in a consistent order. 
+
+Here is a sample station file:
 
 ```
 List of stations from AERONET
