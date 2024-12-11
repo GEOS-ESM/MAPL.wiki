@@ -16,7 +16,67 @@ regridding.
 
 ## Station Sampler
 Is used to produce geophysical variables at a set of time-independent
-geospatial coordinates corresponding to fixed ground stations.
+geospatial coordinates corresponding to fixed ground stations 
+(for instance NASA AERONET or NOAA GHCNd land surface stations).
+
+### Creating the list of stations
+The user needs to create a csv file to list all the stations of interest.
+Each row should have at least the following information:
+
+- station name
+- station latitude
+- station longitude
+
+The user may specify other parameters (such as the station ID) to add more
+description of a station as long as all the lines have the same number of columns.
+Currently, the code supports files with any of the following line contents:
+
+```
+station_id, station_name, station_longitude, station_latitude
+station_name, station_id, station_longitude, station_latitude
+station_name, station_longitude, station_latitude
+station_name, station_latitude, station_longitude
+```
+
+__Remark__: Since the most important parameters are the station name and its position, the source code will be refactored in the future so that the station file could include any number of columns as long as the key parameters are present in a consistent order. 
+
+```
+List of stations from AERONET
+name,lon,lat                                                                                                
+Anchorage,-149.9,61.2
+Atlanta,-84.4,33.7
+Greenbelt,-76.9,39.1
+Bismarck,-100.8,46.8
+```
+
+### Settings in `HISTORY.rc`
+
+The following HISTORY rc file specific settings are needed:
+
+- __sampler_spec__: A string that needs to be set to `'station'`.
+- __station_id_file__: Full path to the file containing the list of stations and their locations (latitude and longitude).
+_ __station_skip_line__: An integer specifying the numbers of lines to skip on top the station file.
+- __regrid_method__: A string specifying the regridding method (for instance `'BILINEAR'`, `'CONSERVATIVE'`) to be used to interpolate the model fields at the different stations.
+
+```
+  COLLECTIONS:                            
+  Aeronet                                 
+  ::                                                                                                                   
+                                          
+  Aeronet.sampler_spec: 'station'         
+  Aeronet.station_id_file:   FULL_PATH/my_station_file.csv
+  Aeronet.station_skip_line:  2           
+  Aeronet.template: %y4%m2%d2_%h2%n2.nc4
+  Aeronet.format: 'CFIO'                  
+  Aeronet.frequency: 001000,  
+  Aeronet.duration:  240000,   
+  Aeronet.regrid_method:     'BILINEAR' ,
+  Aeronet.fields: 'var2', 'Root',         
+                  'var3', 'Root',           
+                  'GOCART::var2', 'Root',  
+```
+
+
 
 ## Trajectory Sampler
 Is used to produce any geophysical variables at time-dependent geospatial specific points along a defined path or trajectory through the atmosphere
