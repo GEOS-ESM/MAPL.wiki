@@ -123,7 +123,7 @@ Exports:
 * `collection` - name of the dataset to use, can be `/dev/null` which sets the field to zero
 * `variable` - name of the variable in the dataset
 * `linear_transformation` - shift and scale parameters to apply to the field i.e. `[1.0,2.0]` default none, the sample shown for each value in the field being filled would be like this `output(i,j)=1.0+2.0*output(i,j)`, finally note if you set the collection to `dev/null` the linear transformation is still applied (i.e. if you want to set to something other than zero, so only the shift matters)
-* `regrid` - regridding method, options "BILINEAR", "CONSERVE", "VOTE", "FRACTION;value", default bilinear
+* `regrid` - regridding method, default BILINEAR, for all options see [here](https://github.com/GEOS-ESM/MAPL/wiki/Regridding-Methods-Available-In-MAPL#specifying-regridding-methods-in-extdata-and-history-in-mapl-v2220-and-greater)
 * `sample` - this is either one of the keys in the Sampling map or you can inline the sampling options. I.E. `sample: sample1` or `sample: {time_interpolation: false}`. This is optional, if not provided uses the defaults for all.
 * `fail_on_missing_file` - new from v3.32.0, basically this says, if you are still accessing a dataset in the "normal" mode, not as a climatology or any sort of outside the data persistence, then if a file in the sequence is "missing", i.e. the next file in the sequence can't be found, the bracket is set to MAPL undef rather than just crashing and ExtData just continues on.
 
