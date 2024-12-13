@@ -2,18 +2,31 @@
 
 An observing system simulation experiment (OSSE) is a modeling experiment 
 used to evaluate the value of a new observing system when actual 
-observational data are not available. An OSSE system includes a nature run (Atlas, 1997), a data assimilation system (Atlas et. al, 2015), and software to simulate “observations” from the nature run and to add realistic observation errors. OSSEs have been performed to determine whether a new observing system will add value to numerical weather prediction (NWP)(Boukabara et. al, 2016) and analysis; to make design decisions for a new observing system or network; and to investigate the behavior of data assimilation systems and thereby optimally tune these systems in an environment where the “truth” and hence the system’s behavior is known.
+observational data are not available. 
+An OSSE system includes a nature run (Atlas, 1997), 
+a data assimilation system (Atlas et. al, 2015), 
+and software to simulate “observations” from the nature run 
+and to add realistic observation errors. 
+OSSEs are designed to assess the impact of instruments that do not yet exist
+on numerical weather prediction (NWP) (Boukabara et. al, 2016) 
+and analysis; to make design decisions for a new observing system or network; 
+and to investigate the behavior of data assimilation systems and 
+thereby optimally tune these systems in an environment where 
+the “truth” and hence the system’s behavior is known.
 
 Any OSSE activity starts with a realistic representation of nature, 
 typically by means of a high-resolution simulation by a comprehensive 
-Earth system model, the so-called Nature Run (NR). 
+Earth system model without assimilation, the so-called Nature Run (NR). 
 These models are run for a period long enough to capture the 
 relevant natural variability such as the seasonal cycle, and to spin up to a well equilibrated state.
+Any OSSE needs to have a procedure to extract synthetic observations 
+that mimic the distribution of real observations, 
+and the impacts of synthetic data should be equivalent 
+to the corresponding impacts of real observations.
 
-
-
-Typically, NWP models generate outputs across a grid system, essentially providing weather information at specific points in space and time.
-If we want to obtain data at locations of interest (for instance stations), 
+NWP models used in OSSEs generate outputs across a grid system, essentially providing
+forecast information at specific points in space and time.
+If we want to obtain data at locations of interest (as seen by instruments), 
 we can use offline techniques such as the _Model Output Statistics (MOS)_ to statistically interpolate the model data to those locations.
 It is more attractive for models to have the capability to produce fields at any location
 and any frequency at runtime, instead of doing it offline.
