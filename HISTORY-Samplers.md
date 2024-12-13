@@ -1,6 +1,18 @@
 # Introduction
 
-Typically, Numerical Weather Prediction (NWP) models generate outputs across a grid system, essentially providing weather information at specific points in space and time.
+An observing system simulation experiment (OSSE) is a modeling experiment 
+used to evaluate the value of a new observing system when actual 
+observational data are not available. An OSSE system includes a nature run (Atlas, 1997), a data assimilation system (Atlas et. al, 2015), and software to simulate “observations” from the nature run and to add realistic observation errors. OSSEs have been performed to determine whether a new observing system will add value to numerical weather prediction (NWP)(Boukabara et. al, 2016) and analysis; to make design decisions for a new observing system or network; and to investigate the behavior of data assimilation systems and thereby optimally tune these systems in an environment where the “truth” and hence the system’s behavior is known.
+
+Any OSSE activity starts with a realistic representation of nature, 
+typically by means of a high-resolution simulation by a comprehensive 
+Earth system model, the so-called Nature Run (NR). 
+These models are run for a period long enough to capture the 
+relevant natural variability such as the seasonal cycle, and to spin up to a well equilibrated state.
+
+
+
+Typically, NWP models generate outputs across a grid system, essentially providing weather information at specific points in space and time.
 If we want to obtain data at locations of interest (for instance stations), 
 we can use offline techniques such as the _Model Output Statistics (MOS)_ to statistically interpolate the model data to those locations.
 It is more attractive for models to have the capability to produce fields at any location
@@ -17,9 +29,9 @@ With `Sampler`, we have the ability to configure the entire HISTORY pipeline to 
 
 In this document, we describe the different options for `Sampler` and explain how to use each of them while running the GEOS model.
 
-# Types of Samplers
+# Types of samplers
 
-## Station Sampler
+## Station sampler
 Is used to produce geophysical variables at a set of time-independent
 geospatial coordinates corresponding to fixed ground stations 
 (for instance NASA AERONET or NOAA GHCNd land surface stations).
@@ -55,6 +67,10 @@ Atlanta,-84.4,33.7
 Greenbelt,-76.9,39.1
 Bismarck,-100.8,46.8
 ```
+It obeys the line formatting:
+```
+station_name, station_longitude, station_latitude
+```
 
 ### Station sampler: settings in `HISTORY.rc`
 
@@ -87,7 +103,7 @@ _ __station_skip_line__: An integer specifying the numbers of lines to skip on t
 
 
 
-## Trajectory Sampler
+## Trajectory sampler
 Is used to produce any geophysical variables at time-dependent geospatial specific points along a defined path or trajectory through the atmosphere
 (corresponding to tracks of aircraft, balloons, ships or nadir-viewing
 spaceborne assets). 
@@ -99,7 +115,7 @@ orbit, with orbital propagators such as the Simplified General Perturbations-4 (
 see Vallado et al., 2006) used online for generating a sequence of geospatial locations.
 
 
-## Swath Sampler 
+## Swath sampler 
 
 Are used to produce geophysical at time-dependent geospatial coordinates
 corresponding to the two-dimensional swath of an orbiting instrument. Swaths are
@@ -109,7 +125,7 @@ conservative regridding will be performed. However, in cases when the observing 
 has a much higher resolution than the NR, it maybe more advantageous to use masked
 samplers and perform any necessary interpolation offline. 
 
-## Masked Sampler
+## Masked sampler
 
 Are used when the observing system has a much higher resolution than
 the NR. In this case, gridded geophysical variables are masked in such a way that values
@@ -118,3 +134,9 @@ with possibly the addition of a “halo” for aiding off-line interpolation, wi
 a constant undefined value. These gridded fields can be efficiently output using internal
 compression algorithms available with most modern formats (e.g., NetCDF-4, HDF-5),
 or alternatively using a sparse storage scheme.
+
+# References
+
+- Atlas, R., 1997: `Atmospheric observations and experiments to assess their usefulness in data assimilation`. J. Meteor. Soc. Japan, 75, 111–130, [https://doi.org/10.2151/jmsj1965.75.1B_111](https://doi.org/10.2151/jmsj1965.75.1B_111).
+- Atlas, R., L. Bucci, B. Annane, R. Hoffman, and S. Murillo, 2015: `Observing system simulation experiments to assess the potential impact of new observing systems on hurricane forecasting`. Mar. Technol. Soc. J., 49, 140–148, [https://doi.org/10.4031/MTSJ.49.6.3](https://doi.org/10.4031/MTSJ.49.6.3).
+- Boukabara, S. A., and Coauthors, 2016: `Community Global Observing System Simulation Experiment (OSSE) Package (CGOP): Description and usage`. J. Atmos. Oceanic Technol., 33, 1759–1777, [https://doi.org/10.1175/JTECH-D-16-0012.1](https://doi.org/10.1175/JTECH-D-16-0012.1).
