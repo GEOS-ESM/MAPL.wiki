@@ -23,6 +23,7 @@ Any OSSE needs to have a procedure to extract synthetic observations
 that mimic the distribution of real observations, 
 and the impacts of synthetic data should be equivalent 
 to the corresponding impacts of real observations.
+The process of simulating the observations amount to sampling the NR at the appropriate times and locations.
 
 NWP models used in OSSEs generate outputs across a grid system, essentially providing
 forecast information at specific points in space and time.
