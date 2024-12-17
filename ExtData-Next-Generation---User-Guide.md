@@ -134,7 +134,7 @@ Exports:
   U;V: {collection: dataset1, variable: U;V}
 ```
 
-The key is to put the two components in a single rule with the 2 names separated by a semi-colon (`;`), likewise with the file_var. These are broken apart during parsing but when regridding both components will be treated as a vector, the first variable being treated as the east-west component.
+The key is to put the two components in a single rule with the 2 names separated by a semi-colon (`;`), likewise with the file_var. These are broken apart during parsing but when regridding both components will be treated as a vector, the first variable being treated as the east-west component. **Note both components of the vector must be in the same file**
 
 ### 4.4.1 Advanced Feature of Exports; Specifying Multiple Rules for a Single Key
 Sometimes there may be situations where the user may want to use different Export rules for a variable during different time periods. For example maybe you have real-time data for a period but outside of that you want to use a climatology. Or you just have different datasets for different periods. `ExtData` allows the user to specify multiple rules for a single item. In this way the user may adjust any or all of the parameters for an Export rule. In order to use this feature the user must do two things. 
