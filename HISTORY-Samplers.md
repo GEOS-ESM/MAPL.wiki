@@ -88,12 +88,12 @@ station_name, station_longitude, station_latitude
 
 ### Station sampler: settings in `HISTORY.rc`
 
-The `HIRTORY.rc` file settings for the station sampler follow the same
+The `HISTORY.rc` file settings for the station sampler follow the same
 syntax as described in the [MAPL History Component](https://github.com/GEOS-ESM/MAPL/wiki/MAPL-History-Component) document.
 However, there specific parameters are required to be able to exercise the station sampler:
 
 - __sampler_spec__: A string that needs to be set to `'station'`.
-- __station_id_file__: Full path to the file containing the list of stations and their locations (latitude and longitude).
+- __station_id_file__: Full path to the file containing the list of stations and their locations (latitude and longitude in degrees).
 _ __station_skip_line__: An integer specifying the numbers of lines to skip on top the station file.
 - __regrid_method__: A string specifying the regridding method (for instance `'BILINEAR'`, `'CONSERVATIVE'`) to be used to interpolate the model fields at the different stations.
 
