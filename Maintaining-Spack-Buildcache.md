@@ -24,8 +24,14 @@ spack config add config:install_tree:padded_length:512
 We want all the dependencies of MAPL, so we need to do:
 ```
 spack install --only dependencies mapl
+spack install mepo
 ```
 This (should) get us everything that MAPL needs to build.
+
+NOTENOTENOTENOTE
+
+You need to use ESMF 8.8.0 with MAPL in Spack CI...for some reason. I think it is
+the Atanas sprintf issue
 
 ### Building the Buildcache
 
@@ -41,16 +47,14 @@ spack env activate -p mapl-buildcache
 #### Add Packages to Environment
 
 ```
-spack add esmf
-spack add gftl gftl-shared fargparse pflogger pfunit yafyaml
-spack add ecbuild udunits
+spack install --add esmf gftl gftl-shared fargparse pflogger pfunit yafyaml ecbuild udunits mepo
 spack concretize -f
 ```
 
 #### Add mirror for buildcache
 
 ```
-spack mirror add --oci-username mathomp4 --oci-password-variable <GITHUB TOKEN SEE 1PASSWORD> --unsigned mapl-buildcache oci://ghcr.io/mathomp4/mapl-buildcache
+spack mirror add --oci-username mathomp4 --oci-password-variable MAPL_BUILDCACHE_TOKEN --unsigned mapl-buildcache oci://ghcr.io/mathomp4/mapl-buildcache
 ```
 
 ### Pushing the Buildcache
