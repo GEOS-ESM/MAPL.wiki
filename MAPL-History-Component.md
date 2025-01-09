@@ -37,6 +37,7 @@ FileOrder: optional, sets the order of the variables in the collection in the ne
            to alphabetical (default) and makes sure any variables that are part of the metadata 
            like lons or lats go first. If you don't want this for some reason set to "add_order" 
            which will just put them in the order they get added to the netcdf file.
+file_weights: available from MAPL v2.45.0, the IO layer will look for a file with the regridding weights, if available will read a use, if not will write it after generaring
 ```
 ## 2.2 Collection List
 The collection list specifies which collections to write. Even if a collection is defined in `HISTORY.rc`, unless it is explicitly there, it will not be written. The collection list is specified as follows:
