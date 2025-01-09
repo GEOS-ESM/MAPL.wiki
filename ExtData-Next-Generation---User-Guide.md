@@ -62,6 +62,11 @@ subconfigs:
 
 Each file is parsed recursively to **single** dictionaries of sampling parameters, collections and exports internally. This is merely there for the convenience of the user to avoid the problems with a single monolithic file. One thing to keep in mind then is that if you have **ANY DUPLICATE/IDENTICAL KEY NAME IN ANY OF THE FILES THAT GET PARSED IS AN ERROR**.
 
+## 4.2 Global Options
+There are a few global options that can be added to the main `extdata.yaml` file:
+* `USE_EXTDATA` - option to disable ExtData completely, can be useful for debugging purposes, the fields it would fill are just not touched (so effectively 0)
+# `file_weights` - available from MAPL version `2.45.0`, when running the IO layer used by ExtData will look for a file with the regridding weights and use if found, if not will write if after they are generated
+
 ## 4.2 Collections Section
 This section defines a list of datasets that can be used by the rules. This allows multiple rules to use the dataset. By dataset we mean a file or files representing a time series of data. **In addition, the user may specify a valid time range for the files. This is currently necessary to either extrapolate or persist data outside of the dataset as the the component needs to know this information to make decisions. In the future this functionality to detect this may be added but since this requires disk access it is faster if you the user just tells it, after all you took the time to make the data so you had to know this in the first place!** 
 
