@@ -90,7 +90,7 @@ station_name, station_longitude, station_latitude
 
 The `HISTORY.rc` file settings for the station sampler follow the same
 syntax as described in the [MAPL History Component](https://github.com/GEOS-ESM/MAPL/wiki/MAPL-History-Component) document.
-However, there specific parameters are required to be able to exercise the station sampler:
+However, specific parameters are required to be able to exercise the station sampler:
 
 - __sampler_spec__: A string that needs to be set to `'station'` to select a station sampler collection.
 - __station_id_file__: Full path to the file containing the list of stations and their locations (latitude and longitude in degrees).
@@ -127,6 +127,102 @@ This component can either be configured with an explicit list of
 coordinates (!, ", t), or by specifying a Two-Line Element (TLE) file describing an
 orbit, with orbital propagators such as the Simplified General Perturbations-4 (SGP4,
 see Vallado et al., 2006) used online for generating a sequence of geospatial locations.
+
+
+### Trajectory sampler: settings in `HISTORY.rc`
+
+To be able to use the trajectory sampler, it is important to set the following
+parameters in the `HISTORY.rc` file in the appropriate collection:
+
+- __sampler_spec__: A string that needs to be set to `'trajectory'` to select a trajectory sampler collection.
+- __ObsPlatforms__: list of names (two consecutive names separated by a comma) of the different observation trajectories we want to produce outputs along.
+- __obs_file_begin__: date/time (in the format `YYYY-MM-DDThh:mm:ss`) for the beginning of the observation file. If not provided, the code will use the current date/time.
+- __obs_file_interval__: required parameter (in the format: `yymmdd hhmmss`) providing ...
+- __obs_file_end__: date/time (in the format `YYYY-MM-DDThh:mm:ss`) for the end of the observation file. If not provided, the code will use the current date/time plus 14 days.
+- __Epoch__: integer (in the format: `hhmmss`) determining the epoch value.
+- __regrid_method__: A string specifying the regridding method (for instance `'BILINEAR'`, `'CONSERVATIVE'`) to be used to interpolate the model fields at the different stations.
+
+It is not at the level of the trajectory collection that the fields to write out is listed. 
+For each trajectory listed in the `ObsPlatforms` parameter, we need to provide 
+additional settings to define at least the observation trajectory file template 
+and the list of fields to produce along the defined trajectory.
+Assume that `obs_traj` is one value included in `ObsPlatforms`, 
+here is a template setting for the corresponding trajectory:
+
+```
+PLATFORM.obs_traj::
+  IODA_SCHEMA::
+    index_name_x:     Location
+    var_name_lon:     MetaData/longitude
+    var_name_lat:     MetaData/latitude
+    var_name_time:    MetaData/dateTime
+    file_name_template:  FULL_PATH/obs_traj.%y4%m2%d2T%h2%n2%S2Z.nc4
+  :: 
+  GEOVALS_SCHEMA::
+    geovals_fields::
+      'PHIS'       , 'AGCM'       , 'phis'       ,
+      'TROPT'      , 'AGCM'       ,    
+      'TS'         , 'SURFACE'    , 'ts'         , 
+      'TSOIL1'     , 'SURFACE'    ,   
+      'PS'         , 'DYN'        , 'ps'         ,    
+      'Q'          , 'MOIST'      , 'sphu'       ,
+    ::
+  ::
+::
+```
+
+Here is a sample `HISTORY.rc` file:
+
+```
+  COLLECTIONS:                            
+  'jedi'                                 
+  ::                                                                                                                   
+ 
+  jedi.sampler_spec:        trajectory                                                           
+  jedi.ObsPlatforms:         aircraft atms_npp
+  jedi.template:             '%y4%m2%d2_%h2%n2z.nc4',
+  jedi.format:               'CFIO',
+  jedi.obs_file_begin:       2019-07-31T21:00:00
+  jedi.obs_file_interval:    '000000 060000'   
+  jedi.obs_file_end:         2019-11-01T00:00:00
+  jedi.Epoch:                060000          
+  jedi.regrid_method:        'BILINEAR' ,
+::                                          
+
+PLATFORM.aircraft::
+  IODA_SCHEMA::
+    index_name_x:     Location
+    var_name_lon:     MetaData/longitude
+    var_name_lat:     MetaData/latitude
+    var_name_time:    MetaData/dateTime
+    file_name_template:  /discover/nobackup/projects/gmao/aist-nr/data/ioda_reshuffle/%y4%m2%d2/geos_atmosphere/aircraft.%y4%m2%d2T%h2%n2%S2Z.nc4
+  ::      
+  GEOVALS_SCHEMA::
+    geovals_fields::
+      'PHIS'       , 'AGCM'       , 'phis'       ,
+      'TROPT'      , 'AGCM'       ,    
+      'TS'         , 'SURFACE'    , 'ts'         , 
+    ::    
+  ::      
+:: 
+
+PLATFORM.atms_npp::                                                                                IODA_SCHEMA::
+    index_name_x:     Location
+    var_name_lon:     MetaData/longitude
+    var_name_lat:     MetaData/latitude
+    var_name_time:    MetaData/dateTime
+    file_name_template:  /discover/nobackup/projects/gmao/aist-nr/data/ioda_reshuffle/%y4%m2%d2/geos_atmosphere/atms_npp.%y4%m2%d2T%h2%n2%S2Z.nc4
+  ::      
+  GEOVALS_SCHEMA::
+    geovals_fields::
+      'TSOIL1'     , 'SURFACE'    ,   
+      'PS'         , 'DYN'        , 'ps'         ,    
+      'Q'          , 'MOIST'      , 'sphu'       ,
+    ::    
+  ::      
+:: 
+```
+
 
 
 ## Swath sampler 
