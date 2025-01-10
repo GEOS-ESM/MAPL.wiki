@@ -118,13 +118,13 @@ _ __station_skip_line__: An integer specifying the numbers of lines to skip on t
 
 
 ## Trajectory sampler
-Is used to produce any geophysical variables at time-dependent geospatial specific points along a defined path or trajectory through the atmosphere
+The trajectory sampler is used to produce any geophysical variables at time-dependent geospatial specific points along a defined path or trajectory through the atmosphere
 (corresponding to tracks of aircraft, balloons, ships or nadir-viewing
 spaceborne assets). 
 The goal is to provide a snapshot of atmospheric conditions as an object would experience them while moving through that path.
 
 This component can either be configured with an explicit list of
-coordinates (!, ", t), or by specifying a Two-Line Element (TLE) file describing an
+coordinates, or by specifying a Two-Line Element (TLE) file describing an
 orbit, with orbital propagators such as the Simplified General Perturbations-4 (SGP4,
 see Vallado et al., 2006) used online for generating a sequence of geospatial locations.
 
