@@ -131,18 +131,18 @@ To exercise the trajectory sampler, the user need to
 provide in the `HISTORY.rc` file at least the following information:
 
 - A list of names of the trajectories to be considered for outputs.
-- The date/time range to produce outputs along trajectories.
+- The date/time range to produce outputs along trajectories. The experiment needs to start within that range.
 - The frequency of the outputs.
 - For each trajectory:
     - A the full path to the netCDF file template. The file contains a list of specific geolocated points.
     - The list of fields to produce along the trajectory.
 
-<--
+<!--
 This component can either be configured with an explicit list of
 coordinates, or by specifying a Two-Line Element (TLE) file describing an
 orbit, with orbital propagators such as the Simplified General Perturbations-4 (SGP4,
 see Vallado et al., 2006) used online for generating a sequence of geospatial locations.
---!>
+-->
 
 ### Trajectory sampler: settings in `HISTORY.rc`
 
