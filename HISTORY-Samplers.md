@@ -110,9 +110,13 @@ _ __station_skip_line__: An integer specifying the numbers of lines to skip on t
   Aeronet.frequency: 001000,  
   Aeronet.duration:  240000,   
   Aeronet.regrid_method:     'BILINEAR' ,
-  Aeronet.fields: 'var2', 'Root',         
-                  'var3', 'Root',           
-                  'GOCART::var2', 'Root',  
+  Aeronet.fields: 'PHIS'       , 'AGCM'       , 'phis'       ,
+                  'TROPT'      , 'AGCM'       ,    
+                  'TS'         , 'SURFACE'    , 'ts'         , 
+                  'TSOIL1'     , 'SURFACE'    ,   
+                  'PS'         , 'DYN'        , 'ps'         ,    
+                  'Q'          , 'MOIST'      , 'sphu'       ,
+::
 ```
 
 
@@ -123,11 +127,22 @@ The trajectory sampler is used to produce any geophysical variables at time-depe
 spaceborne assets). 
 The goal is to provide a snapshot of atmospheric conditions as an object would experience them while moving through that path.
 
+To exercise the trajectory sampler, the user need to
+provide in the `HISTORY.rc` file at least the following information:
+
+- A list of names of the trajectories to be considered for outputs.
+- The date/time range to produce outputs along trajectories.
+- The frequency of the outputs.
+- For each trajectory:
+    - A the full path to the netCDF file template. The file contains a list of specific geolocated points.
+    - The list of fields to produce along the trajectory.
+
+<--
 This component can either be configured with an explicit list of
 coordinates, or by specifying a Two-Line Element (TLE) file describing an
 orbit, with orbital propagators such as the Simplified General Perturbations-4 (SGP4,
 see Vallado et al., 2006) used online for generating a sequence of geospatial locations.
-
+--!>
 
 ### Trajectory sampler: settings in `HISTORY.rc`
 
