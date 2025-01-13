@@ -24,8 +24,8 @@ Note options have been added as the program has grown beyond the initial command
 * -vars specify a comma separated (no spaces!) list of variables to regrid that subset of the variables from the input file only
 * -tp_in tripolar file for input grid is the input file is on a tripolar gird
 * -tp_out tripolar file for output grid if output grid is tripolar
-* -lon_range from **v2.9.0** if the output grid is lat-lon specify make grid region on the lon direction by specifying a comma separate (no space!) min and max longitude in degrees
-* -lon_range from **v2.9.0** if the output grid is lat-lon specify make grid region on the lat direction by specifying a comma separated min and max longitude in degrees
+* -lon_range from **v2.9.0** if the output grid is lat-lon specify make grid region on the lon direction by specifying a min and max longitude in degrees separated by a space, i.e. `-lon_range 45 65`
+* -lon_range from **v2.9.0** if the output grid is lat-lon specify make grid region on the lat direction by specifying a min and max latitude in degrees separated by a space, i.e. `-lat_range 45 65`
 * -deflate from **v2.3.2** apply compression to the output file values can be 1 to 9 corresponding to the netcdf deflation level. Default is not compression.
 * -shave from **v2.3.2** bit shave the output by specifying the number of bits in the mantissa to retain (a floating point single precision number has 23 bits). Default no bit shaving
 
