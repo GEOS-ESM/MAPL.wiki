@@ -1,8 +1,5 @@
-# Introduction
 
-<style>H1{color:Blue;}</style>
-<style>H2{color:DarkOrange;}</style>
-<style>p{color:Black;}</style>
+# $\textcolor{red}{\textbf{Introduction}}$
 
 An observing system simulation experiment (OSSE) is a modeling experiment 
 used to evaluate the value of a new observing system when actual 
@@ -47,14 +44,14 @@ With `Sampler`, we have the ability to configure the entire HISTORY pipeline to 
 
 In this document, we describe the different options for `Sampler` and explain how to use each of them while running the GEOS model.
 
-# Types of samplers
+# $\textcolor{red}{\textbf{Types of samplers}}$
 
-## Station sampler
+## $\textcolor{blue}{\textbf{Station sampler}}$
 Is used to produce geophysical variables at a set of time-independent
 geospatial coordinates corresponding to fixed ground stations 
 (for instance NASA AERONET or NOAA GHCNd land surface stations).
 
-### Station sampler: list of stations
+### $\textcolor{green}{\textbf{Station sampler: list of stations}}$
 The user needs to create a csv file to list all the stations of interest.
 Each row should have at least the following information:
 
@@ -92,7 +89,7 @@ It obeys the line formatting:
 station_name, station_longitude, station_latitude
 ```
 
-### Station sampler: settings in `HISTORY.rc`
+### $\textcolor{green}{\textbf{Station sampler: settings in `HISTORY.rc`}}$
 
 The `HISTORY.rc` file settings for the station sampler follow the same
 syntax as described in the [MAPL History Component](https://github.com/GEOS-ESM/MAPL/wiki/MAPL-History-Component) document.
@@ -127,7 +124,7 @@ _ __station_skip_line__: An integer specifying the numbers of lines to skip on t
 
 
 
-## Trajectory sampler
+## $\textcolor{blue}{\textbf{Trajectory sampler}}$
 The trajectory sampler is used to produce any geophysical variables at time-dependent geospatial specific points along a defined path or trajectory through the atmosphere
 (corresponding to tracks of aircraft, balloons, ships or nadir-viewing
 spaceborne assets). 
@@ -155,7 +152,7 @@ orbit, with orbital propagators such as the Simplified General Perturbations-4 (
 see Vallado et al., 2006) used online for generating a sequence of geospatial locations.
 -->
 
-### Trajectory sampler: settings in `HISTORY.rc`
+### $\textcolor{green}{\textbf{Trajectory sampler: settings in `HISTORY.rc`}}$
 
 To be able to use the trajectory sampler, it is important to set the following
 parameters in the `HISTORY.rc` file in the appropriate collection:
@@ -251,7 +248,7 @@ PLATFORM.atms_npp::                                                             
 
 
 
-## Swath sampler 
+## $\textcolor{blue}{\textbf{Swath sampler}}$ 
 
 Are used to produce geophysical at time-dependent geospatial coordinates
 corresponding to the two-dimensional swath of an orbiting instrument. Swaths are
@@ -261,7 +258,7 @@ conservative regridding will be performed. However, in cases when the observing 
 has a much higher resolution than the NR, it maybe more advantageous to use masked
 samplers and perform any necessary interpolation offline. 
 
-## Masked sampler
+## $\textcolor{blue}{\textbf{Masked sampler}}$
 
 Are used when the observing system has a much higher resolution than
 the NR. In this case, gridded geophysical variables are masked in such a way that values
@@ -271,7 +268,7 @@ a constant undefined value. These gridded fields can be efficiently output using
 compression algorithms available with most modern formats (e.g., NetCDF-4, HDF-5),
 or alternatively using a sparse storage scheme.
 
-# References
+# $\textcolor{red}{\textbf{References}}$
 
 - Atlas, R., 1997: `Atmospheric observations and experiments to assess their usefulness in data assimilation`. J. Meteor. Soc. Japan, 75, 111–130, [https://doi.org/10.2151/jmsj1965.75.1B_111](https://doi.org/10.2151/jmsj1965.75.1B_111).
 - Atlas, R., L. Bucci, B. Annane, R. Hoffman, and S. Murillo, 2015: `Observing system simulation experiments to assess the potential impact of new observing systems on hurricane forecasting`. Mar. Technol. Soc. J., 49, 140–148, [https://doi.org/10.4031/MTSJ.49.6.3](https://doi.org/10.4031/MTSJ.49.6.3).
