@@ -212,7 +212,11 @@ Here is a sample `HISTORY.rc` file:
   jedi.obs_file_end:         2019-11-01T00:00:00
   jedi.Epoch:                060000          
   jedi.regrid_method:        'BILINEAR' ,
-::                                          
+::  
+
+#______ Format below does not obey the normal HISTORY.rc settings ____
+
+DEFINE_OBS_PLATFORM::                                        
 
 PLATFORM.aircraft::
   IODA_SCHEMA::
