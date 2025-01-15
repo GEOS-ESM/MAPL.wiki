@@ -1,3 +1,10 @@
+
+<style>
+H1{color:Blue !important;}
+H2{color:DarkOrange !important;}
+p{color:Black !important;}
+</style>
+
 # Introduction
 
 An observing system simulation experiment (OSSE) is a modeling experiment 
@@ -133,13 +140,16 @@ To exercise the trajectory sampler, the user need to
 provide in the `HISTORY.rc` file at least the following information:
 
 - A list of names of the trajectories to be considered for outputs.
-- The date/time range to produce outputs along trajectories. 
-    - The experiment needs to start within that range.
-    - The outputs along a trajectory will only be written out within the range.
+- The date/time range to produce outputs along trajectories.
+    - The range is specified through two parameters (beginning and end) in the format `YYYY-MM-DDThh:mm:ss`. 
+    - The experiment needs to start within that range, otherwise the code will abort.
+    - The outputs along a trajectory will only be written out within the range through the simulation may proceed.
 - The frequency of the outputs.
 - For each trajectory:
-    - A the full path to the netCDF file template. The file contains a list of specific geolocated points.
-    - The list of fields to produce along the trajectory.
+    - A the full path to a netCDF file template. 
+       - The code will use the template to point to the actual netCDF file.
+       - The netCDF file contains a list of specific geolocated points that the code will use for the trajectory sampler.
+    - The list of fields to produce along the trajectory. The list is unique to the trajectory.
 
 <!--
 This component can either be configured with an explicit list of
