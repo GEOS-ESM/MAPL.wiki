@@ -1,11 +1,8 @@
-
-<style>
-H1{color:Blue !important;}
-H2{color:DarkOrange !important;}
-p{color:Black !important;}
-</style>
-
 # Introduction
+
+<style>H1{color:Blue;}</style>
+<style>H2{color:DarkOrange;}</style>
+<style>p{color:Black;}</style>
 
 An observing system simulation experiment (OSSE) is a modeling experiment 
 used to evaluate the value of a new observing system when actual 
