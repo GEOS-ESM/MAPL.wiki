@@ -52,6 +52,7 @@ geospatial coordinates corresponding to fixed ground stations
 (for instance NASA AERONET or NOAA GHCNd land surface stations).
 
 ### $\textcolor{green}{\textbf{Station sampler: list of stations}}$
+
 The user needs to create a csv file to list all the stations of interest.
 Each row should have at least the following information:
 
@@ -89,7 +90,7 @@ It obeys the line formatting:
 station_name, station_longitude, station_latitude
 ```
 
-### $\textcolor{green}{\textbf{Station sampler: settings in `HISTORY.rc`}}$
+### $\textcolor{green}{\textbf{Station sampler: settings in HISTORY.rc}}$
 
 The `HISTORY.rc` file settings for the station sampler follow the same
 syntax as described in the [MAPL History Component](https://github.com/GEOS-ESM/MAPL/wiki/MAPL-History-Component) document.
@@ -125,6 +126,7 @@ _ __station_skip_line__: An integer specifying the numbers of lines to skip on t
 
 
 ## $\textcolor{blue}{\textbf{Trajectory sampler}}$
+
 The trajectory sampler is used to produce any geophysical variables at time-dependent geospatial specific points along a defined path or trajectory through the atmosphere
 (corresponding to tracks of aircraft, balloons, ships or nadir-viewing
 spaceborne assets). 
@@ -152,7 +154,7 @@ orbit, with orbital propagators such as the Simplified General Perturbations-4 (
 see Vallado et al., 2006) used online for generating a sequence of geospatial locations.
 -->
 
-### $\textcolor{green}{\textbf{Trajectory sampler: settings in `HISTORY.rc`}}$
+### $\textcolor{green}{\textbf{Trajectory sampler: settings in HISTORY.rc}}$
 
 To be able to use the trajectory sampler, it is important to set the following
 parameters in the `HISTORY.rc` file in the appropriate collection:
