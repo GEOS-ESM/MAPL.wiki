@@ -70,8 +70,8 @@ station_name, station_latitude, station_longitude
 ```
 
 
-> [!Remark] 
-> __Remark__: Since the most important parameters are the station name and its position, the source code will be refactored in the future so that the station file could include any number of columns as long as the key parameters are present in a consistent order. 
+> [!NOTE] 
+> Since the most important parameters are the station name and its position, the source code will be refactored in the future so that the station file could include any number of columns as long as the key parameters are present in a consistent order. 
 
 Here is a sample station file:
 
