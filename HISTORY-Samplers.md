@@ -62,7 +62,7 @@ The user may specify other parameters (such as the station ID) to add more
 description of a station as long as all the lines have the same number of columns.
 Currently, the code supports files with any of the following line contents:
 
-```
+```diff
 station_id, station_name, station_longitude, station_latitude
 station_name, station_id, station_longitude, station_latitude
 station_name, station_longitude, station_latitude
