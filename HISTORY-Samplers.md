@@ -161,10 +161,10 @@ parameters in the `HISTORY.rc` file in the appropriate collection:
 
 - __sampler_spec__: A string that needs to be set to `'trajectory'` to select a trajectory sampler collection.
 - __ObsPlatforms__: list of names (two consecutive names separated by a comma) of the different observation trajectories we want to produce outputs along.
-- __obs_file_begin__: date/time (in the format `YYYY-MM-DDThh:mm:ss`) for the beginning of the observation file. If not provided, the code will use the current date/time.
-- __obs_file_interval__: required parameter (in the format: `yymmdd hhmmss`) providing ...
+- __obs_file_begin__: date/time (in the format `YYYY-MM-DDThh:mm:ss`) for the beginning of the observation file. If not provided, the code will use the current date/time and will verify that a trajectory file exists on that specific date/time.
+- __obs_file_interval__: required parameter (in the format: `yymmdd hhmmss`) providing the date/time interval between two consecutive observation files.
 - __obs_file_end__: date/time (in the format `YYYY-MM-DDThh:mm:ss`) for the end of the observation file. If not provided, the code will use the current date/time plus 14 days.
-- __Epoch__: integer (in the format: `hhmmss`) determining the epoch value.
+- __Epoch__: integer determining the output frequency in hours/minutes/seconds (in the format: `hhmmss`) .
 - __regrid_method__: A string specifying the regridding method (for instance `'BILINEAR'`, `'CONSERVATIVE'`) to be used to interpolate the model fields at the different stations.
 
 It is not at the level of the trajectory collection that the fields to write out is listed. 
