@@ -131,7 +131,9 @@ To exercise the trajectory sampler, the user need to
 provide in the `HISTORY.rc` file at least the following information:
 
 - A list of names of the trajectories to be considered for outputs.
-- The date/time range to produce outputs along trajectories. The experiment needs to start within that range.
+- The date/time range to produce outputs along trajectories. 
+    - The experiment needs to start within that range.
+    - The outputs along a trajectory will only be written out within the range.
 - The frequency of the outputs.
 - For each trajectory:
     - A the full path to the netCDF file template. The file contains a list of specific geolocated points.
