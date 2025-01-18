@@ -1,48 +1,23 @@
 
 # $\textcolor{red}{\textbf{Introduction}}$
 
-An observing system simulation experiment (OSSE) is a modeling experiment 
-used to evaluate the value of a new observing system when actual 
-observational data are not available. 
-An OSSE system includes a nature run (Atlas, 1997), 
-a data assimilation system (Atlas et. al, 2015), 
-and software to simulate “observations” from the nature run 
-and to add realistic observation errors. 
-OSSEs are designed to assess the impact of instruments that do not yet exist
-on numerical weather prediction (NWP) (Boukabara et. al, 2016) 
-and analysis; to make design decisions for a new observing system or network; 
-and to investigate the behavior of data assimilation systems and 
-thereby optimally tune these systems in an environment where 
-the “truth” and hence the system’s behavior is known.
+The `history sampler` is a tool to sample (or regrid) the simulated GEOS fields to time-dependent locations.
+The sampler runs on-the-fly with GEOS, generating highly accurate results. 
+When GEOS runs with heartbeat `dt`, the observation locations belonging to this time interval will get the field values from the model, thanks to the fast ESMF regrid tools. This is like the HofX calculation (GEOVALS) at real time.
 
-Any OSSE activity starts with a realistic representation of nature, 
-typically by means of a high-resolution simulation by a comprehensive 
-Earth system model without assimilation, the so-called Nature Run (NR). 
-These models are run for a period long enough to capture the 
-relevant natural variability such as the seasonal cycle, and to spin up to a well equilibrated state.
-Any OSSE needs to have a procedure to extract synthetic observations 
-that mimic the distribution of real observations, 
-and the impacts of synthetic data should be equivalent 
-to the corresponding impacts of real observations.
-The process of simulating the observations amount to sampling the NR at the appropriate times and locations.
+Examples of the time-varying grids include, for example, aircraft trajectory,
+satellite observation locations typicalled used by NWP (e.g., SONDES, AMSUA_METOP-B, IASI_METOP-B, CRIS-FSR_N20, GPS, etc.),
+and satellite SWATH.
 
-NWP models used in OSSEs generate outputs across a grid system, essentially providing
-forecast information at specific points in space and time.
-If we want to obtain data at locations of interest (as seen by instruments), 
-we can use offline techniques such as the _Model Output Statistics (MOS)_ to statistically interpolate the model data to those locations.
-It is more attractive for models to have the capability to produce fields at any location
-and any frequency at runtime, instead of doing it offline.
+The `history sampler` provides five sampling options:
+* Station Sampler (time independent, for Aeronet and NOAA GHCND)
+* Trajectory Sampler (time dependent, for JEDI IODA files, CAMP2Ex, FIREX-AQ, etc.)
+* Swath Sampler (time dependent, for satellite SWATH, e.g., ATMS)
+* Geostationary Sampler (time independent, for ABI from GOES-R series)
+* Mask Sampler (time independent, for GOES-R series)
 
-In recent years, ESMF has incorporated robust parallel and scalable functionality for interpolation and regridding. 
-This has allowed the GEOS model to be able to perform these tasks (interpolation and regridding) on the fly during the model integration.
-Initially, the GEOS model implemented the ability to read input data files and produce output files of different grid types and resolutions (horizontal and vertical).
-This work was expended with `Sampler`, a tool to generate data files at the user's prescribed locations (fixed or dynamic).
-`Sampler` is a HISTORY subcomponent that maps gridded model geophysical
-variables onto observation locations, be it fixed ground stations, aircraft trajectories or satellite swath.
+In this document, we describe the syntax in MAPL HISTORY.rc to activate `history sampler` when running the GEOS model.
 
-With `Sampler`, we have the ability to configure the entire HISTORY pipeline to directly generate for any GEOS desired quantity at any static or time dependent location (or group of locations) of interest (stations, moving object trajectory, satellite swath, etc.). 
-
-In this document, we describe the different options for `Sampler` and explain how to use each of them while running the GEOS model.
 
 # $\textcolor{red}{\textbf{Types of samplers}}$
 
