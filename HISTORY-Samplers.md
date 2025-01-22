@@ -1,23 +1,48 @@
 
 # $\textcolor{red}{\textbf{Introduction}}$
 
-The `history sampler` is a tool to sample (or regrid) the simulated GEOS fields to time-dependent locations.
-The sampler runs on-the-fly with GEOS, generating highly accurate results. 
-When GEOS runs with heartbeat `dt`, the observation locations belonging to this time interval will get the field values from the model, thanks to the fast ESMF regrid tools. This is like the HofX calculation (GEOVALS) at real time.
+An observing system simulation experiment (OSSE) is a modeling experiment 
+used to evaluate the value of a new observing system when actual 
+observational data are not available. 
+An OSSE system includes a nature run (Atlas, 1997), 
+a data assimilation system (Atlas et. al, 2015), 
+and software to simulate “observations” from the nature run 
+and to add realistic observation errors. 
+OSSEs are designed to assess the impact of instruments that do not yet exist
+on numerical weather prediction (NWP) (Boukabara et. al, 2016) 
+and analysis; to make design decisions for a new observing system or network; 
+and to investigate the behavior of data assimilation systems and 
+thereby optimally tune these systems in an environment where 
+the “truth” and hence the system’s behavior is known.
 
-Examples of the time-varying grids include, for example, aircraft trajectory,
-satellite observation locations typicalled used by NWP (e.g., SONDES, AMSUA_METOP-B, IASI_METOP-B, CRIS-FSR_N20, GPS, etc.),
-and satellite SWATH.
+Any OSSE activity starts with a realistic representation of nature, 
+typically by means of a high-resolution simulation by a comprehensive 
+Earth system model without assimilation, the so-called Nature Run (NR). 
+These models are run for a period long enough to capture the 
+relevant natural variability such as the seasonal cycle, and to spin up to a well equilibrated state.
+Any OSSE needs to have a procedure to extract synthetic observations 
+that mimic the distribution of real observations, 
+and the impacts of synthetic data should be equivalent 
+to the corresponding impacts of real observations.
+The process of simulating the observations amount to sampling the NR at the appropriate times and locations.
 
-The `history sampler` provides five sampling options:
-* Station Sampler (time independent, for Aeronet and NOAA GHCND)
-* Trajectory Sampler (time dependent, for JEDI IODA files, CAMP2Ex, FIREX-AQ, etc.)
-* Swath Sampler (time dependent, for satellite SWATH, e.g., ATMS)
-* Geostationary Sampler (time independent, for ABI from GOES-R series)
-* Mask Sampler (time independent, for GOES-R series)
+NWP models used in OSSEs generate outputs across a grid system, essentially providing
+forecast information at specific points in space and time.
+If we want to obtain data at locations of interest (as seen by instruments), 
+we can use offline techniques such as the _Model Output Statistics (MOS)_ to statistically interpolate the model data to those locations.
+It is more attractive for models to have the capability to produce fields at any location
+and any frequency at runtime, instead of doing it offline.
 
-In this document, we describe the syntax in MAPL HISTORY.rc to activate `history sampler` when running the GEOS model.
+In recent years, ESMF has incorporated robust parallel and scalable functionality for interpolation and regridding. 
+This has allowed the GEOS model to be able to perform these tasks (interpolation and regridding) on the fly during the model integration.
+Initially, the GEOS model implemented the ability to read input data files and produce output files of different grid types and resolutions (horizontal and vertical).
+This work was expended with `Sampler`, a tool to generate data files at the user's prescribed locations (fixed or dynamic).
+`Sampler` is a HISTORY subcomponent that maps gridded model geophysical
+variables onto observation locations, be it fixed ground stations, aircraft trajectories or satellite swath.
 
+With `Sampler`, we have the ability to configure the entire HISTORY pipeline to directly generate for any GEOS desired quantity at any static or time dependent location (or group of locations) of interest (stations, moving object trajectory, satellite swath, etc.). 
+
+In this document, we describe the different options for `Sampler` and explain how to use each of them while running the GEOS model.
 
 # $\textcolor{red}{\textbf{Types of samplers}}$
 
@@ -143,9 +168,9 @@ parameters in the `HISTORY.rc` file in the appropriate collection:
 - __regrid_method__: A string specifying the regridding method (for instance `'BILINEAR'`, `'CONSERVATIVE'`) to be used to interpolate the model fields at the different stations.
 
 It is not at the level of the trajectory collection that the fields to write out is listed. 
-For each trajectory listed in the `ObsPlatforms` parameter, we need to provide 
-additional settings to define at least the observation trajectory file template 
-and the list of fields to produce along the defined trajectory.
+For each trajectory set in the `ObsPlatforms` parameter, we need to provide 
+additional variables to define at least the observation trajectory file template 
+(__file_name_template__) and the list of fields (__geovals_fields__) to produce along the defined trajectory.
 Assume that `obs_traj` is one value included in `ObsPlatforms`, 
 here is a template setting for the corresponding trajectory:
 
@@ -170,6 +195,9 @@ PLATFORM.obs_traj::
   ::
 ::
 ```
+
+> [!NOTE] 
+> Each observation file (derived from __file_name_template__) needs to have a list locations where each is identified in terms of a latitude, a longitude and a timestamp (date/time). The code will use the information to perform interpolations.
 
 Here is a sample `HISTORY.rc` file:
 
@@ -227,26 +255,48 @@ PLATFORM.atms_npp::                                                             
 :: 
 ```
 
+### $\textcolor{green}{\textbf{How trajectory sampler outputs are produced}}$
 
+It is important to understand how the model produces the trajectory sampler outputs. 
+There are four `HISTORY.rc` trajectory sampler parameters that we need to focus on:
+
+- __obs_file_begin__: Beginning date (`YYYY-MM-DDThh:mm:ss`) of the availability of the observation files. At this particular date, there should be one.
+- __obs_file_end__: End date (`YYYY-MM-DDThh:mm:ss`) of the availability of the observation files. At this particular date, there should be one.
+- __obs_file_interval__: date/time interval (`yymmdd hhmmss`) between two consecutive observation files. This setting indicates what the code should expect. If an observation file does not exist at the expected date, the code has a mechanism to use the nearest file.
+- __Epoch__: The model output frequency.
+
+The code takes __obs_file_begin__, __obs_file_end__, __obs_file_interval__ 
+and the observation file template (__file_name_template__) to identify all 
+the available observation files. 
+The code will select all the files that fall with an __Epoch__, pull out
+all the locations (latitude/longitude/timestamp) from the files, 
+perform data interpolation on all those locations and write the results in a file.
+The file written out will have the locations with an order based on time.
+There is an index variable that allows users to match points (latitude/longitude)
+to times.
 
 ## $\textcolor{blue}{\textbf{Swath sampler}}$ 
 
-Are used to produce geophysical at time-dependent geospatial coordinates
-corresponding to the two-dimensional swath of an orbiting instrument. Swaths are
-typically represented by logically rectangular curvilinear grids that may have higher
-or lower resolution than the NR. When the swath has lower resolution than the NR,
-conservative regridding will be performed. However, in cases when the observing system
-has a much higher resolution than the NR, it maybe more advantageous to use masked
-samplers and perform any necessary interpolation offline. 
+The swath sampler is used to produce geophysical at time-dependent geospatial 
+coordinates corresponding to the two-dimensional swath of an orbiting instrument. 
+Swaths are typically represented by logically rectangular curvilinear grids 
+that may have higher or lower resolution than the NR. 
+When the swath has lower resolution than the NR, conservative regridding 
+will be performed. 
+However, in cases when the observing system has a much higher resolution 
+than the NR, it maybe more advantageous to use masked samplers and perform 
+any necessary interpolation offline. 
 
 ## $\textcolor{blue}{\textbf{Masked sampler}}$
 
-Are used when the observing system has a much higher resolution than
-the NR. In this case, gridded geophysical variables are masked in such a way that values
+A mask sampler is used when the observing system has a much higher resolution 
+than the NR. 
+In this case, gridded geophysical variables are masked in such a way that values
 are preserved at those grid-points that have been visited by the satellite, 
-with possibly the addition of a “halo” for aiding off-line interpolation, with all other grid-points receiving
-a constant undefined value. These gridded fields can be efficiently output using internal
-compression algorithms available with most modern formats (e.g., NetCDF-4, HDF-5),
+with possibly the addition of a “halo” for aiding off-line interpolation, 
+with all other grid-points receiving a constant undefined value. 
+These gridded fields can be efficiently output using internal compression 
+algorithms available with most modern formats (e.g., NetCDF-4, HDF-5),
 or alternatively using a sparse storage scheme.
 
 # $\textcolor{red}{\textbf{References}}$
