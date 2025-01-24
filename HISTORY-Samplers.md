@@ -287,6 +287,80 @@ However, in cases when the observing system has a much higher resolution
 than the NR, it maybe more advantageous to use masked samplers and perform 
 any necessary interpolation offline. 
 
+
+
+
+
+### $\textcolor{green}{\textbf{Swath sampler: settings in HISTORY.rc}}$
+
+There are two groups of parameters in the HISTORY.rc file that need to
+be properly set to exercise the swath sampler.
+The first group is within the `GRID_LABELS` definition of the swath and the second group is  for the swath HISTORY collection.
+
+__`GRID_LABELS` definition__
+
+- __GRID_TYPE__: The grid type set here to `Swath`.
+- __GRID_FILE__: A file template providing the full path to the location of the observation swath file.
+- __index_name_lon__: Name of the longitude dimension in the observation file.
+- __index_name_lat__: Name of the latitude dimension in the observation file.
+- __var_name_lon__: Name of the longitude array in the observation file.
+- __var_name_lat__: Name of the latitude array in the observation file.
+- __tunit__: time unit in the format `seconds since YYYY-MM-DD hh:mm:ss`.
+- __obs_file_begin__: Beginning date (`YYYY-MM-DDThh:mm:ss`) of the availability of the observation files. At this particular date, there should be one.
+- __obs_file_end__: End date (`YYYY-MM-DDThh:mm:ss`) of the availability of the observation files. At this particular date, there should be one.
+- __obs_file_interval__: date/time interval (`yymmdd hhmmss`) between two consecutive observation files. This setting indicates what the code should expect. If an observation file does not exist at the expected date, the code has a mechanism to use the nearest file.
+- __Epoch__: The model output frequency.
+
+__Swath collection__
+
+The settings are the same as in any standard HISTORY.rc collection.
+Two particular parameters are required and needs our attention:
+
+- __observation_spec__: A string that needs to be set to `'Swath'` to select a swath sampler collection.
+- __frequency__: the frequency of the swath output file in the format `hhmmss`. It should be exactly equal to `Epoch` in the swath grid definition, otherwise the code will crash.
+
+Here is an example of swath sampler `HISTORY.rc` file:
+
+```
+  COLLECTIONS:
+  SNDR_ATMS
+  ::
+  
+  GRID_LABELS: 
+  SwathGrid_ATMS
+::
+  
+  
+  SwathGrid_ATMS.GRID_TYPE: Swath
+  SwathGrid_ATMS.GRID_FILE: /discover/nobackup/projects/gmao/aist-nr/data/SNDR.J1.ATMS.L1B.v02/Y%y4/%D3/SNDR.J1.ATMS.%y4%m2%d2T%h2%n2*.nc
+#  SwathGrid_ATMS.NX:  1
+#  SwathGrid_ATMS.NY:  6
+  SwathGrid_ATMS.LM:  2  
+  SwathGrid_ATMS.index_name_lon:  xtrack
+  SwathGrid_ATMS.index_name_lat:  atrack
+  SwathGrid_ATMS.var_name_lon:    lon
+  SwathGrid_ATMS.var_name_lat:    lat
+  SwathGrid_ATMS.var_name_time:   obs_time_tai93
+  SwathGrid_ATMS.tunit:          'seconds since 1993-01-01 00:00:00'
+  SwathGrid_ATMS.obs_file_begin: '2019-08-01T00:00:00'
+  SwathGrid_ATMS.obs_file_end:   '2019-11-01T23:00:00'
+  SwathGrid_ATMS.obs_file_interval:   '000000 000600'     # yymmdd  hhmmss
+  SwathGrid_ATMS.Epoch:           010000                  # hhmmss 
+
+  SNDR_ATMS.observation_spec:  'Swath'
+  SNDR_ATMS.template:    '%y4%m2%d2_%h2%n2.nc4',
+  SNDR_ATMS.format:      'CFIO',
+  SNDR_ATMS.frequency:   010000
+  SNDR_ATMS.grid_label:   SwathGrid_ATMS,
+  SNDR_ATMS.regrid_method: 'BILINEAR' ,
+  SNDR_ATMS.fields:     'PHIS'       , 'AGCM'       , 'phis'       ,
+                  'TROPT'      , 'AGCM'       ,    
+                  'TS'         , 'SURFACE'    , 'ts'         , 
+                  'TSOIL1'     , 'SURFACE'    ,   
+                  'PS'         , 'DYN'        , 'ps'         ,    
+                  'Q'          , 'MOIST'      , 'sphu'       ,
+::
+```
 ## $\textcolor{blue}{\textbf{Masked sampler}}$
 
 A mask sampler is used when the observing system has a much higher resolution 
@@ -298,6 +372,7 @@ with all other grid-points receiving a constant undefined value.
 These gridded fields can be efficiently output using internal compression 
 algorithms available with most modern formats (e.g., NetCDF-4, HDF-5),
 or alternatively using a sparse storage scheme.
+
 
 # $\textcolor{red}{\textbf{References}}$
 
