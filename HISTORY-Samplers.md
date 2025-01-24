@@ -305,7 +305,7 @@ __`GRID_LABELS` definition__
 - __obs_file_begin__: Beginning date (`YYYY-MM-DDThh:mm:ss`) of the availability of the observation files. At this particular date, there should be one.
 - __obs_file_end__: End date (`YYYY-MM-DDThh:mm:ss`) of the availability of the observation files. At this particular date, there should be one.
 - __obs_file_interval__: date/time interval (`yymmdd hhmmss`) between two consecutive observation files. This setting indicates what the code should expect. If an observation file does not exist at the expected date, the code has a mechanism to use the nearest file.
-- __Epoch__: The model output frequency.
+- __Epoch__: The model output frequency in the format `hhmmss`. If not provided or set to `000000`, the code will crash.
 
 __Swath collection__
 
