@@ -28,7 +28,7 @@ Note options have been added as the program has grown beyond the initial command
 * -lon_range from **v2.9.0** if the output grid is lat-lon specify make grid region on the lat direction by specifying a min and max latitude in degrees separated by a space, i.e. `-lat_range 45 65`
 * -deflate from **v2.3.2** apply compression to the output file values can be 1 to 9 corresponding to the netcdf deflation level. Default is not compression.
 * -shave from **v2.3.2** bit shave the output by specifying the number of bits in the mantissa to retain (a floating point single precision number has 23 bits). Default no bit shaving
-* -file_weights from **v2.47.0** if this option is present, when it generates the regridding weights, it will either look for a file of the right name with weights or if said file already exists will use. This provides huge speedup if the weights are already. See other nodes section for more info.
+* -file_weights from **v2.47.0** if this option is present, when it generates the regridding weights, it will either look for a file of the right name with weights or if said file already exists will use. This provides huge speedup if the weights are already. See other notes section for more info.
 
 # Grid Names
 The grid name used in ogrid follows the following conventions:
