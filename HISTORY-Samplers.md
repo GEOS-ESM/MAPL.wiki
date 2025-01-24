@@ -287,10 +287,6 @@ However, in cases when the observing system has a much higher resolution
 than the NR, it maybe more advantageous to use masked samplers and perform 
 any necessary interpolation offline. 
 
-
-
-
-
 ### $\textcolor{green}{\textbf{Swath sampler: settings in HISTORY.rc}}$
 
 There are two groups of parameters in the HISTORY.rc file that need to
@@ -361,6 +357,31 @@ Here is an example of swath sampler `HISTORY.rc` file:
                   'Q'          , 'MOIST'      , 'sphu'       ,
 ::
 ```
+
+### $\textcolor{green}{\textbf{Swath sampler: understanding the value of `Epoch`}}$
+
+The parameter `Epoch` is set (with the format `hhmmss`) in the observation 
+grid definition section of the HISTORY.rc file.
+It determines the output frequency of the swath collection and needs to be
+equal to the `frequency` parameter in the swath collection definition.
+The value of `Epoch` influences the experiments in many ways.
+
+First, the swath collection can only be produced if the starting and end times of
+an experiment fall between `obs_file_begin` minus `Epoch` and `obs_file_end`.
+If this condition is not met, the code will crash at some point because one
+observation file will be available to write out data in the swath file.
+
+Secondly, the value of `Epoch` determines how many observations files will be used
+to gather locations (longitude and longitude pairs) that will all be included
+in the swath output file.
+The larger is `Epoch` the more locations are employed and the code will need more
+time and memory to produce the swath file.
+__It is therefore important to select the appropriate value of `Epoch` that will
+not slow down the experiments.__
+
+> [!WARNING] 
+> The value of `Epoch` should be the same as that of `frequency`. The larger is `Epoch` the longer it will take to create the swath output file.
+
 ## $\textcolor{blue}{\textbf{Masked sampler}}$
 
 A mask sampler is used when the observing system has a much higher resolution 
