@@ -356,7 +356,7 @@ Here is an example of swath sampler `HISTORY.rc` file:
 ::
 ```
 
-### $\textcolor{green}{\textbf{Swath sampler: understanding the value of `Epoch`}}$
+### $\textcolor{green}{\textbf{Swath sampler: understanding the value of Epoch}}$
 
 The parameter `Epoch` is set (with the format `hhmmss`) in the observation 
 grid definition section of the HISTORY.rc file.
