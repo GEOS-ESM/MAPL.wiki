@@ -383,7 +383,7 @@ The value of `Epoch` influences the experiments in many ways.
 First, the swath collection can only be produced if the starting and end times of
 an experiment fall between `obs_file_begin` minus `Epoch` and `obs_file_end`.
 If this condition is not met, the code will crash at some point because one
-observation file will be available to write out data in the swath file.
+observation file will be unavailable to write out data in the swath file.
 
 Secondly, the value of `Epoch` determines how many observations files will be used
 to gather locations (longitude and longitude pairs) that will all be included
