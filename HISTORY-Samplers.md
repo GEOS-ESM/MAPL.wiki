@@ -255,6 +255,22 @@ PLATFORM.atms_npp::                                                             
 :: 
 ```
 
+### $\textcolor{green}{\textbf{Trajectory sampler: understanding the value of \textbf{Epoch}}}$
+
+The parameter `Epoch` is set (with the format `hhmmss`) in the collection 
+definition section of the HISTORY.rc file.
+It determines the output frequency of the trajectory collection.
+The value of `Epoch` influences the experiments in many ways:
+
+- The trajectory collection can only be produced if the starting time of
+an experiment is greater than `obs_file_begin` minus `Epoch`.
+If this condition is not met, the code will crash because no
+observation file will be available to write out data in the trajectory file.
+- The value of `Epoch` is used by the code to identify the number of observations files available between two consecutive trajectory output time periods. The code reads the files to collect all the locations (lat/lon) and times, and writes in the trajectory collection, fields at those locations/times.
+
+> [!NOTE] 
+> The experiment is not required to end before `obs_file_end`. As soon as no observation file is available, the code will stop producing trajectory files.
+
 ### $\textcolor{green}{\textbf{How trajectory sampler outputs are produced}}$
 
 It is important to understand how the model produces the trajectory sampler outputs. 
