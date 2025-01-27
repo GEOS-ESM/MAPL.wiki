@@ -329,8 +329,6 @@ Here is an example of swath sampler `HISTORY.rc` file:
   
   SwathGrid_ATMS.GRID_TYPE: Swath
   SwathGrid_ATMS.GRID_FILE: /discover/nobackup/projects/gmao/aist-nr/data/SNDR.J1.ATMS.L1B.v02/Y%y4/%D3/SNDR.J1.ATMS.%y4%m2%d2T%h2%n2*.nc
-#  SwathGrid_ATMS.NX:  1
-#  SwathGrid_ATMS.NY:  6
   SwathGrid_ATMS.LM:  2  
   SwathGrid_ATMS.index_name_lon:  xtrack
   SwathGrid_ATMS.index_name_lat:  atrack
