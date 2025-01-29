@@ -1,4 +1,4 @@
-* Introduction:
+# Introduction:
 
-* Getting Before/After Restarts
+# Getting Before/After Restarts
 
