@@ -54,7 +54,7 @@ spack concretize -f
 #### Add mirror for buildcache
 
 ```
-spack mirror add --oci-username mathomp4 --oci-password-variable MAPL_BUILDCACHE_TOKEN --unsigned mapl-buildcache oci://ghcr.io/mathomp4/mapl-buildcache
+spack mirror add --oci-username mathomp4 --oci-password-variable $MAPL_BUILDCACHE_TOKEN --unsigned mapl-buildcache oci://ghcr.io/mathomp4/mapl-buildcache
 ```
 
 ### Pushing the Buildcache
