@@ -69,3 +69,12 @@ GWD_EXPORT_CHECKPOINT_FILE: gwd_export_checkpoint
 BERES_FILE_NAME: newmfspectra40_dc25.nc
 ```
 Note that you the NX/NY is the per-face layout so you need to run on 6 processors in this example. Also to run, you need to copy the `GWD_import_before_runPhase1` to `gwd_import_rst`, same for internal and export.
+
+Finally in the GWD component there is a line you will have to change to run in the standalone:
+```     ! Get grid name to determine IMSIZE
+      ! original code
+      call MAPL_GetResource(MAPL,GRIDNAME,'AGCM.GRIDNAME:', _RC)
+      ! need to change to this
+      call MAPL_GetResource(MAPL,GRIDNAME,'GRIDNAME:', _RC)
+```
+If all worked you will end up with new before/after files that should match the ones generated from the model.
