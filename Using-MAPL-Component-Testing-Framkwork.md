@@ -35,4 +35,37 @@ subroutine SetServices(gc, rc)
    call mySetServices(gc, rc=rc)
 end subroutine
 ```
-Essentially you need to add an extra SetServices that uses the SetServices of the module in the pattern shown above.
+Essentially you need to add an extra `SetServices` that uses the `SetServices` of the module in the pattern shown above.
+
+Now to run `Comp_Testing_Driver.x` you will need to create an input .rc file that is passed in as the argument to the code. Here is an example for GWD:
+```
+  GRID_TYPE: Cubed-Sphere
+  GRIDNAME: PE12x72-CF
+  LM: 72
+  IM_WORLD: 12
+  JM_WORLD: 72
+
+RUN_DT: 450
+COMPONENT_TO_RECORD: GWD
+RESTART_FILE: gwd_import_rst
+LIBRARY_FILE: /discover/swdev/bmauer/models/v11.6.2/GEOSgcm/install-debug/lib/libGEOSgwd_GridComp.so
+PHASE: 1
+SUBSET: .false.
+NX: 1
+NY: 1
+
+TEST_FRAMEWORK_DRIVER: .true.
+TEST_FRAMEWORK: .true.
+
+RESTORE_EXPORT_STATE: .true.
+EXPORT_RESTART_FILE: gwd_export_rst
+
+GWD_IMPORT_RESTART_FILE: gwd_import_rst
+GWD_INTERNAL_RESTART_FILE: gwd_internal_rst
+
+GWD_IMPORT_CHECKPOINT_FILE: gwd_import_checkpoint
+GWD_INTERNAL_CHECKPOINT_FILE: gwd_internal_checkpoint
+GWD_EXPORT_CHECKPOINT_FILE: gwd_export_checkpoint
+BERES_FILE_NAME: newmfspectra40_dc25.nc
+```
+Note that you the NX/NY is the per-face layout so you need to run on 6 processors in this example. Also to run, you need to copy the `GWD_import_before_runPhase1` to `gwd_import_rst`, same for internal and export.
