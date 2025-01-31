@@ -1,4 +1,5 @@
-# Introduction:
+# Introduction
+A former intern created a testing framework that can capture the state of a component before/after it runs and then a standalone driver to run that component. It was really only useable for GWD and GOCART due to various issues but I have confirmed it still works at least for GWD.
 
 # Getting Before/After Restarts
 Add the following flags to the `AGCM.rc` that says capture the before and after state of a component at this time.
