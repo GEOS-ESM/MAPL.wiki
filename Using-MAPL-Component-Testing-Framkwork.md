@@ -18,4 +18,7 @@ GWD_export_after_runPhase1
 GWD_internal_after_runPhase1
 ```
 # Running the Component Standalone with Driver
-We have an executable in MAPL, `Comp_Testing_Driver.x` that is meant to run a single component for a single step. You can use the checkpoints from the previous step, and get the before/after from the driver.
+We have an executable in MAPL, `Comp_Testing_Driver.x` that is meant to run a single component for a single step. You can use the checkpoints from the previous step, and get the before/after from the driver. One prerequisite is that the component must be a shared object library. To turn a component into a shared object library append the `esma_add_library` line in the `CMakeLists.txt` file like with the `TYPE SHARED` if not there. Here is an example for GWD:
+```
+esma_add_library (${this} SRCS ${srcs} DEPENDENCIES GEOS_Shared MAPL ESMF::ESMF NetCDF::NetCDF_Fortran TYPE SHARED)
+```
