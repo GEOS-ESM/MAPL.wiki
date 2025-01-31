@@ -18,3 +18,4 @@ GWD_export_after_runPhase1
 GWD_internal_after_runPhase1
 ```
 # Running the Component Standalone with Driver
+We have an executable in MAPL, `Comp_Testing_Driver.x` that is meant to run a single component for a single step. You can use the checkpoints from the previous step, and get the before/after from the driver.
