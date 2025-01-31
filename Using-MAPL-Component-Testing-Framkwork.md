@@ -22,3 +22,17 @@ We have an executable in MAPL, `Comp_Testing_Driver.x` that is meant to run a si
 ```
 esma_add_library (${this} SRCS ${srcs} DEPENDENCIES GEOS_Shared MAPL ESMF::ESMF NetCDF::NetCDF_Fortran TYPE SHARED)
 ```
+
+Then in the file containing the component module add this OUTSIDE the module. Here is an example for GWD, I've included the last line of the module for clarity:
+```
+end module GEOS_GwdGridCompMod
+
+subroutine SetServices(gc, rc)
+   use ESMF
+   use GEOS_GwdGridCompMod, only : mySetservices=>SetServices
+   type(ESMF_GridComp) :: gc
+   integer, intent(out) :: rc
+   call mySetServices(gc, rc=rc)
+end subroutine
+```
+Essentially you need to add an extra SetServices that uses the SetServices of the module in the pattern shown above.
