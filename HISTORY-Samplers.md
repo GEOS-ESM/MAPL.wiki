@@ -131,20 +131,23 @@ The trajectory sampler is used to produce any geophysical variables at time-depe
 (corresponding to tracks of aircraft, balloons, ships or nadir-viewing spaceborne assets). 
 The goal is to provide a snapshot of atmospheric conditions as an object would experience them while moving through that path.
 
-To exercise the trajectory sampler, the user need to
-provide in the `HISTORY.rc` file at least the following information:
+To exercise the trajectory sampler, users must provide in 
+the `HISTORY.rc` file at least the following information:
 
 - A list of names of the trajectories to be considered for outputs.
-- The date/time range to produce outputs along trajectories.
+- The date/time range to produce outputs along trajectories. This applies to all trajectories.
     - The range is specified through two parameters (beginning and end) in the format `YYYY-MM-DDThh:mm:ss`. 
     - The experiment needs to start within that range, otherwise the code will abort.
-    - The outputs along a trajectory will only be written out within the range through the simulation may proceed.
+    - The outputs along a trajectory will only be written out within the range though the simulation may proceed.
 - The frequency of the outputs.
 - For each trajectory:
     - A the full path to a netCDF file template. 
        - The code will use the template to point to the actual netCDF file.
        - The netCDF file contains a list of specific geolocated points that the code will use for the trajectory sampler.
-    - The list of fields to produce along the trajectory. The list is unique to the trajectory.
+    - The list of fields to produce along each provided trajectory. The list is unique to each trajectory.
+
+
+We will now describe how the information are set in the HISTORY.rc file.
 
 <!--
 This component can either be configured with an explicit list of
@@ -156,7 +159,7 @@ see Vallado et al., 2006) used online for generating a sequence of geospatial lo
 ### $\textcolor{green}{\textbf{Trajectory sampler: settings in HISTORY.rc}}$
 
 To be able to use the trajectory sampler, it is important to set the following
-parameters in the `HISTORY.rc` file in the appropriate collection:
+parameters in the `HISTORY.rc` file in any trajectory collection:
 
 - __sampler_spec__: A string that needs to be set to `'trajectory'` to select a trajectory sampler collection.
 - __ObsPlatforms__: list of names (two consecutive names separated by a comma) of the different observation trajectories we want to produce outputs along.
@@ -216,8 +219,6 @@ Here is a sample `HISTORY.rc` file:
   jedi.Epoch:                060000          
   jedi.regrid_method:        'BILINEAR' ,
 ::  
-
-#______ Format below does not obey the normal HISTORY.rc settings ____
 
 DEFINE_OBS_PLATFORM::                                        
 
