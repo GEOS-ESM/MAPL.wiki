@@ -127,9 +127,8 @@ _ __station_skip_line__: An integer specifying the numbers of lines to skip on t
 
 ## $\textcolor{blue}{\textbf{Trajectory sampler}}$
 
-The trajectory sampler is used to produce any geophysical variables at time-dependent geospatial specific points along a defined path or trajectory through the atmosphere
-(corresponding to tracks of aircraft, balloons, ships or nadir-viewing
-spaceborne assets). 
+The trajectory sampler is used to produce any geophysical variables at time-dependent geospatial specific points along a defined latitude-longitude path or trajectory 
+(corresponding to tracks of aircraft, balloons, ships or nadir-viewing spaceborne assets). 
 The goal is to provide a snapshot of atmospheric conditions as an object would experience them while moving through that path.
 
 To exercise the trajectory sampler, the user need to
@@ -167,8 +166,9 @@ parameters in the `HISTORY.rc` file in the appropriate collection:
 - __Epoch__: integer determining the output frequency in hours/minutes/seconds (in the format: `hhmmss`) .
 - __regrid_method__: A string specifying the regridding method (for instance `'BILINEAR'`, `'CONSERVATIVE'`) to be used to interpolate the model fields at the different stations.
 
-It is not at the level of the trajectory collection that the fields to write out is listed. 
-For each trajectory set in the `ObsPlatforms` parameter, we need to provide 
+The list of fields to be written out is not included in the
+the trajectory collection definition as it is customary in the HISTORY.rc file.
+For each trajectory set in the `ObsPlatforms` parameter, users must provide 
 additional variables to define at least the observation trajectory file template 
 (__file_name_template__) and the list of fields (__geovals_fields__) to produce along the defined trajectory.
 Assume that `obs_traj` is one value included in `ObsPlatforms`, 
