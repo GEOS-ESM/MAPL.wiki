@@ -468,7 +468,8 @@ __Sample HISTORY.rc file__
 ::
 ```
 
-
+> [!NOTE] 
+> There is no restriction on the start and end time of the experiment. The code will produce files for the masked collection during the entire duration of the experiment using the settings of `frequency` and `duration`. The code uses the masked locations of the `obs_files` file to select the grid-points where the field values will be written out as a two dimensional array (time, location).
 
 
 # $\textcolor{red}{\textbf{References}}$
