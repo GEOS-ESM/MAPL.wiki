@@ -73,7 +73,7 @@ The first line specifies the schema, and the second line specifies the gridded
 component to which the *spec file* refers. The schema version should be:
 `2.0.0`
 
-<detail>
+<details>
 
 <summary>Header Example</summary>
 
@@ -82,7 +82,7 @@ component to which the *spec file* refers. The schema version should be:
 
 where `<COMPONENT NAME>` is the name of the gridded component.
 
-</detail>
+</details>
 
 ### State Section
 Each section contains two or more consecutive nonblank lines followed by a line
@@ -100,7 +100,7 @@ column name row, but blank values are allowed. In the case that the remaining
 columns are blank for a row, the pipe symbols must be present to delimit the
 empty values.
 
-<detail>
+<details>
 
 <summary>State Section Example</summary>
 
@@ -118,9 +118,9 @@ empty values.
      DUEXTCOEFRH80 | m-1        | xyz  | C    | size(self%wavelengths_profile) | Dust Extinction Coefficient - Fixed RH=80%
      DUSCACOEF     | m-1        | xyz  | C    | size(self%wavelengths_profile) | Dust Scattering Coefficient
 
-</detail>
+</details>
 
-<detail>
+<details>
 
 <summary>Full Spec File Example</summary>
 
@@ -141,7 +141,7 @@ empty values.
      DUEXTCOEFRH80 | m-1        | xyz  | C    | size(self%wavelengths_profile) | Dust Extinction Coefficient - Fixed RH=80%
      DUSCACOEF     | m-1        | xyz  | C    | size(self%wavelengths_profile) | Dust Scattering Coefficient
 
-</detail>
+</details>
 
 #### Rows and Columns
 The first row specifies names of arguments in the `MAPL_Add<STATE>Spec`
@@ -208,7 +208,7 @@ The values in the `short_name` and `long_name` columns can be preceded by an
 the component name. In this way the same file can be shared by multiples
 instances of a component. 
 
-<detail>
+<details>
 
 <summary> Asterisk Example</summary>
 
@@ -243,6 +243,8 @@ the generated code would be:
 ...      
 
     call MAPL_GetPointer(EXPORT, dumass, 'DUMASS",rc=status)
+
+</details>
 
 #### Aliases
 By default, the **ACG** creates a pointer variable that is the same as the
