@@ -46,6 +46,9 @@ In this document, we describe the different options for `Sampler` and explain ho
 
 # $\textcolor{red}{\textbf{Types of samplers}}$
 
+We present how individual samplers can be exercised and the required settings
+in the HISTORY.rc file for each of them.
+
 ## $\textcolor{blue}{\textbf{Station sampler}}$
 Is used to produce geophysical variables at a set of time-independent
 geospatial coordinates corresponding to fixed ground stations 
@@ -399,7 +402,7 @@ not slow down the experiments.__
 
 ## $\textcolor{blue}{\textbf{Masked sampler}}$
 
-A mask sampler is used when the observing system has a much higher resolution 
+A masked sampler is used when the observing system has a much higher resolution 
 than the NR. 
 In this case, gridded geophysical variables are masked in such a way that values
 are preserved at those grid-points that have been visited by the satellite, 
@@ -408,6 +411,59 @@ with all other grid-points receiving a constant undefined value.
 These gridded fields can be efficiently output using internal compression 
 algorithms available with most modern formats (e.g., NetCDF-4, HDF-5),
 or alternatively using a sparse storage scheme.
+
+To exercise this sampler, 
+
+__Key variables for a masked sampler collection__
+
+- __sampler_spec__: A string that needs to be set to `'mask'` to select a masked sampler collection.
+- __obs_files__: Full path to the netCDF file containing the masked locations.
+- __obs_file_begin__: Beginning date (`YYYY-MM-DDThh:mm:ss`) of the availability of the observation files. At this particular date, there should be one.
+- __obs_file_end__: End date (`YYYY-MM-DDThh:mm:ss`) of the availability of the observation files. At this particular date, there should be one.
+- __obs_file_interval__: date/time interval (`yymmdd hhmmss`) between two consecutive observation files. This setting indicates what the code should expect. If an observation file does not exist at the expected date, the code has a mechanism to use the nearest file.
+- __index_name_x__: Name of the longitude dimension in the observation file (default is `x`.
+- __index_name_y__: Name of the latitude dimension in the observation file (default is `y`.
+- __var_name_x__: Name of the longitude array in the observation file (default is `x`).
+- __var_name_y__: Name of the latitude array in the observation file (default is `y`).
+- __var_name_proj__: Name of the variable providing map projection information.
+- __att_name_proj__: Attribute for the longitude origin in the map projection.
+- __thin_factor__: Integer value used to reduce regridding matrix size (default is `-1`).
+
+
+__Sample HISTORY.rc file__
+
+```
+  COLLECTIONS:
+   ABI_M6C01_Mask
+  ::  
+
+  ABI_M6C01_Mask.sampler_spec:        'mask'          
+  ABI_M6C01_Mask.obs_file_begin:      '2019-07-31T00:00:00'
+  ABI_M6C01_Mask.obs_file_end:        '2019-11-01T00:00:00'
+  ABI_M6C01_Mask.obs_file_interval:   '000000 001000'
+  ABI_M6C01_Mask.obs_files:           /discover/nobackup/projects/gmao/aist-nr/data/GOES-X/OR_ABI-L1b-RadF-M6C01_G16_s20192340840216_e20192340849524_c20192340849582.nc
+  ABI_M6C01_Mask.index_name_x:         x
+  ABI_M6C01_Mask.index_name_y:         y
+  ABI_M6C01_Mask.var_name_x:           x
+  ABI_M6C01_Mask.var_name_y:           y
+  ABI_M6C01_Mask.var_name_proj:        goes_imager_projection
+  ABI_M6C01_Mask.att_name_proj:        longitude_of_projection_origin
+  ABI_M6C01_Mask.thin_factor:          100
+  ABI_M6C01_Mask.template:             '%y4%m2%d2_%h2%n2.nc4',
+  ABI_M6C01_Mask.format:               'CFIO',
+  ABI_M6C01_Mask.frequency:            001000,
+  ABI_M6C01_Mask.duration:             001000,
+  ABI_M6C01_Mask.regrid_method:        'BILINEAR' ,
+  ABI_M6C01_Mask.fields:       'PHIS'       , 'AGCM'       , 'phis'       ,
+                  'TROPT'      , 'AGCM'       ,    
+                  'TS'         , 'SURFACE'    , 'ts'         , 
+                  'TSOIL1'     , 'SURFACE'    ,   
+                  'PS'         , 'DYN'        , 'ps'         ,    
+                  'Q'          , 'MOIST'      , 'sphu'       ,
+::
+```
+
+
 
 
 # $\textcolor{red}{\textbf{References}}$
