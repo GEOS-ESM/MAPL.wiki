@@ -412,7 +412,12 @@ These gridded fields can be efficiently output using internal compression
 algorithms available with most modern formats (e.g., NetCDF-4, HDF-5),
 or alternatively using a sparse storage scheme.
 
-To exercise this sampler, 
+To exercise this sampler, users must provide a netCDF observation
+file that has the locations that need to me masked.
+The task of the code is to identify the non-masked grid-points that
+correspond to the locations visited by a moving object.
+The produced files in this collection will contained surface values
+of the selected fields at the non-masked locations. 
 
 __Key variables for a masked sampler collection__
 
