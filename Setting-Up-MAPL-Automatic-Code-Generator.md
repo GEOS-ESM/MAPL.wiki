@@ -18,7 +18,7 @@ The file specs defines the component fields in the *spec file*, rather than in
 the source code. With a properly configured *spec file*, the user replaces the
 calls in the source code below:
 
-	 ! SetServices
+    ! SetServices
     call MAPL_AddImportSpec(GC,&
         SHORT_NAME='V',& 
         LONG_NAME='northward_wind',& 
@@ -254,21 +254,41 @@ in the section for the field, and set the value of `ALIAS` to your preferred
 name for the pointer variable. 
 
 # 2. Edit source code.
-Assuming you are converting source code for a gridded component that does not
-use the **ACG** to code that does use it, do the following:  
+## Converting Existing Source Code 
+If you are writing new source code, proceed to the next subsection. [link](#custom-add-include-lines)
+
+If you are converting existing source code for a gridded component
+does not use the **ACG**, do the following:  
 
 For each field in the specs file remove:  
 1. the `MAPL_Add...Spec` call in the `SetServices` subroutine  
 2. the corresponding pointer declaration the `Run` subroutine  
 3. the `MAPL_GetPointer` call in the subroutine  
 
-Then, add a line in the `SetServices` subroutine for each `ESMF_State` name in
+## Add `#include` Lines <a name="custom-add-include-lines"></a>
+### `SetServices`
+Add a line to the `SetServices` subroutine for each `ESMF_State` name in
 the *spec file* of this form:   
 
-    #include "<STATE INCLUDE.h>"
+    #include "<STATE INCLUDE>"
 
-where `<STATE INCLUDE.h>` is the name of the `include` file for the
+where `<STATE INCLUDE>` is the name of the `include` file for the
 `ESMF_State`.  
+
+### `Run`
+Add this line to the declaration section in the `Run` subroutine:
+
+    #include "<DECLARE INCLUDE>"
+
+where `<DECLARE INCLUDE` is the name of the `include` file for *all* the
+pointer variables.
+
+Add this to the statements in the `Run` subroutine:
+
+    #include "<GET INCLUDE>"
+
+where `<GET INCLUDE>` is the name of the `include` file for *all* the
+pointer variables.
 
 # 3. Edit `CMakeLists.txt` files.
 Modify the `CMakeLists.txt` files for the gridded component and for the
@@ -292,3 +312,7 @@ At the top level directory of the Repository, add the following line to
 `CMakeLists.txt`: 
 
     include(mapl_acg)
+
+# Source Code Generation
+The source code will be generated the next time you build the gridded 
+component.
