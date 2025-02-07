@@ -419,6 +419,10 @@ correspond to the locations visited by a moving object.
 The produced files in this collection will contained surface values
 of the selected fields at the non-masked locations. 
 
+
+> [!NOTE] 
+> The masked sampler applies only for geostationary satellites. Each masked sample collection will be based on the view of a specific satellite.
+
 __Key variables for a masked sampler collection__
 
 - __sampler_spec__: A string that needs to be set to `'mask'` to select a masked sampler collection.
