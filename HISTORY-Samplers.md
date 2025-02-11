@@ -104,7 +104,12 @@ However, specific parameters are required to be able to exercise the station sam
 - __station\_skip\_line__: An integer specifying the numbers of lines to skip on top the station file.
 - __regrid_method__: A string specifying the regridding method (for instance `'BILINEAR'`, `'CONSERVATIVE'`) to be used to interpolate the model fields at the different stations.
 
-```
+
+<details>
+
+<summary>Sample HISTORY.rc settings for a station sampler</summary>
+
+```text
   COLLECTIONS:                            
   Aeronet                                 
   ::                                                                                                                   
@@ -126,6 +131,7 @@ However, specific parameters are required to be able to exercise the station sam
 ::
 ```
 
+</details>
 
 
 ## $\textcolor{blue}{\textbf{Trajectory sampler}}$
@@ -205,9 +211,11 @@ PLATFORM.obs_traj::
 > [!NOTE] 
 > Each observation file (derived from __file_name_template__) needs to have a list locations where each is identified in terms of a latitude, a longitude and a timestamp (date/time). The code will use the information to perform interpolations.
 
-Here is a sample `HISTORY.rc` file:
+<details>
 
-```
+<summary>Sample HISTORY.rc settings for a trajectory sampler</summary>
+
+```text
   COLLECTIONS:                            
   'jedi'                                 
   ::                                                                                                                   
@@ -258,6 +266,8 @@ PLATFORM.atms_npp::                                                             
   ::      
 :: 
 ```
+
+</details>
 
 ### $\textcolor{green}{\textbf{Trajectory sampler: understanding the value of \textbf{Epoch}}}$
 
@@ -335,17 +345,18 @@ Two particular parameters are required and needs our attention:
 - __observation_spec__: A string that needs to be set to `'Swath'` to select a swath sampler collection.
 - __frequency__: the frequency of the swath output file in the format `hhmmss`. It should be exactly equal to `Epoch` in the swath grid definition, otherwise the code will crash.
 
-Here is an example of swath sampler `HISTORY.rc` file:
+<details>
 
-```
+<summary>Here is an example of swath sampler `HISTORY.rc` file</summary>
+
+```text
   COLLECTIONS:
   SNDR_ATMS
   ::
   
   GRID_LABELS: 
   SwathGrid_ATMS
-::
-  
+  ::
   
   SwathGrid_ATMS.GRID_TYPE: Swath
   SwathGrid_ATMS.GRID_FILE: /discover/nobackup/projects/gmao/aist-nr/data/SNDR.J1.ATMS.L1B.v02/Y%y4/%D3/SNDR.J1.ATMS.%y4%m2%d2T%h2%n2*.nc
@@ -375,6 +386,8 @@ Here is an example of swath sampler `HISTORY.rc` file:
                   'Q'          , 'MOIST'      , 'sphu'       ,
 ::
 ```
+
+</details>
 
 ### $\textcolor{green}{\textbf{Swath sampler: understanding the value of Epoch}}$
 
@@ -438,10 +451,11 @@ __Key variables for a masked sampler collection__
 - __att_name_proj__: Attribute for the longitude origin in the map projection.
 - __thin_factor__: Integer value used to reduce regridding matrix size (default is `-1`).
 
+<details>
 
-__Sample HISTORY.rc file__
+<summary>Here is an example of masked sampler `HISTORY.rc` file</summary>
 
-```
+```text
   COLLECTIONS:
    ABI_M6C01_Mask
   ::  
@@ -471,6 +485,8 @@ __Sample HISTORY.rc file__
                   'Q'          , 'MOIST'      , 'sphu'       ,
 ::
 ```
+
+</details>
 
 > [!NOTE] 
 > There is no restriction on the start and end time of the experiment. The code will produce files for the masked collection during the entire duration of the experiment using the settings of `frequency` and `duration`. The code uses the masked locations of the `obs_files` file to select the grid-points where the field values will be written out as a two dimensional array (time, location).
