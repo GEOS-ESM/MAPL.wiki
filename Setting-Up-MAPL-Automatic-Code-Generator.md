@@ -6,8 +6,10 @@ gridded components to:
 * add pointer declarations in the `Run` phase
 * add `MAPL_GetPointer` calls in the `Run` phase
 
-The **ACG** processes a text file commonly called a *spec file* and based on
-the *spec file*, **ACG** creates `include` files for the `MAPL_Add<STATE>Spec`
+The **ACG** processes a text file commonly called a *spec file*
+containing basic information on the fields coming from other components (IMPORTS)
+or needed by other components (EXPORTS).
+Based on the settings in the *spec file*, **ACG** creates `include` files for the `MAPL_Add<STATE>Spec`
 calls for fields, where `<STATE>` is an `ESMF_State` in the *spec file*. The
 **ACG** creates `include` files declaring pointer variables and calling
 `MAPL_GetPointer` for the fields, as well. There is a separate `include` file
@@ -18,23 +20,24 @@ The file specs defines the component fields in the *spec file*, rather than in
 the source code. With a properly configured *spec file*, the user replaces the
 calls in the source code below:
 
+```
     ! SetServices
-    call MAPL_AddImportSpec(GC,&
-        SHORT_NAME='V',& 
-        LONG_NAME='northward_wind',& 
-        UNITS='m s-1',& 
-        DIMS			=  MAPL_DimsHorzVert, &
-        VLOCATION	=  MAPL_VLocationCenter, &
+    call MAPL_AddImportSpec(GC,            &
+        SHORT_NAME = 'V',                  & 
+        LONG_NAME  = 'northward_wind',     & 
+        UNITS      = 'm s-1',              & 
+        DIMS	   = MAPL_DimsHorzVert,    &
+        VLOCATION  = MAPL_VLocationCenter, &
         RC=STATUS)
 
     ! Run (Declare Pointers)
     real, pointer :: v(:,:,:)
 
     ! Run (Get Pointers)
-    call MAPL_GetPointer(IMPORT, v, 'V",rc=status)
-    
+    call MAPL_GetPointer(IMPORT, v, 'V',rc=status)
+```    
 with
-
+```
 	! SetServices
     #include "import.h"
     
@@ -43,7 +46,7 @@ with
 
     ! Run (Get Pointers)
     #include "get_pointers.h"
-    
+```    
 and a *spec_file*.
 
 The **ACG** is best suited for fields specified by simple subroutine calls or
