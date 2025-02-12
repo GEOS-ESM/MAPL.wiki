@@ -16,7 +16,7 @@ calls for fields, where `<STATE>` is an `ESMF_State` listed in the *spec file*. 
 for each `ESMF_State`, an `include` file for *all* pointer variable 
 declarations, and an `include` for *all* `MAPL_GetPointer` calls.
 
-The file specs defines the component fields in the *spec file*, rather than in
+When utilizing the **ACG**, the *spec file* defines the component fields rather than 
 the source code. With a properly configured *spec file*, the user replaces the
 calls in the source code below:
 
@@ -162,8 +162,12 @@ These columns are required:
 Each row must have a nonblank value in these columns.
 
 #### Abbreviations
-The **ACG** allows for abbreviations for column names and row values. It
-supports these abbreviations:
+The **ACG** allows for abbreviations for column names and row values. See 
+below for the name and value abbreviations.
+
+<details>
+
+<summary>Column Name Abbreviations</summary>
 
 | Column Name | Abbreviations |
 | :----- | :------------: |
@@ -178,7 +182,11 @@ supports these abbreviations:
 | `vlocation` | `VLOC` |
 | `condition` | `COND` |  
 
-<br>
+</details>
+
+<details>
+
+<summary>Row Value Abbreviations</summary>
 
 | Row Value | Abbreviation | Column Name |
 | :--- | :---: | :---: |
@@ -194,8 +202,7 @@ supports these abbreviations:
 | `MAPL_RestartBoot` | `BOOT` | `restart_emit` |
 | `MAPL_RestartSkipInitial` | `SKIPI` | `restart_emit` |
 
-In these tables, `Column Name` is the name of the argument or the default name
-of the column.
+</details>
 
 #### Conditions
 The `condition` column does not correspond to a subroutine argument. Instead,
@@ -258,7 +265,7 @@ name for the pointer variable.
 
 # 2. Edit source code.
 ## Converting Existing Source Code 
-If you are writing new source code, proceed to the next subsection. [link](#custom-add-include-lines)
+If you are writing new source code, proceed to the next [subsection](#custom-add-include-lines).
 
 If you are converting existing source code for a gridded component
 does not use the **ACG**, do the following:  
