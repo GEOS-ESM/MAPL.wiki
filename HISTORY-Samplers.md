@@ -107,7 +107,7 @@ However, specific parameters are required to be able to exercise the station sam
 
 <details>
 
-<summary>Sample HISTORY.rc settings for a station sampler</summary>
+<summary><b>Sample HISTORY.rc settings for a station sampler</b></summary>
 
 ```text
   COLLECTIONS:                            
