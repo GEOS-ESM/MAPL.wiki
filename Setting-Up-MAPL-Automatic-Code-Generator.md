@@ -7,8 +7,8 @@ gridded components to:
 * add `MAPL_GetPointer` calls in the `Run` phase
 
 The **ACG** processes a text file commonly called a *spec file*
-containing basic information on the fields coming from other components (IMPORTS)
-or needed by other components (EXPORTS).
+containing basic information on the fields that are part of the Import, Export
+or Internal states of a given ESMF components.
 Based on the settings in the *spec file*, **ACG** creates `include` files for the `MAPL_Add<STATE>Spec`
 calls for fields, where `<STATE>` is an `ESMF_State` in the *spec file*. The
 **ACG** creates `include` files declaring pointer variables and calling
