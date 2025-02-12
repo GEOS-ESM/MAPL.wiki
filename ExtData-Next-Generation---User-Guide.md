@@ -210,6 +210,7 @@ Here is an example input file:
 
 <summary>Input File Example</summary>
 
+```text
 Samplings:
   daily_noclim: {update_reference_time: "0" ,update_frequency: PT24H, update_offset: PT12H}
   daily_clim:   {update_reference_time: "0" ,update_frequency: PT24H, update_offset: PT12H, extrapolation: clim}
@@ -242,7 +243,7 @@ Exports:
   SU_AVIATION_CRS: {collection: /dev/null}
   pSO2_OCS:        {collection: /dev/null}
   SU_regionMask:   {collection: mask,              variable: REGION_MASK,    sample: {extrapolation: persist_closest}}
-
+```
 </details>
 
 ## 4.7 Special Cases
