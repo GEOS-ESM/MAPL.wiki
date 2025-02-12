@@ -78,9 +78,11 @@ station_name, station_latitude, station_longitude
 > [!NOTE] 
 > Since the most important parameters are the station name and its position, the source code will be refactored in the future so that the station file could include any number of columns as long as the key parameters are present in a consistent order. 
 
-Here is a sample station file:
+<details>
 
-```
+<summary><b>Here is a sample station file:</b></summary>
+
+```text
 List of stations from AERONET
 name,lon,lat                                                                                                
 Anchorage,-149.9,61.2
@@ -88,6 +90,8 @@ Atlanta,-84.4,33.7
 Greenbelt,-76.9,39.1
 Bismarck,-100.8,46.8
 ```
+</details>
+
 It obeys the line formatting:
 ```
 station_name, station_longitude, station_latitude
@@ -184,9 +188,13 @@ For each trajectory set in the `ObsPlatforms` parameter, users must provide
 additional variables to define at least the observation trajectory file template 
 (__file_name_template__) and the list of fields (__geovals_fields__) to produce along the defined trajectory.
 Assume that `obs_traj` is one value included in `ObsPlatforms`, 
-here is a template setting for the corresponding trajectory:
+a template setting for the corresponding trajectory is below.
 
-```
+<details>
+
+<summary><b>Sample settings to define trajectory information and field to produce</b></summary>
+
+```text
 PLATFORM.obs_traj::
   IODA_SCHEMA::
     index_name_x:     Location
@@ -208,12 +216,14 @@ PLATFORM.obs_traj::
 ::
 ```
 
+</details>
+
 > [!NOTE] 
 > Each observation file (derived from __file_name_template__) needs to have a list locations where each is identified in terms of a latitude, a longitude and a timestamp (date/time). The code will use the information to perform interpolations.
 
 <details>
 
-<summary>Sample HISTORY.rc settings for a trajectory sampler</summary>
+<summary><b>Sample HISTORY.rc settings for a trajectory sampler</b></summary>
 
 ```text
   COLLECTIONS:                            
@@ -347,7 +357,7 @@ Two particular parameters are required and needs our attention:
 
 <details>
 
-<summary>Here is an example of swath sampler `HISTORY.rc` file</summary>
+<summary><b>Here is an example of swath sampler `HISTORY.rc` file</b></summary>
 
 ```text
   COLLECTIONS:
@@ -453,7 +463,7 @@ __Key variables for a masked sampler collection__
 
 <details>
 
-<summary>Here is an example of masked sampler `HISTORY.rc` file</summary>
+<summary><b>Here is an example of masked sampler `HISTORY.rc` file</b></summary>
 
 ```text
   COLLECTIONS:
