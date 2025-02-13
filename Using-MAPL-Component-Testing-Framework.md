@@ -44,7 +44,7 @@ subroutine SetServices(gc, rc)
   type(ESMF_GridComp) :: gc
   integer, intent(out) :: rc
   call mySetServices(gc, rc=rc)
-end subroutine
+end subroutine SetServices
 ```
 Essentially you need to add an extra `SetServices` that uses the `SetServices` of the module in the pattern shown above.
 
