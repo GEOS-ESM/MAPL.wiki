@@ -227,7 +227,7 @@ For example, given this *spec file*:
     schema_version: 2.0.0
     component: DU
 
-    category: EXPORT
+    category: IMPORT
     #-------------------------------------------------------------------------------
     #  FIELD                        | DIMENSIONS  |  Additional Metadata
     #-------------------------------------------------------------------------------
