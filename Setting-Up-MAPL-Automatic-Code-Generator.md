@@ -209,7 +209,7 @@ The `condition` column does not correspond to a subroutine argument. Instead,
 it specifies the condition for an `if/end if` block that the
 `MAPL_AddSTATESpec` call appears within in the generated source code. In a
 section of the *spec file* that has a `condition` column, all the fields will
-have a value for the condition, but it will be ignored for a field is the value
+have a value for the condition, but it will be ignored for a field if the value
 is blank.
 
 #### Asterisk in SHORT and LONG NAMES
