@@ -252,7 +252,7 @@ the generated code would be:
     
 ...      
 
-    call MAPL_GetPointer(EXPORT, dumass, 'DUMASS",rc=status)
+    call MAPL_GetPointer(IMPORT, dumass, 'DUMASS",rc=status)
 
 </details>
 
