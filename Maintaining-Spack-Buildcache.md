@@ -27,7 +27,6 @@ My current `packages.yaml` is set as:
 packages:
   all:
     require: target=x86_64_v3
-    #compiler: [gcc@=13.3.0, gcc@=14.2.0, oneapi@=2024.2.1]
     compiler: [gcc@=14.2.0]
     providers:
       mpi: [openmpi, intel-oneapi-mpi]
