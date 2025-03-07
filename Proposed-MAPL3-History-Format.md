@@ -99,7 +99,7 @@ time_specs:
     start_datetime: *synoptic_time # optional, default is start of calender
     end_datetime: *synoptic_end # optional, default is end of universe
   # instantaneous example on heartbeat
-  hearbeat: &heartbeat
+  heartbeat: &heartbeat
     # if frequency heartbeat, ref time is disallowed
     mode: instantaneous # instantaneous (default), time-averaged, min, max
     frequency: heartbeat # not default! dt of clock passed in...
