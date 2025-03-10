@@ -77,10 +77,8 @@ spack install mepo
 ```
 This (should) get us everything that MAPL needs to build.
 
-NOTENOTENOTENOTE
-
-You need to use ESMF 8.8.0 with MAPL in Spack CI...for some reason. I think it is
-the Atanas sprintf issue
+NOTE: Make sure you are using ESMF 8.8.0. This is needed because of
+the sprintf issue Atanas found. It's triggered in ubuntu 24
 
 ### Building the Buildcache
 
