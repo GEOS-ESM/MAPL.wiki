@@ -1,5 +1,5 @@
 
-# $\textcolor{red}{\textbf{Introduction}}$
+# $\textcolor{red}{\textbf{Introduction}}$ #
 
 An observing system simulation experiment (OSSE) is a modeling experiment 
 used to evaluate the value of a new observing system when actual 
@@ -44,12 +44,12 @@ With `Sampler`, we have the ability to configure the entire HISTORY pipeline to 
 
 In this document, we describe the different options for `Sampler` and explain how to use each of them while running the GEOS model.
 
-# $\textcolor{red}{\textbf{Types of samplers}}$
+# $\textcolor{red}{\textbf{Types of samplers}}$ #
 
 We present how individual samplers can be exercised and the required settings
 in the HISTORY.rc file for each of them.
 
-## $\textcolor{blue}{\textbf{Station sampler}}$
+## $\textcolor{blue}{\textbf{Station sampler}}$ ##
 Is used to produce geophysical variables at a set of time-independent
 geospatial coordinates corresponding to fixed ground stations 
 (for instance [NASA AERONET](https://aeronet.gsfc.nasa.gov/)  and NOAA GHCNd land surface stations [[ghcnd-stations.txt](https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/doc/ghcnd-stations.txt)]).
@@ -138,7 +138,7 @@ However, specific parameters are required to be able to exercise the station sam
 </details>
 
 
-## $\textcolor{blue}{\textbf{Trajectory sampler}}$
+## $\textcolor{blue}{\textbf{Trajectory sampler}}$ ##
 
 The trajectory sampler is used to produce any geophysical variables at time-dependent geospatial specific points along a defined latitude-longitude path or trajectory 
 (corresponding to tracks of aircraft, balloons, ships or nadir-viewing spaceborne assets). 
@@ -315,7 +315,7 @@ The file written out will have the locations with an order based on time.
 There is an index variable that allows users to match points (latitude/longitude)
 to times.
 
-## $\textcolor{blue}{\textbf{Swath sampler}}$ 
+## $\textcolor{blue}{\textbf{Swath sampler}}$ ##
 
 The swath sampler is used to produce geophysical at time-dependent geospatial 
 coordinates corresponding to the two-dimensional swath of an orbiting instrument. 
@@ -423,7 +423,7 @@ not slow down the experiments.__
 > [!WARNING] 
 > The value of `Epoch` should be the same as that of `frequency`. The larger is `Epoch` the longer it will take to create the swath output file.
 
-## $\textcolor{blue}{\textbf{Masked sampler}}$
+## $\textcolor{blue}{\textbf{Mask sampler}}$ ##
 
 A masked sampler is used when the observing system has a much higher resolution 
 than the NR. 
@@ -502,7 +502,7 @@ __Key variables for a masked sampler collection__
 > There is no restriction on the start and end time of the experiment. The code will produce files for the masked collection during the entire duration of the experiment using the settings of `frequency` and `duration`. The code uses the masked locations of the `obs_files` file to select the grid-points where the field values will be written out as a two dimensional array (time, location).
 
 
-# $\textcolor{red}{\textbf{References}}$
+# $\textcolor{red}{\textbf{References}}$ #
 
 - Atlas, R., 1997: `Atmospheric observations and experiments to assess their usefulness in data assimilation`. J. Meteor. Soc. Japan, 75, 111–130, [https://doi.org/10.2151/jmsj1965.75.1B_111](https://doi.org/10.2151/jmsj1965.75.1B_111).
 - Atlas, R., L. Bucci, B. Annane, R. Hoffman, and S. Murillo, 2015: `Observing system simulation experiments to assess the potential impact of new observing systems on hurricane forecasting`. Mar. Technol. Soc. J., 49, 140–148, [https://doi.org/10.4031/MTSJ.49.6.3](https://doi.org/10.4031/MTSJ.49.6.3).
