@@ -52,7 +52,7 @@ in the HISTORY.rc file for each of them.
 ## $\textcolor{blue}{\textbf{Station sampler}}$
 Is used to produce geophysical variables at a set of time-independent
 geospatial coordinates corresponding to fixed ground stations 
-(for instance NASA AERONET or NOAA GHCNd land surface stations).
+(for instance [NASA AERONET](https://aeronet.gsfc.nasa.gov/)  and NOAA GHCNd land surface stations [[ghcnd-stations.txt](https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/doc/ghcnd-stations.txt)]).
 
 ### $\textcolor{green}{\textbf{Station sampler: list of stations}}$
 
