@@ -15,25 +15,24 @@ module load GEOSenv
 
 Once you have mepo in your path, it
 ```
-module load git cmake other/mepo
 git clone --filter=blob:none git@github.com:GEOS-ESM/MAPL.git
 ```
 Note that this command, up to and including the mepo clone must be done on a login node since the compute nodes can't see the internet
 By default the clone will be to a directory named MAPL.
 
 
-If you want the checkout in a different directory, in this example I'll call it MAPL_v2.50.2 you can do this
+If you want the checkout in a different directory, in this example I'll call it MAPL_v2.54.2 you can do this
 ```
-git clone --filter=blob:none git@github.com:GEOS-ESM/MAPL.git MAPL_v2.50.2
+git clone --filter=blob:none git@github.com:GEOS-ESM/MAPL.git MAPL_v2.54.2
 ```
 
 Either way cd to the cloned directory, either "MAPL" or some other name if you did that.
 ```
 cd MAPL
 ```
-Now, checkout the version of MAPL you want. I'll use v2.50.2 as an example, but you should checkout the [*latest* release](https://github.com/GEOS-ESM/MAPL/releases) (highest number on that page) 
+Now, checkout the version of MAPL you want. I'll use v2.54.2 as an example, but you should checkout the [*latest* release](https://github.com/GEOS-ESM/MAPL/releases) (highest number on that page) 
 ```
-git checkout v2.50.2
+git checkout v2.54.2
 mepo clone
 ```
 
@@ -57,6 +56,16 @@ where `N` is at most 2 if on a login node, or ~10 on a compute node.
 Once you do this, you will have an install directory with libraries and executables created by MAPL. The instructions above will build the "Release" build which enables optimization flags and turns off some error checking like going past array bounds. We highly recommend for any development work to use the "Debug" built which turns off optimization flags and turns on error checking such as making sure arrays do not go out of bounds and uninitialized variables will be set to signaling NANs. To turn on the "Debug" built you simple replace `-DCMAKE_BUILD_TYPE=Release` with `-DCMAKE_BUILD_TYPE=Debug` in the cmake command when you build. Note you can even have multiple installations. Just build twice and point to a different installation directory in each!
 
 As a side note, if you can do the above you can build the full GEOSgcm or GEOSadas in the same manner, you just clone a different repo to start. We would recommend that you do that rather than use the parallel_build scripts in those repos. As you can see, building by hand is not hard and you will actually understand what is going on!
+
+## Extra CMake Flags
+
+If you have any extra CMake flags you want to add, you'll want to add them to the *first* of the commands above. For example, if you didn't want to build the f2py code in MAPL you can do:
+
+```
+cmake -B build -S . --install-prefix=$(pwd)/install -DCMAKE_BUILD_TYPE=Release -DUSE_F2PY=OFF
+```
+
+as it is the first command that is the CMake step. The second is the build.
 
 # Building Outside of NASA HPC systems
 
@@ -163,7 +172,7 @@ brew install gmao-si-team/packages/mepo
 Once you have mepo:
 
 ```
-mepo clone -b v2.50.2 https://github.com/GEOS-ESM/MAPL.git
+mepo clone -b v2.54.2 https://github.com/GEOS-ESM/MAPL.git
 cd MAPL
 mepo clone
 ```
@@ -174,12 +183,12 @@ Note that git clone is the only way to get non-tags of MAPL.
 
 The other easier way to get MAPL is via a "complete" tarfile. You can find these in the Assets for a version, such as here:
 
-https://github.com/GEOS-ESM/MAPL/releases/tag/v2.50.2
+https://github.com/GEOS-ESM/MAPL/releases/tag/v2.54.2
 
 where you will see:
 
 ```
-MAPL-v2.50.2.COMPLETE.tar.xz
+MAPL-v2.54.2.COMPLETE.tar.xz
 ```
 
 This tarfile has had `mepo` run on it and is "complete".
