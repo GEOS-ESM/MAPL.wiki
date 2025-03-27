@@ -16,7 +16,7 @@ in MAPL.
 Testing showed we apparently need to increase the length of the padding in the
 install tree. This is what I ran:
 ```
-spack config add config:install_tree:padded_length:512
+spack config add config:install_tree:padded_length:256
 ```
 
 #### packages.yaml
