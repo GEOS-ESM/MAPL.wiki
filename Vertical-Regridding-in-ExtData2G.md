@@ -16,4 +16,8 @@ In order to enable vertical regridding, several conditions must be true.
 
 ## ExtData Must Import Q and PLE
 
+## Enable Vertical Regridding
+
+## Files Must Have Proper Format
+
 
