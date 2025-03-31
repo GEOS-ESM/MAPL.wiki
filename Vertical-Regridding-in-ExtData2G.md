@@ -14,3 +14,6 @@ In addition this is only supported for quantities in the following units `mol mo
 # Prerequisites
 In order to enable vertical regridding, several conditions must be true.
 
+## ExtData Must Import Q and PLE
+
+
