@@ -19,5 +19,8 @@ In order to enable vertical regridding, several conditions must be true.
 ## Enable Vertical Regridding
 
 ## Files Must Have Proper Format
+This is just that. The files must follow the conventions that will be laid out in the next section
+
+# File Format for Vertical Regridding
 
 
