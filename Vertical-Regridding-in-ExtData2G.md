@@ -30,7 +30,7 @@ enable_vertical_regrid: true
 ```
 
 ## Files Must Have Proper Format
-This is just that. The files must follow the conventions that will be laid out in the next section
+This is just that. The files must follow the conventions that will be laid out in the next section, but he short of it is the file must have the information needed to construct the time vary edge pressures which is PS,AK and BK.
 
 # File Format for Vertical Regridding
 Note this is my best attempt to interpret the CF conventions. If this is too cumbersome it is not too late to change. Here is an example file.
