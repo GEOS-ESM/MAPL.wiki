@@ -98,7 +98,7 @@ If you want to regrid volume mixing quantities you need 2 extra items in the inp
 First you need to specify the molecular weight of the species as an attribute on the variable you will be regridding with an attribute named `molecular_weight` in units of `kg/Kmole`.
 
 
-
+Next you need to have the specific humidity in the file. This is identified by a variable with a `standard_name` of `specific_humidity`.
 
 
 ## Where can I find AK and BK?
