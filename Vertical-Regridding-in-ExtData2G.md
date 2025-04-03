@@ -34,4 +34,9 @@ This is just that. The files must follow the conventions that will be laid out i
 
 # File Format for Vertical Regridding
 
+## Where can I find AK and BK?
+Unfortunately these are hard coded in source code although I am working on a script to extract them from the source code and put them in yaml files. The hard coded AK and BK's are in this [file](https://github.com/GEOS-ESM/GMAO_Shared/blob/v2.0.0/GMAO_hermes/m_set_eta.F90).
+
+I also have extract a few sets here on Discover:
+
 
