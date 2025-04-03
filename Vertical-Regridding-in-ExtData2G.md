@@ -77,6 +77,11 @@ variables:
                 PS:vmin = -1.e+15f ;
                 PS:vmax = 1.e+15f ;
 ```
+Let's analyze this file. 
+
+First let's discuss the `lev` dimension. The `standard_name` of the `lev` variable is what tells us this is the hybrid sigma model levels. The `formula_terms` define what variables are used to compute the 3D pressures. Finally the `bounds` define how you compute the edges. 
+
+So, in this example is says surface pressure is a variable named `PS` which is the time dependent surface pressure.
 
 ## Where can I find AK and BK?
 Unfortunately these are hard coded in source code although I am working on a script to extract them from the source code and put them in a yaml file. The hard coded AK and BK's are in this [file](https://github.com/GEOS-ESM/GMAO_Shared/blob/v2.0.0/GMAO_hermes/m_set_eta.F90).
