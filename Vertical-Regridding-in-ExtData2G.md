@@ -86,6 +86,8 @@ So, in this example is says surface pressure is a variable named `PS` which is t
 ## Where can I find AK and BK?
 Unfortunately these are hard coded in source code although I am working on a script to extract them from the source code and put them in a yaml file. The hard coded AK and BK's are in this [file](https://github.com/GEOS-ESM/GMAO_Shared/blob/v2.0.0/GMAO_hermes/m_set_eta.F90).
 
+Next let's discuss the AK and BKs. Now we normally say that if we have 72 "levels" we have 73 AK and 73 BKs that with PS define the edge pressure. Unfortunately this is not friendly to CF so what I have here is my best reading of the conventions. So what is in these 4 variables `ak`, `bk`, `ak_bnds`, and `bk_bnds`?
+
 I also have extract a few sets here on Discover that are in a yaml file that is here: `/discover/nobackup/bmauer/akbk_file`.
 
 
