@@ -24,6 +24,10 @@ QV,MOIST
 ```
 
 ## Enable Vertical Regridding
+Next for each rule that you want to enable vertical regridding in you must add this to the rule:
+```
+enable_vertical_regrid: true
+```
 
 ## Files Must Have Proper Format
 This is just that. The files must follow the conventions that will be laid out in the next section
