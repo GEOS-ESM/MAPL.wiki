@@ -83,7 +83,16 @@ First let's discuss the `lev` dimension. The `standard_name` of the `lev` variab
 
 So, in this example is says surface pressure is a variable named `PS` which is the time dependent surface pressure.
 
-Next let's discuss the AK and BKs. Now we normally say that if we have 72 "levels" we have 73 AK and 73 BKs that with PS define the edge pressure. Unfortunately this is not friendly to CF so what I have here is my best reading of the conventions. So what is in these 4 variables `ak`, `bk`, `ak_bnds`, and `bk_bnds`?
+Next let's discuss the AK and BKs. Now we normally say that if we have 72 "levels" (I will refer to this number as `nlev`) we have 73 AK and 73 BK that with PS define the edge pressure. I will call the AK and BK we think of in GEOS as `AK_GEOS` and `BK_GEOS` that run from 1 to nlev. Unfortunately this is not friendly to CF so what I have here is my best reading of the conventions. So what is in these 4 variables `ak`, `bk`, `ak_bnds`, and `bk_bnds`? Sticking with the 72 level example, `ak` has a size of [72], and `ak_bnds` has size [72,2]. These are related to the `AK_GEOS` and `BK_GEOS` are as follows:
+```
+ak(i) = (AK_GEOS(i) + AK_GEOS(i+1))/2 where i=1,nlev
+
+ak(i,1) = AK_GEOS(i)
+ak(i,2) = AK_GEOS(i+1)
+```
+Note that the `ak_bnds` and `bk_bounds` do contain duplicate information.
+
+### Extra Items for Volume Mixing Regridding
 
 ## Where can I find AK and BK?
 Unfortunately these are hard coded in source code although I am working on a script to extract them from the source code and put them in a yaml file. The hard coded AK and BK's are in this [file](https://github.com/GEOS-ESM/GMAO_Shared/blob/v2.0.0/GMAO_hermes/m_set_eta.F90).
