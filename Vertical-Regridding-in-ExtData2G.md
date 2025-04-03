@@ -93,6 +93,13 @@ ak(i,2) = AK_GEOS(i+1)
 Note that the `ak_bnds` and `bk_bounds` do contain duplicate information.
 
 ### Extra Items for Volume Mixing Regridding
+If you want to regrid volume mixing quantities you need 2 extra items in the input file.
+
+First you need to specify the molecular weight of the species as an attribute on the variable you will be regridding with an attribute named `molecular_weight`
+
+
+
+
 
 ## Where can I find AK and BK?
 Unfortunately these are hard coded in source code although I am working on a script to extract them from the source code and put them in a yaml file. The hard coded AK and BK's are in this [file](https://github.com/GEOS-ESM/GMAO_Shared/blob/v2.0.0/GMAO_hermes/m_set_eta.F90).
