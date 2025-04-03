@@ -35,6 +35,37 @@ This is just that. The files must follow the conventions that will be laid out i
 # File Format for Vertical Regridding
 Note this is my best attempt to interpret the CF conventions. If this is too cumbersome it is not too late to change. Here is an example file.
 
+## Format for Hybrid Sigma Pressure Levels (What GEOS Uses)
+```
+dimensions:
+        lon = 180 ;
+        lat = 91 ;
+        lev = 72 ;
+        bnds = 2 ;
+        time = 1 ;
+variables:
+        float lon(lon) ;
+                lon:long_name = "longitude" ;
+                lon:units = "degrees_east" ;
+        float lat(lat) ;
+                lat:long_name = "latitude" ;
+                lat:units = "degrees_north" ;
+        float lev(lev) ;
+                lev:long_name = "vertical level" ;
+                lev:units = "layer" ;
+                lev:positive = "down" ;
+                lev:coordinate = "eta" ;
+                lev:formula_terms = "ap: ak b: bk ps: PS" ;
+                lev:bounds = "lev_bnds" ;
+                lev:standard_name = "atmosphere_hybrid_sigma_pressure_coordinate" ;
+        float lev_bnds(lev, bnds) ;
+                lev_bnds:formula_terms = "ap: ak_bnds b: bk_bnds ps: PS" ;
+        float ak(lev, bnds) ;
+        float bk(lev, bnds) ;
+        float ak_bnds(lev, bnds) ;
+        float bk_bnds(lev, bnds) ;
+```
+
 ## Where can I find AK and BK?
 Unfortunately these are hard coded in source code although I am working on a script to extract them from the source code and put them in a yaml file. The hard coded AK and BK's are in this [file](https://github.com/GEOS-ESM/GMAO_Shared/blob/v2.0.0/GMAO_hermes/m_set_eta.F90).
 
