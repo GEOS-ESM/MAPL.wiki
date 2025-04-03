@@ -105,7 +105,7 @@ Next you need to have the specific humidity in the file. This is identified by a
 ## Where can I find AK and BK?
 Unfortunately these are hard coded in source code although I am working on a script to extract them from the source code and put them in a yaml file. The hard coded AK and BK's are in this [file](https://github.com/GEOS-ESM/GMAO_Shared/blob/v2.0.0/GMAO_hermes/m_set_eta.F90).
 
-I also have extract the L72 values. They are here on Discover in a yaml file: `/discover/nobackup/bmauer/akbk_file`.
-There is also a script there that can read this file and add the AK and BK to an existing file in the format described earlier. This script is named `add_akbkps.py`.
+I also have extract the L72 values. They are here on Discover in a yaml file: `/discover/nobackup/bmauer/akbk_file/akbk.yaml`.
+There is also a python script in that directory that can read this file and add the AK and BK to an existing file in the format described earlier. This script is named `add_akbkps.py`.
 
 
