@@ -88,8 +88,8 @@ Next let's discuss the AK and BKs. Now we normally say that if we have 72 "level
 ak(i) = (AK_GEOS(i) + AK_GEOS(i+1))/2 for i=1,nlev
 
 # For i=1,nlev
-ak(i,1) = AK_GEOS(i)
-ak(i,2) = AK_GEOS(i+1)
+ak_bnds(i,1) = AK_GEOS(i)
+ak_bnds(i,2) = AK_GEOS(i+1)
 ```
 Note that the `ak_bnds` and `bk_bounds` do contain duplicate information.
 
