@@ -95,7 +95,7 @@ Note that the `ak_bnds` and `bk_bounds` do contain duplicate information.
 ### Extra Items for Volume Mixing Regridding
 If you want to regrid volume mixing quantities you need 2 extra items in the input file.
 
-First you need to specify the molecular weight of the species as an attribute on the variable you will be regridding with an attribute named `molecular_weight`
+First you need to specify the molecular weight of the species as an attribute on the variable you will be regridding with an attribute named `molecular_weight` in units of `kg/Kmole`.
 
 
 
