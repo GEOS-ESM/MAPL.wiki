@@ -1,5 +1,5 @@
 # Introduction
-Start at version `x.y.z` (right now just in `develop` branch) of MAPL ExtData will support vertical regridding of inputs in very specific cases. The details of this will be described in detail in this wiki page. Note that the file format was my best attempt following the CF conventions. Here are the relevant links to the specific sections:
+Starting at version `x.y.z` (right now just in `develop` branch) of MAPL ExtData will support vertical regridding of inputs in very specific cases. The details of this will be described in detail in this wiki page. Note that the file format was my best attempt following the CF conventions. Here are the relevant links to the specific sections:
 
 [Vertical Coordinates](https://cfconventions.org/Data/cf-conventions/cf-conventions-1.12/cf-conventions.html#vertical-coordinate)
 
