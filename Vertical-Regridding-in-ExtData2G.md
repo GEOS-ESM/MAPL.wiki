@@ -15,9 +15,12 @@ In addition this is only supported for quantities in the following units `mol mo
 In order to enable vertical regridding, several conditions must be true.
 
 ## ExtData Must Import PLE and Q
-To regrid in the vertical ExtData needs the 3D edge pressures imported from dynamics. In addition volume mixing regridding requires the specific humidity from the moist component. To do this add the following to the `CAP.rc`:
+To regrid in the vertical ExtData needs the 3D edge pressures imported from dynamics. In addition volume mixing regridding requires the specific humidity from the moist component. To do this add the following to the `CAP.rc`, **NOTE, NO SPACES BEFORE OR AFTER THE COMMA**:
 ```
-Fill it in
+EXTDATA_IMPORTS:
+PLE,DYN
+QV,MOIST
+::
 ```
 
 ## Enable Vertical Regridding
