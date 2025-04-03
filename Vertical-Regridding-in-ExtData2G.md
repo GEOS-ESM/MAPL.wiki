@@ -64,6 +64,18 @@ variables:
         float bk(lev, bnds) ;
         float ak_bnds(lev, bnds) ;
         float bk_bnds(lev, bnds) ;
+
+        float PS(time, lat, lon) ;
+                PS:_FillValue = 1.e+15f ;
+                PS:long_name = "surface_pressure" ;
+                PS:units = "Pa" ;
+                PS:missing_value = 1.e+15f ;
+                PS:fmissing_value = 1.e+15f ;
+                PS:scale_factor = 1.f ;
+                PS:add_offset = 0.f ;
+                PS:standard_name = "surface_pressure" ;
+                PS:vmin = -1.e+15f ;
+                PS:vmax = 1.e+15f ;
 ```
 
 ## Where can I find AK and BK?
