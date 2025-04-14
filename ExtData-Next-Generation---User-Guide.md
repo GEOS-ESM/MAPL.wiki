@@ -92,7 +92,7 @@ Collections:
 Sometimes datasets may have missing values are certain points. Maybe there's no valid value over land, maybe that point is below the surface. These points are identified in the dataset because they match the value of the CF compliant attribute on the data `_FillVlaue` or `missing_value`.
 
 The IO and regridding layers do the following to handle.
-1. On reading the file, the value of the `missing_value` is identified. Any of those points are replaced with `MAPL_UNDEF`. 
+1. On reading the file, the value of the `missing_value` is identified. Once read, any of those points that are the file missing value are replaced with `MAPL_UNDEF`. 
 2. The regridding layer used by ExtData ignores any source values that are `MAPL_UNDEF` when doing regridding. If all source values are `MAPL_UNDEF` that would contribute to the destination point, then the destination point is `MAPL_UNDEF`. Likewise in the time interpolation if either value in the bracket is `MAPL_UNDEF` the result is `MAPL_UNDEF`. 
 
 **If you do give ExtData datasets with `MAPL_UNDEF` it is the user code's responsibility to protect against this.**
