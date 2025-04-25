@@ -62,7 +62,8 @@ packages:
   pfunit:
     variants: +mpi +fhamcrest
   fms:
-    variants: ~gfs_phys +pic +yaml constants=GEOS precision=32,64 +deprecated_io
+    require: '@2024.03 ~gfs_phys +pic constants=GEOS precision=32,64 +deprecated_io ~yaml target=x86_64_v3'
+    # NOTE: I have to re-add the target here otherwise spack seemed to not build for a generic processor
   mapl:
     variants: +extdata2g +fargparse +pflogger +pfunit ~pnetcdf
 ```
@@ -85,7 +86,12 @@ We might want to reuse this cache for GEOSgcm as well. As such we need extra pac
 
 ```
 spack install openblas
-spack install py-ruamel-yaml
+```
+
+For GEOSgcm v12 we also need FMS
+
+```
+spack install fms@2024.03
 ```
 
 ### Building the Buildcache
@@ -102,7 +108,7 @@ spack env activate -p geos-buildcache
 #### Add Packages to Environment
 
 ```
-spack install --add esmf gftl gftl-shared fargparse pflogger pfunit yafyaml ecbuild udunits mepo openblas
+spack install --add esmf gftl gftl-shared fargparse pflogger pfunit yafyaml ecbuild udunits mepo openblas fms@2024.03
 spack concretize -f
 ```
 
