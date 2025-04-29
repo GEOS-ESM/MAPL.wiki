@@ -51,7 +51,15 @@ If you want to temporarily disable writing of a collection, just remove it from 
 You don't need to delete its definition later in `HISTORY.rc`.
 
 ## 2.3 Grid Labels
-The grid label section provides a list of grid definitions that may be referred to in collections for the HORIZONTAL regridding, so the `LM` value (number of verical levels) is irrelevant. If you put something it will be ignored, the actual non-distributed dimensions of the field will be examined to make decision about how the vertical will be handled.  
+The grid label section provides a list of grid definitions that may be referred to in collections for the HORIZONTAL regridding, so the `LM` value (number of verical levels) is irrelevant. If you put something it will be ignored, the actual non-distributed dimensions of the field will be examined to make decision about how the vertical will be handled. 
+
+The History file will have a grid label list (note these names are arbitrary).
+```
+GRID_LABELS: PC96x49-DC
+             PE180x90-DE
+::
+``` 
+Each label defines a specify grid that can be used in the collection.
 These definitions specify the horizontal output grid for the collection if the user wants the output regridded to a different horizontal grid than the native grid the requested field is defined on. Currently this supports Lat-Lon and Cubed-Sphere grids. Each grid has the form of `grid_name.option` where the `grid_name` is what is referred to in the collection. Note that each grid definition must have a `GRID_TYPE` entry. The rest of the entries may be varying depending on the grid type. 
 
 Here is an example Lat-Lon definitions. The user specifies the longitudinal (`IM_WORLD`) size, the latitudinal (`JM_WORLD`) size, the pole (options `PC` or `PE` for pole edge and pole center), and the dateline options (`DE` or `DC` for dateline edge and dateline center). 
@@ -62,6 +70,15 @@ PC96x49-DC.JM_WORLD: 49
 PC96x49-DC.POLE: PC
 PC96x49-DC.DATELINE: DC
 PC96x49-DC.LM: 72
+```
+or to make a  dateline center/pole center:
+```
+PE180x90-DE.GRID_TYPE: LatLon
+PE180x90-DE.IM_WORLD: 180
+PE180x90-DE.JM_WORLD: 90
+PE180x90-DE.POLE: PCE
+PE180x90-DE.DATELINE: DE
+PE180x90-DE.LM: 72
 ```
 For a complete list of supported grid types and options for each type, see the following page about creating grids from an ESMF_Config (which what the History.rc file is):
 
