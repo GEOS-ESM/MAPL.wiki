@@ -59,7 +59,7 @@ GRID_LABELS: PC96x49-DC
              PE180x90-DE
 ::
 ``` 
-Each label defines a specify grid that can be used in the collection.
+Each label defines a specify grid that can be used in the collection. The label is a prefix followed by a `.` with the grid specifications as shown below. Once again the label name is arbitrary, it is what follows the label that is important.
 These definitions specify the horizontal output grid for the collection if the user wants the output regridded to a different horizontal grid than the native grid the requested field is defined on. Currently this supports Lat-Lon and Cubed-Sphere grids. Each grid has the form of `grid_name.option` where the `grid_name` is what is referred to in the collection. Note that each grid definition must have a `GRID_TYPE` entry. The rest of the entries may be varying depending on the grid type. 
 
 Here is an example Lat-Lon definitions. The user specifies the longitudinal (`IM_WORLD`) size, the latitudinal (`JM_WORLD`) size, the pole (options `PC` or `PE` for pole edge and pole center), and the dateline options (`DE` or `DC` for dateline edge and dateline center). 
