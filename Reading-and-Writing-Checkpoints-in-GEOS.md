@@ -18,3 +18,4 @@ Why would you use the OServer? The main reason would be allow asynchronous writi
 When can't you use the OServer? The oserver gathers the entire contents of a file to a single process. Therefore if the file contents are bigger than the memory on a node you can't use it. In practical terms it means this can't be used at very high resolutions, say c2880 and above.
 
 ## "Classic" Path
+The "classic" path uses MPI to partially gather each variable to a subset of MPI processes. Then each of these MPI processes write their "piece" to a single file using parallel NetCDF or to individual files that have the individual piece.
