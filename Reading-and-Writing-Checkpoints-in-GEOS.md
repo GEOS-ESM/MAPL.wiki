@@ -1,5 +1,5 @@
 # Overview
-MAPL has TWO distinct code paths to WRITE checkpoints. The first is the "classic" path that uses MPI and in theory allows parallelization using parallel NetCDF or allows one to break the checkpoint up into multiple files. The second uses the output server (the same used by History). Both have limitations and situation when they should not be used.
+MAPL has TWO distinct code paths to WRITE checkpoints. The first is the "classic" path that uses MPI and in theory allows parallelization using parallel NetCDF or allows one to break the checkpoint up into multiple files. The second uses the output server (the same used by History) to a single file. Both have limitations and situation when they should not be used.
 
 MAPL has ONE and only one mode to READ checkpoint files which uses parallel NetCDF. 
 
