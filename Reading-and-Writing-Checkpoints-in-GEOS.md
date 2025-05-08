@@ -1,5 +1,5 @@
 # Overview
-MAPL has TWO distinct code paths to WRITE checkpoints. The first is the "classic" path that uses MPI and in theory allows parallelization using parallel NetCDF. The second uses the output server (the same used by History).
+MAPL has TWO distinct code paths to WRITE checkpoints. The first is the "classic" path that uses MPI and in theory allows parallelization using parallel NetCDF or allows one to break the checkpoint up into multiple files. The second uses the output server (the same used by History). Both have limitations and situation when they should not be used.
 
 MAPL has ONE and only one mode to READ checkpoint files which uses parallel NetCDF. 
 
@@ -11,5 +11,10 @@ WRITE_RESTART_BY_OSERVER: YES
 ```
 There are specify times when you would want to use the server or not which I will go over.
 ## OServer
+To use the OServer to write the checkpoints set `WRITE_RESTART_BY_OSERVER: YES` in your `AGCM.rc`. That is the only thing to do. Any other parameters that are discussed for the "classic" path have NO effect here.
 
-## Classic Path
+Why would you use the OServer? The main reason would be allow asynchronous writing of checkpoints while the model is running. Note that if you are only writing checkpoints at the end, obviously there is no compute to overlap so you don't get an asynchronous benefit.
+
+When can't you use the OServer? The oserver gathers the entire contents of a file to a single process. Therefore if the file contents are bigger than the memory on a node you can't use it. In practical terms it means this can't be used at very high resolutions, say c2880 and above.
+
+## "Classic" Path
