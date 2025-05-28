@@ -33,7 +33,7 @@ This is Fortran subroutine with the following API which is overloaded for 2D and
 ```
 
 # Rules
-The procedure looks inside the provided `Config` for a key/value pair for the `itemName` which the following syntax
+The procedure looks inside the provided `Config` for a key/value pair for the `itemName` with the following syntax
 ```
 FILTER.itemName: rule
 ```
