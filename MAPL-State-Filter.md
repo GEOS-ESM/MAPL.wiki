@@ -6,7 +6,7 @@ The basic idea is that the user can provide
 2. An ESMF `config`
 3. an item name which is a field in the state.
 
-It returns an allocatable array that has been evaluated according to a rule provided in the `config`.
+It returns an allocatable array that has been evaluated according to a rule provided in the `config`. The rule is evaluated using the same expression syntax available in ExtData (and History).
 
 # API
 
@@ -37,5 +37,35 @@ The procedure looks inside the provided `Config` for a key/value pair for the `i
 ```
 FILTER.itemName: rule
 ```
+
+For example, suppose you had the following rule:
+```
+Filter.foo: @+bar
+```
+This says, take field `foo` from the state and add field `bar`, add them element-wise, and return the result in a Fortran allocatable array.
+
+Or consider this example:
+```
+Filter.foo: @*2
+```
+This says take field `foo` from the state, multiple each element by 2 and returns the result in a Fortran allocatable array.
+
+Or condor this example:
+```
+Filter.foo: "regionmask(@,region_mask;2,5)"
+```
+This says take field `foo` from the state, take field `region_mask` from the state and mask each element out of `foo` where `region_mask` is not 2 or 5. Return the result in a Fortran allocatable. Array.
+
+Notice in all the examples the `@` in the rule is replaced with the itemName.
+
+Finally if no rule for an itemName is found there are 2 options.
+
+You can provide a default like so
+```
+Filter.@: rule
+```
+It will use the rule for any field.
+
+If no default is found, it just returns the contents of the field named `itemName` in an allocatable Fortran array.
 
 # Using StateFilterItem with the ACG (Automatic Code Generator)
