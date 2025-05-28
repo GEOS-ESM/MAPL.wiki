@@ -58,7 +58,7 @@ This says take field `foo` from the state, take field `region_mask` from the sta
 
 Notice in all the examples the `@` in the rule is replaced with the itemName.
 
-Finally if no rule for an itemName is found there are 2 options.
+**Finally if no rule for an itemName is found there are 2 options.**
 
 You can provide a default like so
 ```
