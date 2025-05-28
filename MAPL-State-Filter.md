@@ -50,7 +50,7 @@ Filter.foo: @*2
 ```
 This says take field `foo` from the state, multiple each element by 2 and returns the result in a Fortran allocatable array.
 
-Or condor this example:
+Or consider this example:
 ```
 Filter.foo: "regionmask(@,region_mask;2,5)"
 ```
