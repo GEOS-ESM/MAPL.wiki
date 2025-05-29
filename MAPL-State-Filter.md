@@ -69,3 +69,25 @@ It will use the rule for any field.
 If no default is found, it just returns the contents of the field named `itemName` in an allocatable Fortran array.
 
 # Using StateFilterItem with the ACG (Automatic Code Generator)
+1. Add a column called `FILTER` to the column names in your spec file.
+1. For any row for which you want to use the `FILTER` feature, put `true`.
+1. For the other rows, make sure to leave the `FILTER` column blank (spaces between the `|` symbols).
+1. Make sure that you have declared a config called `CF` in the scope (procedure) where the "declare pointer" and "get pointers" files are included.
+
+If you look at the include files the ACG generates, you will notice the declarations for filtered variables are allocatable arrays and the procedure calls to get the variables are different. That's what it should be.
+
+Here is an example of a spec file:
+
+	schema_version: 2.0.0
+	component: ACG
+	category: IMPORT
+
+    #----------------------------------------------------------------------
+	 NAME | UNITS | DIMS | VLOC | FILTER | CONDITION | LONG_NAME
+
+    #----------------------------------------------------------------------
+	 ZLE  | m     | z    | E    | TRUE   | 1>0       | geopotential_height
+	 T    | K     | xy   | N    | TRUE   |           | air_temperature
+	 PLE  | Pa    | xyz  | E    |        |           | air_pressure
+
+In the row starting `PLE`, the `FILTER` column is empty. For that row, ACG will generate the standard code to declare and get the pointer. In the other two rows, the `FILTER` column has `TRUE`. For those rows, the declarations and procedures to get the variables will take on the new form to support filtering.
