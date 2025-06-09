@@ -25,6 +25,31 @@ My current `packages.yaml` is set as:
 
 ```yaml
 packages:
+
+  gcc:
+    externals:
+    - spec: gcc@13.3.0 languages='c,c++,fortran'
+      prefix: /usr
+      extra_attributes:
+        compilers:
+          c: /usr/bin/gcc
+          cxx: /usr/bin/g++
+          fortran: /usr/bin/gfortran
+        flags: {}
+        environment: {}
+        extra_rpaths: []
+    - spec: gcc@14.2.0 languages='c,c++,fortran'
+      prefix: /usr
+      extra_attributes:
+        compilers:
+          c: /usr/bin/gcc-14
+          cxx: /usr/bin/g++-14
+          fortran: /usr/bin/gfortran-14
+        flags: {}
+        environment: {}
+        extra_rpaths: []
+    buildable: false
+
   all:
     require: target=x86_64_v3
     providers:
@@ -68,31 +93,27 @@ packages:
     variants: +extdata2g +fargparse +pflogger +pfunit ~pnetcdf
 ```
 
+#### repos.yaml
+
+Spack is now split with packages in a separate repo. To be consistent, we manually
+clone and put it in a place easy to maintain. As such, our `repos.yaml` is:
+
+```yaml
+repos:
+  builtin:
+    git: git@github.com:spack/spack-packages.git
+    destination: /home/ubuntu/spack-packages
+  geosesm: /home/ubuntu/geosesm-spack
+```
+
 ### Building Packages
 
-We want all the dependencies of MAPL, so we need to do:
+We want all the dependencies of GEOS, so we need to do:
 ```
 spack install --only dependencies mapl
-spack install mepo
+spack install mepo openblas fms@2024.03
 ```
-This (should) get us everything that MAPL needs to build.
-
-NOTE: Make sure you are using ESMF 8.8.0. This is needed because of
-the sprintf issue Atanas found. It's triggered in ubuntu 24
-
-#### Additional Packages for GEOSgcm
-
-We might want to reuse this cache for GEOSgcm as well. As such we need extra packages:
-
-```
-spack install openblas
-```
-
-For GEOSgcm v12 we also need FMS
-
-```
-spack install fms@2024.03
-```
+This (should) get us everything that MAPL and GEOS needs to build.
 
 ### Building the Buildcache
 
@@ -115,7 +136,7 @@ spack concretize -f
 #### Add mirror for buildcache
 
 ```
-spack mirror add --oci-username mathomp4 --oci-password-variable MAPL_BUILDCACHE_TOKEN --unsigned geos-buildcache oci://ghcr.io/GEOS-ESM/geos-buildcache
+spack mirror add --oci-username mathomp4 --oci-password-variable GEOS_BUILDCACHE_TOKEN --unsigned geos-buildcache oci://ghcr.io/GEOS-ESM/geos-buildcache
 ```
 
 ### Pushing the Buildcache
