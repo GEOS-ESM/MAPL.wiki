@@ -285,7 +285,7 @@ mpirun -np 216 checkpoint_simulator.x --nx 6 --ny 6 --im_world 180 --lm 181
 The [`README.md`](https://github.com/GEOS-ESM/MAPL/blob/main/benchmarks/io/checkpoint_simulator/README.md) also details
 a way for users to use a configuration file to control `checkpoint_simulator.x`.
 
-## `restart_simulator.x`
+### `restart_simulator.x`
 
 `restart_simulator.x` is the read counterpart to `checkpoint_simulator.x`. It has all the same caveats as
 `checkpoint_simulator.x` such as needing to use `nx * ny * 6` MPI processes. However, the one main difference
@@ -303,7 +303,7 @@ you'd run `restart_simulator.x` as:
 mpirun -np 216 restart_simulator.x --nx 6 --ny 6 --im_world 180 --lm 181
 ```
 
-## `raw_bw.x`
+### `raw_bw.x`
 
 `raw_bw.x` is, as it says, a raw bandwidth simulator. It's options are much simpler compared to
 the above benchmark codes:
