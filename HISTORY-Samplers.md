@@ -1,10 +1,20 @@
 
 # Goal #
 
-The goal of MAPL History Sampler code is to output simulated (virtual) observations on the fly with GEOS model runs, eliminating the need for post processing model output. The output are real, highly accurate HofX calculations at model temporal resolutions, more advanced than conventional DA procedure for HofX. This time-dependent sampling functionality is needed by OSSE and is useful to both modeling and instrument community.
+The goal of MAPL History Sampler code is to output geophysical fields and simulated (virtual) observations on the fly with GEOS model runs, eliminating the need for post processing model output. Some of these output are real, highly accurate HofX computational results at model temporal resolutions, more advanced than results from conventional DA procedure. This time-dependent sampling functionality is needed by OSSE and is useful to both modeling and instrument community.
 
 
 # Types of samplers #
+
+
+| Types     |   Input Obs platforms|  Output geometry |  input file / frequency | Campaign |
+|:------------:|:-----------:|----------|---------|---|
+| **Station Sampler**      |  Aeronet, GHCND |     static   | text  |    |
+| **Trajectory Sampler**    |  Aircraft, Satellite |  time-dependent     | IODA / 6hr   | CAMP2EX, FIREXAQ   |
+| **Swath Sampler**         |  ATMS, Aqua, Terra     | time-dependent      | .nc4 / 6 min |  |
+| **Geostationary Sampler** |  ABI_geostationary |  static     | netCDF4   |  |
+| **Mask Sampler**          |  GOES-R         |   static on the cubed sphere    |  netCDF4 |   |
+
 
 We present how individual samplers can be exercised and the required settings
 in the HISTORY.rc file for each of them.
