@@ -22,7 +22,17 @@ Is used to produce geophysical variables at a set of time-independent
 geospatial coordinates corresponding to fixed ground stations 
 (for instance [NASA AERONET](https://aeronet.gsfc.nasa.gov/)  and NOAA GHCNd land surface stations [[ghcnd-stations.txt](https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/doc/ghcnd-stations.txt)]).
 
-### $\textcolor{green}{\textbf{Station sampler: list of stations}}$
+### Station sampler: list of stations
+
+$\textcolor{green}{\textbf{Station sampler: list of stations}}$
+
+
+### Trajectory sampler: understanding the value of Epoch
+
+<span style="color:green;"><strong>Trajectory sampler: understanding the value of <strong>Epoch</strong></strong></span>
+
+The parameter determines the output frequency of the trajectory collection.
+
 
 The user needs to provide a csv file to list all the stations of interest.
 Each row should have at least the following information:
