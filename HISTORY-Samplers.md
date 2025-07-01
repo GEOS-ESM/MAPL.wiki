@@ -7,7 +7,7 @@ The goal of MAPL History Sampler code is to output geophysical fields and simula
 # Types of samplers #
 
 
-| Types     |   Input Obs platforms|  Output geometry |  input file / frequency | Campaign |
+| Types     |   Input obs platforms|  Output geometry |  Input file / example frequency | Campaign |
 |:------------:|:-----------:|----------|---------|---|
 | **Station Sampler**      |  Aeronet, GHCND |     static   | text  |    |
 | **Trajectory Sampler**    |  Aircraft, Satellite |  time-dependent     | IODA / 6hr   | CAMP2EX, FIREXAQ   |
@@ -15,7 +15,7 @@ The goal of MAPL History Sampler code is to output geophysical fields and simula
 | **Geostationary Sampler** |  ABI_geostationary |  static     | netCDF4   |  |
 | **Mask Sampler**          |  GOES-R         |   static on the cubed sphere    |  netCDF4 |   |
 
-Among the five types of samplers, the station sampler and the geostationary sampler accept one input file with static geometry, while the trajectory sampler and the swath sampler process time-dependent geometry and accept file name templates (e.g., ATMS_20190731_2100.nc4). The required setting for each sampler type is specified in HISTORY.rc as detailed below.
+Among the five types of samplers, the station sampler and the geostationary sampler accept one input file with static geometry, while the trajectory sampler and the swath sampler process time-dependent geometry and accept file name templates with wild character (e.g., SNDR.J1.ATMS.%y4%m2%d2T%h2%n2*.nc). The required setting for each sampler type is specified in HISTORY.rc as detailed below.
 
 ## Station sampler ##
 Is used to produce geophysical variables at a set of time-independent
@@ -24,10 +24,6 @@ geospatial coordinates corresponding to fixed ground stations
 
 
 ### 🚦 Station sampler: list of stations
-
-
-$\textcolor{green}{\textbf{Station sampler: list of stations}}$
-
 
 The user needs to provide a csv file to list all the stations of interest.
 Each row should have at least the following information:
@@ -70,7 +66,8 @@ It obeys the line formatting:
 station_name, station_longitude, station_latitude
 ```
 
-### $\textcolor{green}{\textbf{Station sampler: settings in HISTORY.rc}}$
+
+### 🚦 Station sampler: settings in HISTORY.rc
 
 The `HISTORY.rc` file settings for the station sampler follow the same
 syntax as described in the [MAPL History Component](https://github.com/GEOS-ESM/MAPL/wiki/MAPL-History-Component) document.
@@ -155,7 +152,7 @@ aircraft.fields:
 ::
 ```
 
-## Trajectory sampler ##
+## Trajectory sampler (not recommended) ##
 
 The trajectory sampler is used to produce any geophysical variables at time-dependent geospatial specific points along a defined latitude-longitude path or trajectory 
 (corresponding to tracks of aircraft, balloons, ships or nadir-viewing spaceborne assets). 
@@ -186,7 +183,7 @@ orbit, with orbital propagators such as the Simplified General Perturbations-4 (
 see Vallado et al., 2006) used online for generating a sequence of geospatial locations.
 -->
 
-### $\textcolor{green}{\textbf{Trajectory sampler: settings in HISTORY.rc}}$
+### 🚦 Trajectory sampler: settings in HISTORY.rc
 
 To be able to use the trajectory sampler, it is important to set the following
 parameters in the `HISTORY.rc` file in any trajectory collection:
@@ -296,7 +293,7 @@ PLATFORM.atms_npp::                                                             
 
 </details>
 
-### $\textcolor{green}{\textbf{Trajectory sampler: understanding the value of \textbf{Epoch}}}$
+### 🚦 Trajectory sampler: understanding the value of Epoch
 
 The parameter `Epoch` is set (with the format `hhmmss`) in the collection 
 definition section of the HISTORY.rc file.
@@ -312,7 +309,8 @@ observation file will be available to write out data in the trajectory file.
 > [!NOTE] 
 > The experiment is not required to end before `obs_file_end`. As soon as no observation file is available, the code will stop producing trajectory files.
 
-### $\textcolor{green}{\textbf{How trajectory sampler outputs are produced}}$
+
+### 🚦 How trajectory sampler outputs are produced
 
 It is important to understand how the model produces the trajectory sampler outputs. 
 There are four `HISTORY.rc` trajectory sampler parameters that we need to focus on:
@@ -344,7 +342,7 @@ However, in cases when the observing system has a much higher resolution
 than the NR, it maybe more advantageous to use masked samplers and perform 
 any necessary interpolation offline. 
 
-### $\textcolor{green}{\textbf{Swath sampler: settings in HISTORY.rc}}$
+### 🚦 Swath sampler: settings in HISTORY.rc
 
 There are two groups of parameters in the HISTORY.rc file that need to
 be properly set to exercise the swath sampler.
@@ -416,7 +414,7 @@ Two particular parameters are required and needs our attention:
 
 </details>
 
-### $\textcolor{green}{\textbf{Swath sampler: understanding the value of Epoch}}$
+### 🚦 Swath sampler: understanding the value of Epoch
 
 The parameter `Epoch` is set (with the format `hhmmss`) in the observation 
 grid definition section of the HISTORY.rc file.
