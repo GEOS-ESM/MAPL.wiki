@@ -22,16 +22,11 @@ Is used to produce geophysical variables at a set of time-independent
 geospatial coordinates corresponding to fixed ground stations 
 (for instance [NASA AERONET](https://aeronet.gsfc.nasa.gov/)  and NOAA GHCNd land surface stations [[ghcnd-stations.txt](https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/doc/ghcnd-stations.txt)]).
 
-### Station sampler: list of stations
+
+### 🚦 Station sampler: list of stations
+
 
 $\textcolor{green}{\textbf{Station sampler: list of stations}}$
-
-
-### Trajectory sampler: understanding the value of Epoch
-
-<span style="color:green;"><strong>Trajectory sampler: understanding the value of <strong>Epoch</strong></strong></span>
-
-The parameter determines the output frequency of the trajectory collection.
 
 
 The user needs to provide a csv file to list all the stations of interest.
@@ -115,7 +110,7 @@ However, specific parameters are required to be able to exercise the station sam
 
 </details>
 
-## Trajectory sampler ##
+## Trajectory sampler (recommended default) ##
 
 A trajectory object is represented by a set of 4-D points, specified by space coordinates (lon, lat, height) and time coordinate. Conventional trajectories can come from aircrafts and balloons in the air and Argo objects in the ocean. Satellite observations used for the NWP purpose when converted to the JCSDA IODA format are also represented as trajectories, for example, these data can include observation from ATMS NOAA 22, AMSUA NOAA 19, GPS, IASI, SAT wind, etc.  The IODA files contain location index, and arrays of [lon, lat, height, time] indexed with location. These are the observation input for trajectory.
 
