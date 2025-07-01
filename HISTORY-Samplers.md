@@ -15,9 +15,7 @@ The goal of MAPL History Sampler code is to output geophysical fields and simula
 | **Geostationary Sampler** |  ABI_geostationary |  static     | netCDF4   |  |
 | **Mask Sampler**          |  GOES-R         |   static on the cubed sphere    |  netCDF4 |   |
 
-
-We present how individual samplers can be exercised and the required settings
-in the HISTORY.rc file for each of them.
+Among the five types of samplers, the station sampler and the geostationary sampler accept one input file with static geometry, while the trajectory sampler and the swath sampler process time-dependent geometry and accept file name templates (e.g., ATMS_20190731_2100.nc4). The required setting for each sampler type is specified in HISTORY.rc as detailed below.
 
 ## $\textcolor{blue}{\textbf{Station sampler}}$ ##
 Is used to produce geophysical variables at a set of time-independent
@@ -26,7 +24,7 @@ geospatial coordinates corresponding to fixed ground stations
 
 ### $\textcolor{green}{\textbf{Station sampler: list of stations}}$
 
-The user needs to create a csv file to list all the stations of interest.
+The user needs to provide a csv file to list all the stations of interest.
 Each row should have at least the following information:
 
 - station name
