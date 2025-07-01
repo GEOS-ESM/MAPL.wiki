@@ -17,7 +17,7 @@ The goal of MAPL History Sampler code is to output geophysical fields and simula
 
 Among the five types of samplers, the station sampler and the geostationary sampler accept one input file with static geometry, while the trajectory sampler and the swath sampler process time-dependent geometry and accept file name templates (e.g., ATMS_20190731_2100.nc4). The required setting for each sampler type is specified in HISTORY.rc as detailed below.
 
-## $\textcolor{blue}{\textbf{Station sampler}}$ ##
+## Station sampler ##
 Is used to produce geophysical variables at a set of time-independent
 geospatial coordinates corresponding to fixed ground stations 
 (for instance [NASA AERONET](https://aeronet.gsfc.nasa.gov/)  and NOAA GHCNd land surface stations [[ghcnd-stations.txt](https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/doc/ghcnd-stations.txt)]).
@@ -105,7 +105,7 @@ However, specific parameters are required to be able to exercise the station sam
 
 </details>
 
-## $\textcolor{blue}{\textbf{Trajectory sampler}}$ ##
+## Trajectory sampler ##
 
 A trajectory object is represented by a set of 4-D points, specified by space coordinates (lon, lat, height) and time coordinate. Conventional trajectories can come from aircrafts and balloons in the air and Argo objects in the ocean. Satellite observations used for the NWP purpose when converted to the JCSDA IODA format are also represented as trajectories, for example, these data can include observation from ATMS NOAA 22, AMSUA NOAA 19, GPS, IASI, SAT wind, etc.  The IODA files contain location index, and arrays of [lon, lat, height, time] indexed with location. These are the observation input for trajectory.
 
@@ -150,7 +150,7 @@ aircraft.fields:
 ::
 ```
 
-## $\textcolor{blue}{\textbf{Trajectory sampler (schema version 2)}}$ ##
+## Trajectory sampler ##
 
 The trajectory sampler is used to produce any geophysical variables at time-dependent geospatial specific points along a defined latitude-longitude path or trajectory 
 (corresponding to tracks of aircraft, balloons, ships or nadir-viewing spaceborne assets). 
@@ -327,7 +327,7 @@ The file written out will have the locations with an order based on time.
 There is an index variable that allows users to match points (latitude/longitude)
 to times.
 
-## $\textcolor{blue}{\textbf{Swath sampler}}$ ##
+## Swath sampler ##
 
 The swath sampler is used to produce geophysical at time-dependent geospatial 
 coordinates corresponding to the two-dimensional swath of an orbiting instrument. 
@@ -435,7 +435,7 @@ not slow down the experiments.__
 > [!WARNING] 
 > The value of `Epoch` should be the same as that of `frequency`. The larger is `Epoch` the longer it will take to create the swath output file.
 
-## $\textcolor{blue}{\textbf{Mask sampler}}$ ##
+## Mask sampler ##
 
 A masked sampler is used when the observing system has a much higher resolution 
 than the NR. 
