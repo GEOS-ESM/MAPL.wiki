@@ -107,14 +107,19 @@ However, specific parameters are required to be able to exercise the station sam
 
 </details>
 
-## Trajectory sampler (recommended default) ##
+## Trajectory sampler ##
 
-A trajectory object is represented by a set of 4-D points, specified by space coordinates (lon, lat, height) and time coordinate. Conventional trajectories can come from aircrafts and balloons in the air and Argo objects in the ocean. Satellite observations used for the NWP purpose when converted to the JCSDA IODA format are also represented as trajectories, for example, these data can include observation from ATMS NOAA 22, AMSUA NOAA 19, GPS, IASI, SAT wind, etc.  The IODA files contain location index, and arrays of [lon, lat, height, time] indexed with location. These are the observation input for trajectory.
+The trajectory sampler is used to produce geophysical variables at time-dependent geospatial specific points along a defined latitude-longitude-height path or trajectory (corresponding to tracks of aircraft, balloons, ships or nadir-viewing spaceborne assets). The goal is to provide a snapshot of atmospheric conditions as an object would experience them while moving through that path.  This input trajectory class can include both conventional and satellite observations. The supported input file format is the JCSDA IODA file, whose metadata contains location index and arrays of [lon, lat, height, time] as a function of location index. 
 
-When the GEOS model runs and creates snapshots of atmospheric states, the same information is recorded to all trajectory locations at this time step. The trajectory sampling is generated on the fly with AGCM and there is no post processing needed in the process. Physical variables available from AGCM and selected by the user can be extracted along the trajectory as accurate as the model time resolution can resolve. In essence, this trajectory sampling process computes HofX, or virtual observation as in the data assimilation, yet with high precisions from a model run.
 
 
 Two schema versons have been developed and implemented in MAPL for trajectory samplers. Schema version 1 is the default choice and the recommended version to users due to its convenient user interface and fast IO performance. An earlier version that utilizes fewer ESMF route handle for regridding purposes is named schema version 2, which can be still useful if memory usage become a bottleneck, possibly at about 1-km resolution. We focus on schema version 1.  Take aircraft trajectory as an example, here is example input to create the  trajectory samper collection.
+
+
+### 🚦 Trajectory sampler: schema version 1
+
+Schema version 1 is the default choice and the recommended version to users due to its convenient user interface and fast IO performance.
+
 
 ```
 COLLECTIONS:
@@ -152,7 +157,8 @@ aircraft.fields:
 ::
 ```
 
-## Trajectory sampler (not recommended) ##
+
+### 🚦 Trajectory sampler: schema version 2
 
 The trajectory sampler is used to produce any geophysical variables at time-dependent geospatial specific points along a defined latitude-longitude path or trajectory 
 (corresponding to tracks of aircraft, balloons, ships or nadir-viewing spaceborne assets). 
