@@ -116,9 +116,9 @@ The trajectory sampler is used to produce geophysical variables at time-dependen
 Two schema versons have been developed and implemented in MAPL for trajectory samplers. Schema version 1 is the default choice and the recommended version to users due to its convenient user interface and fast IO performance. An earlier version that utilizes fewer ESMF route handle for regridding purposes is named schema version 2, which can be still useful if memory usage become a bottleneck, possibly at about 1-km resolution. We focus on schema version 1.  Take aircraft trajectory as an example, here is example input to create the  trajectory samper collection.
 
 
-### 🚦 Trajectory sampler: schema version 1
+### 🚦 Trajectory sampler: schema.version 1
 
-Schema version 1 is the default choice and the recommended version to users due to its convenient user interface and fast IO performance.
+This is the recommended version to users due to its convenient user interface and fast IO performance. The `keyword` is `schema.version: 1` in HISTORY.rc file. An example is shown below. 
 
 
 ```
@@ -153,16 +153,17 @@ aircraft.restore_2_obs_vector: .true.
 aircraft.regrid_method:        'BILINEAR' ,
 aircraft.splitField:            1,
 aircraft.fields:
-                       'U'        , 'DYN'        , 'u'        ,
+                 'U'        , 'DYN'        , 'u'        ,
 ::
+
+schema.version: 1       #  1 : use individual traj sampler
+
 ```
 
 
-### 🚦 Trajectory sampler: schema version 2
+### 🚦 Trajectory sampler: schema.version 2
 
-The trajectory sampler is used to produce any geophysical variables at time-dependent geospatial specific points along a defined latitude-longitude path or trajectory 
-(corresponding to tracks of aircraft, balloons, ships or nadir-viewing spaceborne assets). 
-The goal is to provide a snapshot of atmospheric conditions as an object would experience them while moving through that path.
+This is a less commonly use feature. When the keyword `schema.version: 2` is present in HISTORY.rc, it instructs trajectory sampler to execute an early version of the code that concatenate and group multiple observation platforms into a single regridding route handle before separating the output streams into each platform. 
 
 To exercise the trajectory sampler, users must provide in 
 the `HISTORY.rc` file at least the following information:
