@@ -187,17 +187,6 @@ The `aircraft` collection itself contains a few important keywords:
 * `splitField`:  use 1 when the input field that contains an ungridded dimension needs to be split into multiple output fields.  Example: ` 'TOTEXTTAU'   , 'GOCART2G'    ,'TOTEXTTAU470;TOTEXTTAU550;TOTEXTTAU870',`
 
 
-For a 7.5-km GCM run with 30 trajectory sampler collections, we use [PFIO](https://github.com/GEOS-ESM/MAPL/wiki/PFIO:-a-High-Performance-Client-Server-I-O-Layer/) and set the following parameters in AGCM.rc and job submission script
-
-```
-set USE_IOSERVER      = 1
-NX: 24
-NY: 144
-IOSERVER_NODES: 4
-NUM_BACKEND_PES: 10    #  npes_backend_pernode
-#SBATCH --nodes=32 --ntasks-per-node=126
-```
-
 
 
 
@@ -386,6 +375,8 @@ However, in cases when the observing system has a much higher resolution
 than the NR, it maybe more advantageous to use masked samplers and perform 
 any necessary interpolation offline. 
 
+
+
 ### 🚦 Swath sampler: settings in HISTORY.rc
 
 There are two groups of parameters in the HISTORY.rc file that need to
@@ -401,9 +392,8 @@ __`GRID_LABELS` definition__
 - __var_name_lon__: Name of the longitude array in the observation file.
 - __var_name_lat__: Name of the latitude array in the observation file.
 - __tunit__: time unit in the format `seconds since YYYY-MM-DD hh:mm:ss`.
-- __obs_file_begin__: Beginning date (`YYYY-MM-DDThh:mm:ss`) of the availability of the observation files. At this particular date, there should be one.
-- __obs_file_end__: End date (`YYYY-MM-DDThh:mm:ss`) of the availability of the observation files. At this particular date, there should be one.
-- __obs_file_interval__: date/time interval (`yymmdd hhmmss`) between two consecutive observation files. This setting indicates what the code should expect. If an observation file does not exist at the expected date, the code has a mechanism to use the nearest file.
+- __obs_reftime__: a reference date (`YYYY-MM-DDThh:mm:ss`) where an observation file exists
+- __obs_frequency__: the date/time interval (`yymmdd hhmmss`) between two consecutive observation files. 
 - __Epoch__: The model output frequency in the format `hhmmss`. If not provided or set to `000000`, the code will crash.
 
 __Swath collection__
@@ -411,7 +401,7 @@ __Swath collection__
 The settings are the same as in any standard HISTORY.rc collection.
 Two particular parameters are required and needs our attention:
 
-- __observation_spec__: A string that needs to be set to `'Swath'` to select a swath sampler collection.
+- __sampler_type__: A string that needs to be set to `'swath'` to select a swath sampler collection.
 - __frequency__: the frequency of the swath output file in the format `hhmmss`. It should be exactly equal to `Epoch` in the swath grid definition, otherwise the code will crash.
 
 <details>
@@ -436,12 +426,11 @@ Two particular parameters are required and needs our attention:
   SwathGrid_ATMS.var_name_lat:    lat
   SwathGrid_ATMS.var_name_time:   obs_time_tai93
   SwathGrid_ATMS.tunit:          'seconds since 1993-01-01 00:00:00'
-  SwathGrid_ATMS.obs_file_begin: '2019-08-01T00:00:00'
-  SwathGrid_ATMS.obs_file_end:   '2019-11-01T23:00:00'
-  SwathGrid_ATMS.obs_file_interval:   '000000 000600'     # yymmdd  hhmmss
-  SwathGrid_ATMS.Epoch:           010000                  # hhmmss 
+  SwathGrid_ATMS.obs_reftime:    '2019-08-01T00:00:00'
+  SwathGrid_ATMS.obs_frequency:  '000000 000600'     # yymmdd  hhmmss
+  SwathGrid_ATMS.Epoch:           060000             # hhmmss
 
-  SNDR_ATMS.observation_spec:  'Swath'
+  SNDR_ATMS.sampler_type:      'swath'
   SNDR_ATMS.template:    '%y4%m2%d2_%h2%n2.nc4',
   SNDR_ATMS.format:      'CFIO',
   SNDR_ATMS.frequency:   010000
