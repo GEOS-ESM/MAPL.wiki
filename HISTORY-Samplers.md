@@ -593,9 +593,11 @@ __Key variables for a masked sampler collection__
 > [!NOTE] 
 > There is no restriction on the start and end time of the experiment. The code will produce files for the masked collection during the entire duration of the experiment using the settings of `frequency` and `duration`. The code uses the masked locations of the `obs_files` file to select the grid-points where the field values will be written out as a two dimensional array (time, location).
 
-
+<!-- 
 # $\textcolor{red}{\textbf{References}}$ #
+-->
 
+# References #
 - Atlas, R., 1997: `Atmospheric observations and experiments to assess their usefulness in data assimilation`. J. Meteor. Soc. Japan, 75, 111–130, [https://doi.org/10.2151/jmsj1965.75.1B_111](https://doi.org/10.2151/jmsj1965.75.1B_111).
 - Atlas, R., L. Bucci, B. Annane, R. Hoffman, and S. Murillo, 2015: `Observing system simulation experiments to assess the potential impact of new observing systems on hurricane forecasting`. Mar. Technol. Soc. J., 49, 140–148, [https://doi.org/10.4031/MTSJ.49.6.3](https://doi.org/10.4031/MTSJ.49.6.3).
 - Boukabara, S. A., and Coauthors, 2016: `Community Global Observing System Simulation Experiment (OSSE) Package (CGOP): Description and usage`. J. Atmos. Oceanic Technol., 33, 1759–1777, [https://doi.org/10.1175/JTECH-D-16-0012.1](https://doi.org/10.1175/JTECH-D-16-0012.1).
