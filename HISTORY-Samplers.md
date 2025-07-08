@@ -472,14 +472,55 @@ not slow down the experiments.__
 > The value of `Epoch` should be the same as that of `frequency`. The larger is `Epoch` the longer it will take to create the swath output file.
 
 
+## Geostation sampler ##
+
+The `Geostation sampler` interpolates GEOS output to image locations captured by geostationary satellites. It is currently configured for GOES-16-ABI instrument. This input schema comprises the grid definition using satellite specifications and the conventional HISTORY.rc collection setup to specify output files, frequency and fields, etc. An example input is shown below.
+
+```
+COLLECTIONS:
+ABI_M6C14_Geostation
+:: 
+GRID_LABELS:
+abi_grid_GOES16_M6C14
+::
+  abi_grid_GOES16_M6C14.GRID_TYPE:     XY
+  abi_grid_GOES16_M6C14.GRIDNAME:      ABI_Fixed_Grid
+  abi_grid_GOES16_M6C14.index_name_x:  x
+  abi_grid_GOES16_M6C14.index_name_y:  y
+  abi_grid_GOES16_M6C14.var_name_x:    x
+  abi_grid_GOES16_M6C14.var_name_y:    y
+  abi_grid_GOES16_M6C14.var_name_proj: goes_imager_projection
+  abi_grid_GOES16_M6C14.att_name_proj: longitude_of_projection_origin
+  abi_grid_GOES16_M6C14.thin_factor:   300
+  abi_grid_GOES16_M6C14.LM:            72
+  abi_grid_GOES16_M6C14.GRID_FILENAME: GOES-16-ABI/OR_ABI-L1b-RadF-M6C04_G16_s20192340800216_e20192340809524_c20192340809552.nc'
+ 
+ 
+  ABI_M6C14_Geostation.template:    '%y4%m2%d2_%h2%n2.nc4'
+  ABI_M6C14_Geostation.format:      'CFIO',
+  ABI_M6C14_Geostation.frequency:    060000,
+  ABI_M6C14_Geostation.grid_label:   abi_grid_GOES16_M6C14
+  ABI_M6C14_Geostation.fields:      'var2', 'Root',
+      'var3', 'Root'
+::
+```
+ 
+There are a few important factors to clarify for the keywords.
+
+* GRID_TYPE: choosing ‘XY’  means we will create a MAPL XY-grid using ESMF geometry. GOES-16 images are stored in rectangular matrix with certain values being masked out based on the projection algorithm. The XY-grid interpolates efficiently with the mask function.
+* GRIDNAME:    use 'ABI' as part of the keywords will invoke the MAPL XY-grid factory to read in `GRID_FILENAME` file that are of the ABI image type; other options have not been implemented.
+* GRID_FILENAME: the image data file
+* Variables that defines the metadata from GRID_FILENAME include `index_name_x/y, var_name_x/y, var_name_proj, att_name_proj`.
+* thin_factor: the factor to uniformly thin the obs data.  Because the ABI image has resolution from a few km to a few hundred meters, the interpolation is highly time-consuming.  We recommend user to choose thin_factor=300 for testing purposes.
+* LM: the number of levels for the output field, which should be the same as that in GEOS output fields which is the input for sampler
+
 
 
 ## Mask sampler ##
 
-A masked sampler is used when the observing system has a much higher resolution 
-than the NR. 
+Here the word `mask` means that given a geostationary image, we mask those points on cubed sphere that overlap with the image and those that forms the halo for the image.  A masked sampler is used when the observing system has a much higher resolution  than the NR. 
 In this case, gridded geophysical variables are masked in such a way that values
-are preserved at those grid-points that have been visited by the satellite, 
+are preserved at those grid-points that have been visited/imaged by the satellite, 
 with possibly the addition of a “halo” for aiding off-line interpolation, 
 with all other grid-points receiving a constant undefined value. 
 These gridded fields can be efficiently output using internal compression 
