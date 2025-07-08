@@ -455,10 +455,10 @@ It determines the output frequency of the swath collection and needs to be
 equal to the `frequency` parameter in the swath collection definition.
 The value of `Epoch` influences the experiments in many ways.
 
-First, the swath collection can only be produced if the starting and end times of
-an experiment fall between `obs_file_begin` minus `Epoch` and `obs_file_end`.
-If this condition is not met, the code will crash at some point because one
-observation file will be unavailable to write out data in the swath file.
+First, a swath grid will be generated only if there exists one observation file that 
+can be found according to model start time, Epoch, obs_reftime, and obs_frequency. 
+The code will crash if the swath grid fails to initialize.
+
 
 Secondly, the value of `Epoch` determines how many observations files will be used
 to gather locations (longitude and longitude pairs) that will all be included
@@ -470,6 +470,9 @@ not slow down the experiments.__
 
 > [!WARNING] 
 > The value of `Epoch` should be the same as that of `frequency`. The larger is `Epoch` the longer it will take to create the swath output file.
+
+
+
 
 ## Mask sampler ##
 
