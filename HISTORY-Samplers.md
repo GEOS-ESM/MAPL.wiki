@@ -9,11 +9,11 @@ The goal of MAPL History Sampler code is to output geophysical fields and simula
 
 | Types     |   Input obs platforms|  Output geometry |  Input file / example frequency | Campaign |
 |:------------:|:-----------:|----------|---------|---|
-| **Station Sampler**      |  Aeronet, GHCND |     static   | text  |    |
+| **Station Sampler**       |  Aeronet, GHCND      |     static   | text  |    |
 | **Trajectory Sampler**    |  Aircraft, Satellite |  time-dependent     | IODA / 6hr   | CAMP2EX, FIREXAQ   |
-| **Swath Sampler**         |  ATMS, Aqua, Terra     | time-dependent      | .nc4 / 6 min |  |
-| **Geostationary Sampler** |  ABI_geostationary |  static     | netCDF4   |  |
-| **Mask Sampler**          |  GOES-R         |   static on the cubed sphere    |  netCDF4 |   |
+| **Swath Sampler**         |  ATMS, Aqua, Terra   | time-dependent      | .nc4 / 6 min |  |
+| **Geostationary Sampler** |  ABI_geostationary   |  static     | netCDF4   |  |
+| **Mask Sampler**          |  GOES-R              |   static on the cubed sphere    |  netCDF4 |   |
 
 Among the five types of samplers, the station sampler and the geostationary sampler accept one input file with static geometry, while the trajectory sampler and the swath sampler process time-dependent geometry and accept file name templates with wild character (e.g., SNDR.J1.ATMS.%y4%m2%d2T%h2%n2*.nc). The required setting for each sampler type is specified in HISTORY.rc as detailed below.
 
@@ -230,7 +230,7 @@ orbit, with orbital propagators such as the Simplified General Perturbations-4 (
 see Vallado et al., 2006) used online for generating a sequence of geospatial locations.
 -->
 
-### 🚦 Trajectory sampler: settings in HISTORY.rc
+#### schema.version 2: settings in HISTORY.rc
 
 To be able to use the trajectory sampler, it is important to set the following
 parameters in the `HISTORY.rc` file in any trajectory collection:
@@ -239,7 +239,6 @@ parameters in the `HISTORY.rc` file in any trajectory collection:
 - __ObsPlatforms__: list of names (two consecutive names separated by a comma) of the different observation trajectories we want to produce outputs along.
 - __obs_file_begin__: date/time (in the format `YYYY-MM-DDThh:mm:ss`) for the beginning of the observation file. If not provided, the code will use the current date/time and will verify that a trajectory file exists on that specific date/time.
 - __obs_file_interval__: required parameter (in the format: `yymmdd hhmmss`) providing the date/time interval between two consecutive observation files.
-- __obs_file_end__: date/time (in the format `YYYY-MM-DDThh:mm:ss`) for the end of the observation file. If not provided, the code will use the current date/time plus 14 days.
 - __Epoch__: integer determining the output frequency in hours/minutes/seconds (in the format: `hhmmss`) .
 - __regrid_method__: A string specifying the regridding method (for instance `'BILINEAR'`, `'CONSERVATIVE'`) to be used to interpolate the model fields at the different stations.
 
@@ -280,24 +279,23 @@ PLATFORM.obs_traj::
 </details>
 
 > [!NOTE] 
-> Each observation file (derived from __file_name_template__) needs to have a list locations where each is identified in terms of a latitude, a longitude and a timestamp (date/time). The code will use the information to perform interpolations.
+> Each observation file (parsed from __file_name_template__) needs to have a list locations where each is identified in terms of a latitude, a longitude and a timestamp (date/time). The code will use the information to perform interpolations.
 
 <details>
 
-<summary><b>Sample HISTORY.rc settings for a trajectory sampler</b></summary>
+<summary><b>schema.version 2: HISTORY.rc settings for a trajectory sampler</b></summary>
 
 ```text
   COLLECTIONS:                            
   'jedi'                                 
   ::                                                                                                                   
  
-  jedi.sampler_spec:        trajectory                                                           
+  jedi.sampler_type:        trajectory                                                           
   jedi.ObsPlatforms:         aircraft atms_npp
   jedi.template:             '%y4%m2%d2_%h2%n2z.nc4',
   jedi.format:               'CFIO',
   jedi.obs_file_begin:       2019-07-31T21:00:00
   jedi.obs_file_interval:    '000000 060000'   
-  jedi.obs_file_end:         2019-11-01T00:00:00
   jedi.Epoch:                060000          
   jedi.regrid_method:        'BILINEAR' ,
 ::  
@@ -340,7 +338,7 @@ PLATFORM.atms_npp::                                                             
 
 </details>
 
-### 🚦 Trajectory sampler: understanding the value of Epoch
+#### Trajectory sampler: understanding the value of Epoch
 
 The parameter `Epoch` is set (with the format `hhmmss`) in the collection 
 definition section of the HISTORY.rc file.
@@ -357,17 +355,16 @@ observation file will be available to write out data in the trajectory file.
 > The experiment is not required to end before `obs_file_end`. As soon as no observation file is available, the code will stop producing trajectory files.
 
 
-### 🚦 How trajectory sampler outputs are produced
+#### How trajectory sampler outputs are produced
 
 It is important to understand how the model produces the trajectory sampler outputs. 
 There are four `HISTORY.rc` trajectory sampler parameters that we need to focus on:
 
 - __obs_file_begin__: Beginning date (`YYYY-MM-DDThh:mm:ss`) of the availability of the observation files. At this particular date, there should be one.
-- __obs_file_end__: End date (`YYYY-MM-DDThh:mm:ss`) of the availability of the observation files. At this particular date, there should be one.
 - __obs_file_interval__: date/time interval (`yymmdd hhmmss`) between two consecutive observation files. This setting indicates what the code should expect. If an observation file does not exist at the expected date, the code has a mechanism to use the nearest file.
 - __Epoch__: The model output frequency.
 
-The code takes __obs_file_begin__, __obs_file_end__, __obs_file_interval__ 
+The code takes __obs_file_begin__, __obs_file_interval__ 
 and the observation file template (__file_name_template__) to identify all 
 the available observation files. 
 The code will select all the files that fall with an __Epoch__, pull out
