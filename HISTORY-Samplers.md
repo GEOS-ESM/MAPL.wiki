@@ -181,7 +181,7 @@ airs_aqua.fields:
 ```
 
  
-The input from above contains one collection `aircraft` which is defined on one meta-grid `aircraft_GEOM`.  This grid uses `IODA` keyword defined in `Trajectory_Schema` to specify the metadata contained in the `file_name_template: …/aircraft.%y4%m2%d2T%h2%n2%S2Z.nc4`.  The `IODA` definition can be reused in other observation platform, since many JCSDA IODA files have the same metadata format.
+The input from above contains two collections `aircraft` and `airs_aqua`. The trajectory of `aircraft` is defined on one meta-grid `aircraft_GEOM`.  This grid uses `IODA` keyword defined in `Trajectory_Schema` to specify the metadata contained in the `file_name_template: …/aircraft.%y4%m2%d2T%h2%n2%S2Z.nc4`.  The `IODA` definition can be reused in other observation platform, since many JCSDA IODA files have the same metadata format.
 
 A few kyewords in Trajectory_Schema are noteworthy:
  
@@ -200,7 +200,7 @@ The `aircraft` collection itself contains a few important keywords:
 * `grid_label`: use the above defined grid from observation files
 * `template`:  same as in common HISTORY for output file
 * `format`:  ---
-* `Epoch`:  which equals to the frequency sampler uses to output interpolated fields, and which defines a time interval where the set of observation locations that correspond to this interval is used to define an effective output grid
+* `Epoch`:   it equals to the frequency sampler uses to output interpolated fields, and it sets up a time interval where the set of observation locations that correspond to this interval is used to define an effective output grid
 * `use_NWP_1_file`: for the NWP case, instruct the sampler to choose only one obs file for each Epoch time (i.e., the first file that matches `T0 + deltaT * integer`)
 * `restore_2_obs_vector`: only specify when `use_NWP_1_file = .true.`, if `true` will instruct the sampler to generate output fields with observation locations that is restored to the sequence of obs points that appear in the input file. Otherwise, the output obs locations will be in the order of time sequence. 
 * `splitField`:  use 1 when the input field that contains an ungridded dimension needs to be split into multiple output fields.  Example: ` 'TOTEXTTAU'   , 'GOCART2G'    ,'TOTEXTTAU470;TOTEXTTAU550;TOTEXTTAU870',`
