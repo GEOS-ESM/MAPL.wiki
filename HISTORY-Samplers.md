@@ -135,6 +135,9 @@ GRID_LABELS:
   aircraft_GEOM.schema:      IODA
   aircraft_GEOM.file_name_template:  /discover/nobackup/projects/gmao/aist-nr/data/ioda_reshuffle/%y4%m2%d2/geos_atmosphere/aircraft.%y4%m2%d2T%h2%n2%S2Z.nc4
 
+
+schema.version: 1       #  1 : use grid_label for traj sampler
+
 Trajectory_Schema::
 IODA.index:       Location                # name for index
 IODA.lon:         MetaData/longitude      #          lon
@@ -157,7 +160,7 @@ aircraft.fields:
                  'U'        , 'DYN'        , 'u'        ,
 ::
 
-schema.version: 1       #  1 : use grid_label for traj sampler
+
 
 ```
 
@@ -202,8 +205,8 @@ COLLECTIONS:
   jedi
 ::
 
-schema.version: 2    #  1 : use individual traj sampler (default)
-                     #  2 : use platform, supercollection
+schema.version: 2    #  1 : use grid_label for traj sampler (default)
+                     #  2 : use multiple platforms as a supercollection
 
 Trajectory_Schema::
 IODA.index:       Location                # name for index
@@ -233,8 +236,7 @@ PLATFORM.aircraft::
   ::
   GEOVALS_SCHEMA::
     fields::
-       var2 ,  "Root" ,
-       var3 ,  "Root" ,   'TOTEXTTAU470;TOTEXTTAU550;TOTEXTTAU870,'
+         'U',  'DYN', 'u' ,
     ::
   ::
 ::
@@ -245,8 +247,7 @@ PLATFORM.airs_aqua::
   ::
   GEOVALS_SCHEMA::
     fields::
-       var2 ,  "Root" ,
-       var3 ,  "Root" ,
+         'U',  'DYN', 'u' ,
     ::
   ::
 ::
