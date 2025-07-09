@@ -118,7 +118,8 @@ Two schema versons have been developed and implemented in MAPL for trajectory sa
 
 ### 🚦 Trajectory sampler: schema.version 1
 
-This is the recommended version to users due to its convenient user interface and fast IO performance. The `keyword` is `schema.version: 1` in HISTORY.rc file. An example is shown below. 
+
+`schema.version: 1` is the recommended version for trajectory sampler with fast IO performance.  An example input is shown below. 
 
 
 ```
@@ -156,7 +157,7 @@ aircraft.fields:
                  'U'        , 'DYN'        , 'u'        ,
 ::
 
-schema.version: 1       #  1 : use individual traj sampler
+schema.version: 1       #  1 : use grid_label for traj sampler
 
 ```
 
@@ -189,143 +190,73 @@ The `aircraft` collection itself contains a few important keywords:
 
 
 
-
 ### 🚦 Trajectory sampler: schema.version 2
 
-This is a less commonly use feature. When the keyword `schema.version: 2` is present in HISTORY.rc, it instructs trajectory sampler to execute an early version of the code that concatenate and group multiple observation platforms into a single regridding route handle before separating the output streams into each platform. 
+`schema.version 2` is a less used feature, 
+which concatenates and groups multiple observation platforms into a single collection, e.g., jedi.  
+Hence there is only one ESMF regridding route handle for multiple platforms, which reduces memory footprint.
+A practical example for input HISTORY.rc file using two obs. platforms are shown below.
 
-To exercise the trajectory sampler, users must provide in 
-the `HISTORY.rc` file at least the following information:
+```
+COLLECTIONS:
+  jedi
+::
 
-- A list of names of the trajectories to be considered for outputs.
-- The date/time range to produce outputs along trajectories. This applies to all trajectories.
-    - The range is specified through two parameters (beginning and end) in the format `YYYY-MM-DDThh:mm:ss`. 
-    - The experiment needs to start within that range, otherwise the code will abort.
-    - The outputs along a trajectory will only be written out within the range though the simulation may proceed.
-- The frequency of the outputs.
-- For each trajectory:
-    - A the full path to a netCDF file template. 
-       - The code will use the template to point to the actual netCDF file.
-       - The netCDF file contains a list of specific geolocated points that the code will use for the trajectory sampler.
-    - The list of fields to produce along each provided trajectory. The list is unique to each trajectory.
+schema.version: 2    #  1 : use individual traj sampler (default)
+                     #  2 : use platform, supercollection
 
+Trajectory_Schema::
+IODA.index:       Location                # name for index
+IODA.lon:         MetaData/longitude      #          lon
+IODA.lat:         MetaData/latitude       #          lat
+IODA.time:        MetaData/dateTime       #          time
+IODA.obs_reftime:     2019-07-31T21:00:00     # reference synoptic time
+IODA.obs_frequency:   '000000 060000'         # frequency of ioda files
+::
 
-We will now describe how the information are set in the HISTORY.rc file.
+  jedi.sampler_type:        trajectory
+  jedi.ObsPlatforms:        aircraft  airs_aqua
+  jedi.template:            '%y4%m2%d2_%h2%n2z.nc4',
+  jedi.format:              'CFIO',
+  jedi.schema:               IODA
+  jedi.Epoch:                060000            #  fixed integer format:  hhmmss
+  jedi.use_NWP_1_file:       .true.
+  jedi.restore_2_obs_vector: .true.
+  jedi.regrid_method:        'BILINEAR' ,
+  jedi.splitField:           1,
+::
 
-<!--
-This component can either be configured with an explicit list of
-coordinates, or by specifying a Two-Line Element (TLE) file describing an
-orbit, with orbital propagators such as the Simplified General Perturbations-4 (SGP4,
-see Vallado et al., 2006) used online for generating a sequence of geospatial locations.
--->
-
-#### schema.version 2: settings in HISTORY.rc
-
-To be able to use the trajectory sampler, it is important to set the following
-parameters in the `HISTORY.rc` file in any trajectory collection:
-
-- __sampler_spec__: A string that needs to be set to `'trajectory'` to select a trajectory sampler collection.
-- __ObsPlatforms__: list of names (two consecutive names separated by a comma) of the different observation trajectories we want to produce outputs along.
-- __obs_file_begin__: date/time (in the format `YYYY-MM-DDThh:mm:ss`) for the beginning of the observation file. If not provided, the code will use the current date/time and will verify that a trajectory file exists on that specific date/time.
-- __obs_file_interval__: required parameter (in the format: `yymmdd hhmmss`) providing the date/time interval between two consecutive observation files.
-- __Epoch__: integer determining the output frequency in hours/minutes/seconds (in the format: `hhmmss`) .
-- __regrid_method__: A string specifying the regridding method (for instance `'BILINEAR'`, `'CONSERVATIVE'`) to be used to interpolate the model fields at the different stations.
-
-The list of fields to be written out is not included in the
-the trajectory collection definition as it is customary in the HISTORY.rc file.
-For each trajectory set in the `ObsPlatforms` parameter, users must provide 
-additional variables to define at least the observation trajectory file template 
-(__file_name_template__) and the list of fields (__geovals_fields__) to produce along the defined trajectory.
-Assume that `obs_traj` is one value included in `ObsPlatforms`, 
-a template setting for the corresponding trajectory is below.
-
-<details>
-
-<summary><b>Sample settings to define trajectory information and field to produce</b></summary>
-
-```text
-PLATFORM.obs_traj::
+DEFINE_OBS_PLATFORM::
+PLATFORM.aircraft::
   IODA_SCHEMA::
-    index_name_x:     Location
-    var_name_lon:     MetaData/longitude
-    var_name_lat:     MetaData/latitude
-    var_name_time:    MetaData/dateTime
-    file_name_template:  FULL_PATH/obs_traj.%y4%m2%d2T%h2%n2%S2Z.nc4
-  :: 
+    file_name_template:  data/%y4%m2%d2/geos_atmosphere/aircraft.%y4%m2%d2T%h2%n2*Z.nc4
+  ::
   GEOVALS_SCHEMA::
-    geovals_fields::
-      'PHIS'       , 'AGCM'       , 'phis'       ,
-      'TROPT'      , 'AGCM'       ,    
-      'TS'         , 'SURFACE'    , 'ts'         , 
-      'TSOIL1'     , 'SURFACE'    ,   
-      'PS'         , 'DYN'        , 'ps'         ,    
-      'Q'          , 'MOIST'      , 'sphu'       ,
+    fields::
+       var2 ,  "Root" ,
+       var3 ,  "Root" ,   'TOTEXTTAU470;TOTEXTTAU550;TOTEXTTAU870,'
     ::
   ::
 ::
-```
 
-</details>
-
-> [!NOTE] 
-> Each observation file (parsed from __file_name_template__) needs to have a list locations where each is identified in terms of a latitude, a longitude and a timestamp (date/time). The code will use the information to perform interpolations.
-
-<details>
-
-<summary><b>schema.version 2: HISTORY.rc settings for a trajectory sampler</b></summary>
-
-```text
-  COLLECTIONS:                            
-  'jedi'                                 
-  ::                                                                                                                   
- 
-  jedi.sampler_type:        trajectory                                                           
-  jedi.ObsPlatforms:         aircraft atms_npp
-  jedi.template:             '%y4%m2%d2_%h2%n2z.nc4',
-  jedi.format:               'CFIO',
-  jedi.obs_file_begin:       2019-07-31T21:00:00
-  jedi.obs_file_interval:    '000000 060000'   
-  jedi.Epoch:                060000          
-  jedi.regrid_method:        'BILINEAR' ,
-::  
-
-DEFINE_OBS_PLATFORM::                                        
-
-PLATFORM.aircraft::
+PLATFORM.airs_aqua::
   IODA_SCHEMA::
-    index_name_x:     Location
-    var_name_lon:     MetaData/longitude
-    var_name_lat:     MetaData/latitude
-    var_name_time:    MetaData/dateTime
-    file_name_template:  /discover/nobackup/projects/gmao/aist-nr/data/ioda_reshuffle/%y4%m2%d2/geos_atmosphere/aircraft.%y4%m2%d2T%h2%n2%S2Z.nc4
-  ::      
+    file_name_template:  data/%y4%m2%d2/geos_atmosphere/airs_aqua.%y4%m2%d2T%h2%n2*Z.nc4
+  ::
   GEOVALS_SCHEMA::
-    geovals_fields::
-      'PHIS'       , 'AGCM'       , 'phis'       ,
-      'TROPT'      , 'AGCM'       ,    
-      'TS'         , 'SURFACE'    , 'ts'         , 
-    ::    
-  ::      
-:: 
+    fields::
+       var2 ,  "Root" ,
+       var3 ,  "Root" ,
+    ::
+  ::
+::
 
-PLATFORM.atms_npp::                                                                                IODA_SCHEMA::
-    index_name_x:     Location
-    var_name_lon:     MetaData/longitude
-    var_name_lat:     MetaData/latitude
-    var_name_time:    MetaData/dateTime
-    file_name_template:  /discover/nobackup/projects/gmao/aist-nr/data/ioda_reshuffle/%y4%m2%d2/geos_atmosphere/atms_npp.%y4%m2%d2T%h2%n2%S2Z.nc4
-  ::      
-  GEOVALS_SCHEMA::
-    geovals_fields::
-      'TSOIL1'     , 'SURFACE'    ,   
-      'PS'         , 'DYN'        , 'ps'         ,    
-      'Q'          , 'MOIST'      , 'sphu'       ,
-    ::    
-  ::      
-:: 
 ```
 
-</details>
+Note that our `jedi` collection contains two platforms: `aircraft` and `airs_aqua`, which are defined by 
+`PLATFORM.aircraft::` and `PLATFORM.airs_aqua::`. Each of the platform defines its own input `file_name_template` and output `fields` within the `GEOVALS_SCHEMA::` section.  `jedi.schema: IODA` is the keyword we use to define the common metadata contained in observation files. 
+
+
 
 #### Trajectory sampler: understanding the value of Epoch
 
@@ -334,34 +265,12 @@ definition section of the HISTORY.rc file.
 It determines the output frequency of the trajectory collection.
 The value of `Epoch` influences the experiments in many ways:
 
-- The trajectory collection can only be produced if the starting time of
-an experiment is greater than `obs_file_begin` minus `Epoch`.
-If this condition is not met, the code will crash because no
-observation file will be available to write out data in the trajectory file.
 - The value of `Epoch` is used by the code to identify the number of observations files available between two consecutive trajectory output time periods. The code reads the files to collect all the locations (lat/lon) and times, and writes in the trajectory collection, fields at those locations/times.
 
 > [!NOTE] 
-> The experiment is not required to end before `obs_file_end`. As soon as no observation file is available, the code will stop producing trajectory files.
+> Unlike `swath samper`, the `trajectory sampler` will not crash if observation files from one or more platforms could not be found on the disk. These platforms will be skipped during the code run.  
+This is needed because there are cases when a field campaign does not produce data on certain days. We choose not to disrupt the GCM run even if no sampler output is generated for trajectory. Users need to take caution to make sure observation files exist during certain time intervals to avoid consuming computing time without generating desired sampling output. 
 
-
-#### How trajectory sampler outputs are produced
-
-It is important to understand how the model produces the trajectory sampler outputs. 
-There are four `HISTORY.rc` trajectory sampler parameters that we need to focus on:
-
-- __obs_file_begin__: Beginning date (`YYYY-MM-DDThh:mm:ss`) of the availability of the observation files. At this particular date, there should be one.
-- __obs_file_interval__: date/time interval (`yymmdd hhmmss`) between two consecutive observation files. This setting indicates what the code should expect. If an observation file does not exist at the expected date, the code has a mechanism to use the nearest file.
-- __Epoch__: The model output frequency.
-
-The code takes __obs_file_begin__, __obs_file_interval__ 
-and the observation file template (__file_name_template__) to identify all 
-the available observation files. 
-The code will select all the files that fall with an __Epoch__, pull out
-all the locations (latitude/longitude/timestamp) from the files, 
-perform data interpolation on all those locations and write the results in a file.
-The file written out will have the locations with an order based on time.
-There is an index variable that allows users to match points (latitude/longitude)
-to times.
 
 ## Swath sampler ##
 
