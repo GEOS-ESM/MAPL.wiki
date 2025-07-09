@@ -125,15 +125,21 @@ Two schema versons have been developed and implemented in MAPL for trajectory sa
 ```
 COLLECTIONS:
   aircraft
+  airs_aqua
 ::
 
 GRID_LABELS: 
   aircraft_GEOM
+  airs_aqua_GEOM
 ::
 
   aircraft_GEOM.GRID_TYPE:   trajectory
   aircraft_GEOM.schema:      IODA
   aircraft_GEOM.file_name_template:  /discover/nobackup/projects/gmao/aist-nr/data/ioda_reshuffle/%y4%m2%d2/geos_atmosphere/aircraft.%y4%m2%d2T%h2%n2%S2Z.nc4
+
+  airs_aqua_GEOM.GRID_TYPE:   trajectory
+  airs_aqua_GEOM.schema:      IODA
+  airs_aqua_GEOM.file_name_template:  /discover/nobackup/projects/gmao/aist-nr/data/ioda_reshuffle/%y4%m2%d2/geos_atmosphere/airs_aqua.%y4%m2%d2T%h2%n2%S2Z.nc4
 
 
 schema.version: 1       #  1 : use grid_label for traj sampler
@@ -157,10 +163,20 @@ aircraft.restore_2_obs_vector: .true.
 aircraft.regrid_method:        'BILINEAR' ,
 aircraft.splitField:            1,
 aircraft.fields:
-                 'U'        , 'DYN'        , 'u'        ,
+                        'U'        , 'DYN'        , 'u'        ,
 ::
 
-
+airs_aqua.sampler_type:         trajectory
+airs_aqua.grid_label:           airs_aqua_GEOM
+airs_aqua.template:            '%y4%m2%d2_%h2%n2z.nc4',
+airs_aqua.format:              'CFIO',
+airs_aqua.Epoch:                060000            #  fixed integer format:  hhmmss
+airs_aqua.use_NWP_1_file:       .true.
+airs_aqua.restore_2_obs_vector: .true.
+airs_aqua.regrid_method:        'BILINEAR' ,
+airs_aqua.splitField:            1,
+airs_aqua.fields:
+                       'PHIS'       , 'AGCM'       , 'phis'       ,
 
 ```
 
@@ -169,7 +185,6 @@ The input from above contains one collection `aircraft` which is defined on one 
 
 A few kyewords in Trajectory_Schema are noteworthy:
  
-
 
 * `index`:  name for index in obs files
 * `lon`:  name for longitude in obs files
@@ -254,8 +269,7 @@ PLATFORM.airs_aqua::
 
 ```
 
-Note that our `jedi` collection contains two platforms: `aircraft` and `airs_aqua`, which are defined by 
-`PLATFORM.aircraft::` and `PLATFORM.airs_aqua::`. Each of the platform defines its own input `file_name_template` and output `fields` within the `GEOVALS_SCHEMA::` section.  `jedi.schema: IODA` is the keyword we use to define the common metadata contained in observation files. 
+Note that our `jedi` collection contains two platforms: `aircraft` and `airs_aqua`, which are defined by `PLATFORM.aircraft::` and `PLATFORM.airs_aqua::`. Each of the platform defines its own input `file_name_template` and output `fields` within the `GEOVALS_SCHEMA::` section.  `jedi.schema: IODA` is the keyword we use to define the common metadata contained in observation files. 
 
 
 
@@ -269,8 +283,7 @@ The value of `Epoch` influences the experiments in many ways:
 - The value of `Epoch` is used by the code to identify the number of observations files available between two consecutive trajectory output time periods. The code reads the files to collect all the locations (lat/lon) and times, and writes in the trajectory collection, fields at those locations/times.
 
 > [!NOTE] 
-> Unlike `swath samper`, the `trajectory sampler` will not crash if observation files from one or more platforms could not be found on the disk. These platforms will be skipped during the code run.  
-This is needed because there are cases when a field campaign does not produce data on certain days. We choose not to disrupt the GCM run even if no sampler output is generated for trajectory. Users need to take caution to make sure observation files exist during certain time intervals to avoid consuming computing time without generating desired sampling output. 
+> Unlike `swath samper`, the `trajectory sampler` will not crash if observation files from one or more platforms could not be found on the disk. These platforms will be skipped during the code run. This is needed because there are cases when a field campaign does not produce data on certain days. We choose not to disrupt the GCM run even if no sampler output is generated for trajectory. Users need to take caution to make sure observation files exist during certain time intervals to avoid consuming computing time without generating desired sampling output. 
 
 
 ## Swath sampler ##
