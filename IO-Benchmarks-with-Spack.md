@@ -321,7 +321,7 @@ the above benchmark codes:
 
 The "best" way to run `raw_bw.x` is often in a bash script in a loop like:
 ```
-mpirun -np 6 $INSTALLDIR/bin/raw_bw.x --nx 4 --n_levs 1 --n_writers 1 --n_tries 1 | head -1
+mpirun -np 6 $INSTALLDIR/bin/raw_bw.x --nx 4 --n_levs 1 --n_writers 1 --n_tries 1 | head -2
 for n_writers in 24 30 36 42 48 54 60 66 72 78 84 90 96 102 108 114 120
 do
    mpirun -np 120 $INSTALLDIR/bin/raw_bw.x --nx 1440 --n_levs 181 --n_writers $n_writers --n_tries 3 | tail -1
@@ -331,6 +331,7 @@ done
 The script above is running a c1440 cube-sphere resolution and varying the number of writers from 24 to 120. The "first"
 `mpirun` you see is actually just there to make a header for the output:
 ```
+ Tested with file type: binary
         NX,    # levs, # writers,     write (GB),    packet (GB),       Time (s), Eff. BW (GB/s), Avg. BW (GB/s), Rel. Std. Dev.
       1440,       181,        24,         9.0077,         0.3753,         0.7240,        12.4412,         0.5184,         0.3103
       1440,       181,        30,         9.0077,         0.3003,         0.6610,        13.6281,         0.4543,         0.1406
