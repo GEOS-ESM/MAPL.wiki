@@ -180,7 +180,7 @@ The derived entries consist of a key for the variable name to fill and two eleme
 ```
 Derived:
    variable_name_in_field:
-      expression: character string
+      function: character string
       sample: either sample label or map with sampling options, optional
 ```
 
