@@ -75,9 +75,7 @@ packages:
     # seem to want that with parallel. Hmm.
   netcdf-c:
     variants: +dap
-    #variants: +hdf4 +dap
   esmf:
-    #variants: ~pnetcdf ~xerces ~external-parallelio
     variants: ~pnetcdf ~xerces
   cdo:
     variants: ~proj ~fftw3
