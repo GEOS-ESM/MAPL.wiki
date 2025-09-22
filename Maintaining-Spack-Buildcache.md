@@ -127,7 +127,7 @@ spack env activate -p geos-buildcache
 #### Add Packages to Environment
 
 ```
-spack install --add esmf gftl gftl-shared fargparse pflogger pfunit yafyaml ecbuild udunits mepo openblas fms@2024.03
+spack install --add esmf@8.9.0 gftl gftl-shared fargparse pflogger pfunit yafyaml ecbuild udunits mepo openblas fms@2024.03
 spack concretize -f
 ```
 
@@ -142,3 +142,48 @@ spack mirror add --oci-username mathomp4 --oci-password-variable GEOS_BUILDCACHE
 ```
 spack buildcache push --update-index oci://ghcr.io/GEOS-ESM/geos-buildcache
 ```
+
+## ESMF 9
+
+There is now a need to have ESMF 9 in a buildcache. But, testing shows that you
+can't really have two versions of ESMF in the same Spack environment. You should, but
+the fact that ESMF v9.0.0b03 is not a "real" release but a git commit makes it tricky.
+
+So, let's make a *new* Spack environment and buildcache just for ESMF 9.
+
+### Add ESMF 9 to Spack
+
+First, I did `spack edit esmf` and added the 9.0.0b03 version to the package.py file (see below).
+
+```diff
+diff --git a/repos/spack_repo/builtin/packages/esmf/package.py b/repos/spack_repo/builtin/packages/esmf/package.py
+index 0db3a6a22e..183b4953fb 100644
+--- a/repos/spack_repo/builtin/packages/esmf/package.py
++++ b/repos/spack_repo/builtin/packages/esmf/package.py
+@@ -31,6 +31,7 @@ class Esmf(MakefilePackage, PythonExtension):
+     # Develop is a special name for spack and is always considered the newest version
+     version("develop", branch="develop")
+     # generate chksum with 'spack checksum esmf@x.y.z'
++    version("9.0.0b03", tag="v9.0.0b03")
+     version("8.9.0", sha256="586e0101d76ff9842d9ad43567fae50317ee794d80293430d9f1847dec0eefa5")
+     version("8.8.1", sha256="b0acb59d4f000bfbdfddc121a24819bd2a50997c7b257b0db2ceb96f3111b173")
+     version("8.8.0", sha256="f89327428aeef6ad34660b5b78f30d1c55ec67efb8f7df1991fdaa6b1eb3a27c")
+```
+
+### Create New Spack Environment
+
+```
+spack env create geos-buildcache-esmf9
+spack env activate -p geos-buildcache-esmf9
+```
+
+### Add ESMF 9 to Environment and make Buildcache
+
+```
+spack install --add esmf@9.0.0b03 gftl gftl-shared fargparse pflogger pfunit yafyaml ecbuild udunits mepo openblas fms@2024.03
+spack concretize -f
+
+spack mirror add --oci-username mathomp4 --oci-password-variable GEOS_BUILDCACHE_TOKEN --unsigned geos-buildcache-esmf9 oci://ghcr.io/GEOS-ESM/geos-buildcache-esmf9
+spack buildcache push --update-index oci://ghcr.io/GEOS-ESM/geos-buildcache-esmf9
+```
+
