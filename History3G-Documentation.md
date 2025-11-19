@@ -18,6 +18,7 @@ active_collections:
 
 #  geoms
 A one or more valid supported MAPL3 geometries can be specified here. These can be used to tell a collection an alternative geometry (such as another grid like a lat-lon or cubed sphere) other than the geometry of the component that produces the export to be written.
+WE RECOMMEND MAKING AND ANCHOR FOR EACH ENTRY
 Here are a few examples.
 ```
 geoms:
@@ -29,15 +30,19 @@ geoms:
        dateline: DC
 ```
 # time_specs
-The time_specs consists of a set of maps, each of which can be used in a collection to specify any temporal related information to use in the collection related to the frequency of output. Each map supports the following keywords
+The time_specs consists of a set of maps, each of which can be used in a collection to specify any temporal related information to use in the collection related to the frequency of output. 
+
+WE RECOMMEND MAKING AND ANCHOR FOR EACH ENTRY
+
+Each map supports the following keywords
 - `frequency`: this is the frequency of output as an ISO time internal
 - `ref_time`: this is the output time the frequency is relative to as an ISO time. If not specified it defaults to 0z of a day
 
 # collections
 The collections section supports the following keywords
-- `template`
-- `geom`
-- `time_spec`
+- `template`: this is a grads template. In addition we have added the a %c token which is the collection name
+- `geom`: this is either a yaml map that defines the geometry or a reference to an anchor (see section on anchors)
+- `time_spec` this is either a yaml map that specifies the time handling or a reference to an anchor (see section on anchors)
 - `var_list`
 
 ## Use of Anchors in collections
