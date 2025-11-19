@@ -1,5 +1,3 @@
-# Introduction
-
 # Overall Structure of YAML File
 The yaml file can have the following top level keys
 - geoms
