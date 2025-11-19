@@ -43,9 +43,12 @@ The collections section supports the following keywords
 - `template`: this is a grads template. In addition we have added the a %c token which is the collection name
 - `geom`: this is either a yaml map that defines the geometry or a reference to an anchor (see section on anchors)
 - `time_spec` this is either a yaml map that specifies the time handling or a reference to an anchor (see section on anchors)
-- `var_list`
+- `var_list`: The list of variables to be written, see section on the `var_list`
 
 ## Use of Anchors in collections
+We highly recommend using anchors for the geom and time_spec and using those. See the example at the end.
+
+## `var_list`
 
 # Complete Example File
 ```
