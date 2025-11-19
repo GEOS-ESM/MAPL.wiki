@@ -49,6 +49,13 @@ The collections section supports the following keywords
 We highly recommend using anchors for the geom and time_spec and using those. See the example at the end.
 
 ## `var_list`
+The var list consists of an entry for each item from a component you wish to write in the export. For each item you specify a map with the following format:
+
+`alias: {expr: export_short_name.component_name}`
+
+The key is the alias you wish the variable to be named in the file. The expr is the expression you wish to write. If you just want a single variable you just put that variable. The variable follows the convention that you specify the short name, a dot, and the component_name
+
+If you have a vector you are writing the alias should be a list of 2 names, i.e. `[U,V]`
 
 # Complete Example File
 ```
@@ -73,7 +80,7 @@ collections:
     geom: *geom1
     time_spec: *one_hour
     var_list:
-      [U,V]: {expr:UV}
-      bar: {expr: E_2}
+      [U,V]: {expr: UV.dyn}
+      QV: {expr: Q.moist}
 ```
   
