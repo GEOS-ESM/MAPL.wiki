@@ -24,4 +24,30 @@ active_collections:
 
 ## Use of Anchors in collections
 
+# Complete Example File
+```
+geoms:
+  geom1: &geom1
+    class: latlon
+    im_world: 20
+    jm_world: 15
+    pole: PC
+    dateline: DC
+
+active_collections:
+  - test
+
+time_specs:
+  three_hour: &one_hour
+    frequency: PT1H
+
+collections:
+  test:
+    template: "%c.nc4"
+    #geom: *geom1
+    time_spec: *one_hour
+    var_list:
+      [U,V]: {expr:UV}
+      bar: {expr: E_2}
+```
   
