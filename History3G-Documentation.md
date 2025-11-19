@@ -17,7 +17,17 @@ active_collections:
 ```
 
 #  geoms
-
+A one or more valid supported MAPL3 geometries can be specified here. These can be used to tell a collection an alternative geometry (such as another grid like a lat-lon or cubed sphere) other than the geometry of the component that produces the export to be written.
+Here are a few examples.
+```
+geoms:
+   lat_lon_example:
+       class: latlon
+       im_world: 180
+       jm_world: 91
+       pole: PC
+       dateline: DC
+```
 # time_specs
 The time_specs consists of a set of maps, each of which can be used in a collection to specify any temporal related information to use in the collection related to the frequency of output. Each map supports the following keywords
 - `frequency`: this is the frequency of output as an ISO time internal
