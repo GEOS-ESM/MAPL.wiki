@@ -19,6 +19,9 @@ active_collections:
 #  geoms
 
 # time_specs
+The time_specs consists of a set of maps, each of which can be used in a collection to specify any temporal related information to use in the collection related to the frequency of output. Each map supports the following keywords
+- `frequency`: this is the frequency of output as an ISO time internal
+- `ref_time`: this is the output time the frequency is relative to as an ISO time. If not specified it defaults to 0z of a day
 
 # collections
 The collections section supports the following keywords
