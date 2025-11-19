@@ -55,7 +55,7 @@ The var list consists of an entry for each item from a component you wish to wri
 
 The key is the alias you wish the variable to be named in the file. The expr is the expression you wish to write. If you just want a single variable you just put that variable. The variable follows the convention that you specify the short name, a dot, and the component_name
 
-If you have a vector you are writing the alias should be a list of 2 names, i.e. `[U,V]`
+If you have a vector you do ...
 
 # Complete Example File
 ```
