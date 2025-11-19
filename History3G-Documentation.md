@@ -43,8 +43,8 @@ time_specs:
 
 collections:
   test:
-    template: "%c.nc4"
-    #geom: *geom1
+    template: "%c_%y4%m2%d2_%h2%n2z.nc4"
+    geom: *geom1
     time_spec: *one_hour
     var_list:
       [U,V]: {expr:UV}
