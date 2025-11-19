@@ -79,7 +79,6 @@ collections:
     geom: *geom1
     time_spec: *six_hour
     var_list:
-      [U,V]: {expr: UV.dyn}
       QV: {expr: Q.moist}
 ```
   
