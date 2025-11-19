@@ -21,6 +21,11 @@ active_collections:
 # time_specs
 
 # collections
+The collections section supports the following keywords
+- `template`
+- `geom`
+- `time_spec`
+- `var_list`
 
 ## Use of Anchors in collections
 
