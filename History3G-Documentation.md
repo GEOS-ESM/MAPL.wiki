@@ -71,14 +71,15 @@ active_collections:
   - test
 
 time_specs:
-  three_hour: &one_hour
-    frequency: PT1H
+  three_hour: &six_hour
+    frequency: PT6H
+    ref_time: T21:00:00
 
 collections:
   test:
     template: "%c_%y4%m2%d2_%h2%n2z.nc4"
     geom: *geom1
-    time_spec: *one_hour
+    time_spec: *six_hour
     var_list:
       [U,V]: {expr: UV.dyn}
       QV: {expr: Q.moist}
