@@ -164,7 +164,7 @@ index 0db3a6a22e..183b4953fb 100644
      # Develop is a special name for spack and is always considered the newest version
      version("develop", branch="develop")
      # generate chksum with 'spack checksum esmf@x.y.z'
-+    version("9.0.0b03", tag="v9.0.0b03")
++    version("9.0.0b08", tag="v9.0.0b08")
      version("8.9.0", sha256="586e0101d76ff9842d9ad43567fae50317ee794d80293430d9f1847dec0eefa5")
      version("8.8.1", sha256="b0acb59d4f000bfbdfddc121a24819bd2a50997c7b257b0db2ceb96f3111b173")
      version("8.8.0", sha256="f89327428aeef6ad34660b5b78f30d1c55ec67efb8f7df1991fdaa6b1eb3a27c")
@@ -173,6 +173,7 @@ index 0db3a6a22e..183b4953fb 100644
 ### Create New Spack Environment
 
 ```
+spack env deactivate
 spack env create geos-buildcache-esmf9
 spack env activate -p geos-buildcache-esmf9
 ```
@@ -180,7 +181,7 @@ spack env activate -p geos-buildcache-esmf9
 ### Add ESMF 9 to Environment and make Buildcache
 
 ```
-spack install --add esmf@9.0.0b03 gftl gftl-shared fargparse pflogger pfunit yafyaml ecbuild udunits mepo openblas fms@2024.03
+spack install --add esmf@9.0.0b08 gftl gftl-shared fargparse pflogger pfunit yafyaml ecbuild udunits mepo openblas fms@2024.03
 spack concretize -f
 
 spack mirror add --oci-username mathomp4 --oci-password-variable GEOS_BUILDCACHE_TOKEN --unsigned geos-buildcache-esmf9 oci://ghcr.io/GEOS-ESM/geos-buildcache-esmf9
