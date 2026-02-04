@@ -49,7 +49,7 @@ We highly recommend using anchors for the geom and time_spec and using those. Se
 ## `var_list`
 The var list consists of an entry for each item from a component you wish to write in the export. For each item you specify a map with the following format:
 
-`alias: {expr: export_short_name.component_name}`
+`alias: {expr: component_name.export_short_name}`
 
 The key is the alias you wish the variable to be named in the file. The expr is the expression you wish to write. If you just want a single variable you just put that variable. The variable follows the convention that you specify the short name, a dot, and the component_name
 
