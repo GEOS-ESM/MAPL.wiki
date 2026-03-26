@@ -37,7 +37,7 @@ Each map supports the following keywords
 - `ref_datetime`: This is a ISO-like time template used to create the reference time (otherwise known as the first ring time) for the run alarm to control when the collection is written. See more details below. If not specified it defaults to 0z of a day
 
 ## ref_datetime
-This is an ISO-like time template that is used to create the reference time (or first ring time) for the alarm that in conjunction wit the frequency controls when a collection will write. It has the following form `YYYY-MM-DDTHH:NN:SS` and you substitute STARTING FROM THE RIGHT any values you want to use when the reference time is created. Any values now replaced are simply taken from the current time of the History clock when the application is started.
+This is an ISO-like time template that is used to create the reference time (or first ring time) for the alarm that in conjunction wit the frequency controls when a collection will write. It has the following form `YYYY-MM-DDTHH:NN:SS` and you substitute STARTING FROM THE RIGHT any values you want to use when the reference time is created. Any values not replaced are simply taken from the current time of the History clock when the application is started.
 
 Let's go through a few examples that will hopefully make this clear. 
 
