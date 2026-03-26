@@ -34,7 +34,18 @@ WE RECOMMEND MAKING AND ANCHOR FOR EACH ENTRY
 
 Each map supports the following keywords
 - `frequency`: this is the frequency of output as an ISO time internal
-- `ref_time`: this is the output time the frequency is relative to as an ISO time. If not specified it defaults to 0z of a day
+- `ref_datetime`: This is a ISO-like time template used to create the reference time (otherwise known as the first ring time) for the run alarm to control when the collection is written. See more details below. If not specified it defaults to 0z of a day
+
+## ref_datetime
+This is an ISO-like time template that is used to create the reference time (or first ring time) for the alarm that in conjunction wit the frequency controls when a collection will write. It has the following form `YYYY-MM-DDTHH:NN:SS` and you substitute STARTING FROM THE RIGHT any values you want to use when the reference time is created. Any values now replaced are simply taken from the current time of the History clock when the application is started.
+
+Let's go through a few examples that will hopefully make this clear. 
+
+Let's suppose you want output every 24 hours, relative to 21z. You would use the following for the ref_datetime `YYYY-MM-DDT21:00:00`. In others words you want the first ring time of the alarm to be on 21z of any day.
+
+Now suppose you want a monthly average from the first of the month. The frequency would be `P1M` you want output once per calendar month. The ref_datetime would be `YYYY-MM-01T00:00:00` so the alarm is relative to 0z of the first day of any month.
+
+Finally suppose you wanted to do a DJF average and other 3 month periods such as MAM or JJA. You would set the frequency to `P3M` so 3 calendar months and the ref time to be `YYYY-12-01T:00:00:00`, you want a starting time for the alarm to be December 1st at 0z of any year.
 
 # collections
 The collections section supports the following keywords
@@ -49,7 +60,7 @@ We highly recommend using anchors for the geom and time_spec and using those. Se
 ## `var_list`
 The var list consists of an entry for each item from a component you wish to write in the export. For each item you specify a map with the following format:
 
-`alias: {expr: component_name.export_short_name}`
+`alias: {source: component_name.export_short_name}`
 
 The key is the alias you wish the variable to be named in the file. The expr is the expression you wish to write. If you just want a single variable you just put that variable. The variable follows the convention that you specify the short name, a dot, and the component_name
 
@@ -79,6 +90,6 @@ collections:
     geom: *geom1
     time_spec: *six_hour
     var_list:
-      QV: {expr: Q.moist}
+      QV: {source: Q.moist}
 ```
   
