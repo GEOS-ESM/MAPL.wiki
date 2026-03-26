@@ -71,7 +71,7 @@ active_collections:
 time_specs:
   three_hour: &six_hour
     frequency: PT6H
-    ref_time: T21:00:00
+    ref_datetime: YYYY-MM-DDT21:00:00
 
 collections:
   test:
