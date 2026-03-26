@@ -34,7 +34,7 @@ WE RECOMMEND MAKING AND ANCHOR FOR EACH ENTRY
 
 Each map supports the following keywords
 - `frequency`: this is the frequency of output as an ISO time internal
-- `ref_datetime`: This is a ISO-like time template used to create the reference time (otherwise known as the first ring time) for the run alarm to control when the collection is written. See more details below. If not specified it defaults to 0z of any day
+- `ref_datetime`: This is a ISO-like time template used to create the reference time (otherwise known as the first ring time) for the run alarm to control when the collection is written. See more details below. If not specified it defaults to 0z of any day, in other words, it would be 0z of the day your application started.
 
 ## ref_datetime
 This is an ISO-like time template that is used to create the reference time (or first ring time) for the alarm that in conjunction wit the frequency controls when a collection will write. It has the following form `YYYY-MM-DDTHH:NN:SS` and you substitute STARTING FROM THE RIGHT any values you want to use when the reference time is created. Any values not replaced are simply taken from the current time of the History clock when the application is started.
@@ -45,7 +45,9 @@ Let's suppose you want output every 24 hours, relative to 21z. You would use the
 
 Now suppose you want a monthly average from the first of the month. The frequency would be `P1M` you want output once per calendar month. The ref_datetime would be `YYYY-MM-01T00:00:00` so the alarm is relative to 0z of the first day of any month.
 
-Finally suppose you wanted to do a DJF average and other 3 month periods such as MAM or JJA. You would set the frequency to `P3M` so 3 calendar months and the ref time to be `YYYY-12-01T:00:00:00`, you want a starting time for the alarm to be December 1st at 0z of any year.
+Finally suppose you wanted to do a DJF average and other 3 month periods such as MAM or JJA. You would set the frequency to `P3M` so 3 calendar months and the ref time to be `YYYY-12-01T00:00:00`, you want a starting time for the alarm to be December 1st at 0z of any year.
+
+Note as was said above the default is `YYYY-MM-DDT00:00:00` so by default the initial time for any collection is 0z of the day you start running the application.
 
 # collections
 The collections section supports the following keywords
