@@ -2,7 +2,7 @@
 
 The overall instructions for the MAPL tutorials can be found in this [README](https://github.com/GEOS-ESM/MAPL/blob/main/docs/tutorial/README.md).
 
-It will detail how to run the tutorials. Note each tutorial case has its own readme in the corresponding tutorial directory. For example the README for the first tutorial is [here](https://github.com/GEOS-ESM/MAPL/blob/main/tutorial/mapl_tutorials/hello_world/README.md)
+It will detail how to run the tutorials. Note each tutorial case has its own readme in the corresponding tutorial directory. For example the README for the first tutorial is [here](https://github.com/GEOS-ESM/MAPL/blob/main/docs/tutorial/mapl_tutorials/hello_world/README.md)
 
 ## Running on your Local Machine or NASA Computing Center
 If you can and have built MAPL either on a NASA computer resource like NCCS or NAS, or have built MAPL on your local Linux or MacOS machine, you can just play with and run the tutorials that resource. There is no need bother with the rest of this page on running in a container. That is for people who can not build MAPL themselves. Just go to the README.md and start there.
