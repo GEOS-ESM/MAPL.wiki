@@ -104,15 +104,6 @@ repos:
   geosesm: /home/ubuntu/geosesm-spack
 ```
 
-### Building Packages
-
-We want all the dependencies of GEOS, so we need to do:
-```
-spack install --only dependencies mapl
-spack install mepo openblas fms@2024.03
-```
-This (should) get us everything that MAPL and GEOS needs to build.
-
 ### Building the Buildcache
 
 #### Create Spack Environment
@@ -127,8 +118,14 @@ spack env activate -p geos-buildcache
 #### Add Packages to Environment
 
 ```
-spack install --add esmf@8.9.0 gftl gftl-shared fargparse pflogger pfunit yafyaml ecbuild udunits mepo openblas fms@2024.03
-spack concretize -f
+spack spec geosgcm-deps ^esmf@8.9.1
+```
+
+Check to make sure that has the right ESMF version. Then:
+
+```
+spack add geosgcm-deps ^esmf@8.9.1
+spack install geosgcm-deps ^esmf@8.9.1
 ```
 
 #### Add mirror for buildcache
@@ -157,17 +154,17 @@ First, I did `spack edit esmf` and added the 9.0.0b03 version to the package.py 
 
 ```diff
 diff --git a/repos/spack_repo/builtin/packages/esmf/package.py b/repos/spack_repo/builtin/packages/esmf/package.py
-index 0db3a6a22e..183b4953fb 100644
+index 295f2c42de..1b20392bdc 100644
 --- a/repos/spack_repo/builtin/packages/esmf/package.py
 +++ b/repos/spack_repo/builtin/packages/esmf/package.py
-@@ -31,6 +31,7 @@ class Esmf(MakefilePackage, PythonExtension):
+@@ -33,6 +33,7 @@ class Esmf(MakefilePackage, PythonExtension):
      # Develop is a special name for spack and is always considered the newest version
      version("develop", branch="develop")
-     # generate chksum with 'spack checksum esmf@x.y.z'
-+    version("9.0.0b08", tag="v9.0.0b08")
+     # generate chksum with 'spack checksum esmf x.y.z'
++    version("9.0.0b11", tag="v9.0.0b11")
+     version("8.9.1", sha256="e3fafd0c057bf1c3b4c41c997b392016d621b1f1a7c601355c325a7f58425d78")
      version("8.9.0", sha256="586e0101d76ff9842d9ad43567fae50317ee794d80293430d9f1847dec0eefa5")
      version("8.8.1", sha256="b0acb59d4f000bfbdfddc121a24819bd2a50997c7b257b0db2ceb96f3111b173")
-     version("8.8.0", sha256="f89327428aeef6ad34660b5b78f30d1c55ec67efb8f7df1991fdaa6b1eb3a27c")
 ```
 
 ### Create New Spack Environment
@@ -181,8 +178,9 @@ spack env activate -p geos-buildcache-esmf9
 ### Add ESMF 9 to Environment and make Buildcache
 
 ```
-spack install --add esmf@9.0.0b08 gftl gftl-shared fargparse pflogger pfunit yafyaml ecbuild udunits mepo openblas fms@2024.03
-spack concretize -f
+spack spec geosgcm-deps ^esmf@9.0.0b11
+spack add geosgcm-deps ^esmf@9.0.0b11
+spack install geosgcm-deps ^esmf@9.0.0b11
 
 spack mirror add --oci-username mathomp4 --oci-password-variable GEOS_BUILDCACHE_TOKEN --unsigned geos-buildcache-esmf9 oci://ghcr.io/GEOS-ESM/geos-buildcache-esmf9
 spack buildcache push --update-index oci://ghcr.io/GEOS-ESM/geos-buildcache-esmf9
