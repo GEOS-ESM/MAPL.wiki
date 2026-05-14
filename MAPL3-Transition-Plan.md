@@ -55,9 +55,13 @@ e.g. `## [3.0.0-alpha.0] - YYYY-MM-DD`.
 - [ ] Create `release/v2` branch from `main` at that final v2 tag
 - [ ] Notify downstream users that `develop` and `main` are about to become MAPL v3,
       and that `release/v2` is where v2 patches will live going forward
-- [ ] **Before removing v2 history from `CHANGELOG.md`:** flesh out
-      [`MAPL3---changes-from-MAPL2`](MAPL3-‐-changes-from-MAPL2) in the wiki,
-      drawing from the existing CHANGELOG v2 entries while they still exist
+- [ ] **Before removing v2 history from `CHANGELOG.md`:** ensure the MAPL2→MAPL3 differences
+      document is finalized and merged. This document is currently in draft PR
+      [#4555](https://github.com/GEOS-ESM/MAPL/pull/4555) (`docs/mapl3/diffs-from-mapl2.md`).
+      It also has outstanding peer review items from @atrayano and @bena-nasa that need to be
+      resolved before the PR can be merged.
+      > **TODO:** Once PR #4555 is merged, update the CHANGELOG pointer and any wiki links to
+      > reference the final document location (`docs/mapl3/diffs-from-mapl2.md`).
 
 ---
 
@@ -72,7 +76,9 @@ the merge should be clean with no conflicts expected.
 - [ ] As part of that PR (or immediately after), trim `CHANGELOG.md`:
   - Remove all v2 history
   - Keep only the `[v3.0.0 - Development]` section and forward
-  - Add a note at the top pointing readers to the [MAPL2→MAPL3 differences](MAPL3-‐-changes-from-MAPL2) wiki page
+  - Add a note at the top pointing readers to the MAPL2→MAPL3 differences document
+    (currently draft PR [#4555](https://github.com/GEOS-ESM/MAPL/pull/4555);
+    update the link to the final `docs/mapl3/diffs-from-mapl2.md` once merged)
 - [ ] Bump `CMakeLists.txt` version to `3.0.0-alpha.0` (or agreed pre-release identifier) on `develop`
 - [ ] Tag `develop` as `v3.0.0-alpha.0`
 - [ ] **Do not merge to `main` yet** — `main` stays at v2 until v3 is declared stable (see Phase 4)
@@ -159,7 +165,10 @@ When the team is ready to declare v3 stable:
 - [ ] Update `README.md` in the main repo — branch descriptions, badges, any v2 references
 - [ ] Update [`Home`](Home) — add section describing the new branch structure
 - [ ] Flesh out [`MAPL-V3`](MAPL-V3) — currently a placeholder
-- [ ] Flesh out [`MAPL3---changes-from-MAPL2`](MAPL3-‐-changes-from-MAPL2) — **do this in Phase 0, before trimming CHANGELOG**
+- [ ] Flesh out [`MAPL3---changes-from-MAPL2`](MAPL3-‐-changes-from-MAPL2) — **do this in Phase 0, before trimming CHANGELOG**;
+      note that a comprehensive in-repo version exists as `docs/mapl3/diffs-from-mapl2.md`
+      in draft PR [#4555](https://github.com/GEOS-ESM/MAPL/pull/4555) — confirm whether the
+      wiki page is still needed once that PR merges
 - [ ] Write new wiki page: `Branch-and-Release-Strategy` — documents `main`/`develop`/`release/v2` model, pre-release tagging, and gatekeeping
 - [ ] Write new wiki page: `Migrating-from-MAPL2-to-MAPL3` — guide for downstream consumers
 
@@ -173,7 +182,8 @@ A condensed view of all action items across all phases.
 - [ ] Cut final MAPL v2 release from `main`
 - [ ] Create `release/v2` branch at that tag
 - [ ] Notify downstream users
-- [ ] Flesh out `MAPL3---changes-from-MAPL2` wiki page from existing CHANGELOG v2 history
+- [ ] Flesh out `MAPL3---changes-from-MAPL2.md` wiki page from existing CHANGELOG v2 history
+      *(or confirm that PR [#4555](https://github.com/GEOS-ESM/MAPL/pull/4555) — `docs/mapl3/diffs-from-mapl2.md` — supersedes this)*
 
 ### Phase 1 — The Merge
 - [ ] Open PR: `release/MAPL-v3` → `develop`
