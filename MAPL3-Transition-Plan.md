@@ -59,7 +59,8 @@ e.g. `## [3.0.0-alpha.0] - YYYY-MM-DD`.
       `develop: develop` must be changed to `develop: release/v2` so that `mepo develop`
       continues to track the MAPL v2 line until those fixtures are ready to migrate to MAPL v3.
       For example:
-      ```yaml
+
+```yaml
       # Before
       MAPL:
         local: ./src/Shared/@MAPL
@@ -73,9 +74,10 @@ e.g. `## [3.0.0-alpha.0] - YYYY-MM-DD`.
         remote: ../MAPL.git
         tag: v2.68.0
         develop: release/v2
-      ```
-      > **Note:** Once a fixture is ready to migrate to MAPL v3, update the `tag` to the
-      > appropriate v3 pre-release and change `develop` back to `develop`.
+ ```
+
+      **Note:** Once a fixture is ready to migrate to MAPL v3, update the `tag` to the
+      appropriate v3 pre-release and change `develop` back to `develop`.
 - [ ] **Before removing v2 history from `CHANGELOG.md`:** ensure the MAPL2→MAPL3 differences
       document is finalized and merged. This document is currently in draft PR
       [#4555](https://github.com/GEOS-ESM/MAPL/pull/4555) (`docs/mapl3/diffs-from-mapl2.md`).
