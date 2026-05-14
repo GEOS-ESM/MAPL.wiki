@@ -55,6 +55,27 @@ e.g. `## [3.0.0-alpha.0] - YYYY-MM-DD`.
 - [ ] Create `release/v2` branch from `main` at that final v2 tag
 - [ ] Notify downstream users that `develop` and `main` are about to become MAPL v3,
       and that `release/v2` is where v2 patches will live going forward
+- [ ] **Update `components.yaml` in all downstream fixtures that pin MAPL** — any entry with
+      `develop: develop` must be changed to `develop: release/v2` so that `mepo develop`
+      continues to track the MAPL v2 line until those fixtures are ready to migrate to MAPL v3.
+      For example:
+      ```yaml
+      # Before
+      MAPL:
+        local: ./src/Shared/@MAPL
+        remote: ../MAPL.git
+        tag: v2.68.0
+        develop: develop
+
+      # After (for fixtures staying on v2)
+      MAPL:
+        local: ./src/Shared/@MAPL
+        remote: ../MAPL.git
+        tag: v2.68.0
+        develop: release/v2
+      ```
+      > **Note:** Once a fixture is ready to migrate to MAPL v3, update the `tag` to the
+      > appropriate v3 pre-release and change `develop` back to `develop`.
 - [ ] **Before removing v2 history from `CHANGELOG.md`:** ensure the MAPL2→MAPL3 differences
       document is finalized and merged. This document is currently in draft PR
       [#4555](https://github.com/GEOS-ESM/MAPL/pull/4555) (`docs/mapl3/diffs-from-mapl2.md`).
@@ -182,6 +203,7 @@ A condensed view of all action items across all phases.
 - [ ] Cut final MAPL v2 release from `main`
 - [ ] Create `release/v2` branch at that tag
 - [ ] Notify downstream users
+- [ ] Update `components.yaml` in all downstream fixtures: change `develop: develop` → `develop: release/v2` for fixtures staying on MAPL v2
 - [ ] Flesh out `MAPL3---changes-from-MAPL2.md` wiki page from existing CHANGELOG v2 history
       *(or confirm that PR [#4555](https://github.com/GEOS-ESM/MAPL/pull/4555) — `docs/mapl3/diffs-from-mapl2.md` — supersedes this)*
 
