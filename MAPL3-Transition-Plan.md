@@ -51,8 +51,8 @@ e.g. `## [3.0.0-alpha.0] - YYYY-MM-DD`.
 
 **Goal:** Get MAPL v2 into a clean final state before any branch changes.
 
-- [ ] Cut the final MAPL v2 release (e.g., `v2.69.0`) from `develop`/`main`
-- [ ] Create `release/v2` branch from `main` at that final v2 tag
+- [x] Cut the final MAPL v2 release (e.g., `v2.69.0`) from `develop`/`main`
+- [x] Create `release/v2` branch from `main` at that final v2 tag
 - [ ] Notify downstream users that `develop` and `main` are about to become MAPL v3,
       and that `release/v2` is where v2 patches will live going forward
 - [ ] **Update `components.yaml` in all downstream fixtures that pin MAPL** — any entry with
