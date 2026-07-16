@@ -19,6 +19,38 @@ install tree. This is what I ran:
 spack config add config:install_tree:padded_length:256
 ```
 
+#### Installing GCC 15
+
+I need to move the build cache to gcc 15. So I need to install it on ubuntu:
+
+```
+sudo add-apt-repository ppa:ubuntu-toolchain-r/test
+sudo apt update
+sudo apt install gcc-15 g++-15 gfortran-15 -y
+```
+
+#### toolchains.yaml
+
+I have a `toolchains.yaml` that looks like this:
+
+```yaml
+toolchains:
+  gcc-gfortran-14:
+  - spec: "%c=gcc@14.3.0"
+    when: "%c"
+  - spec: "%cxx=gcc@14.3.0"
+    when: "%cxx"
+  - spec: "%fortran=gcc@14.3.0"
+    when: "%fortran"
+  gcc-gfortran-15:
+  - spec: "%c=gcc@15.2.0"
+    when: "%c"
+  - spec: "%cxx=gcc@15.2.0"
+    when: "%cxx"
+  - spec: "%fortran=gcc@15.2.0"
+    when: "%fortran"
+```
+
 #### packages.yaml
 
 My current `packages.yaml` is set as:
@@ -48,6 +80,13 @@ packages:
         flags: {}
         environment: {}
         extra_rpaths: []
+    - spec: gcc@15.2.0 languages:='c,c++,fortran'
+      prefix: /usr
+      extra_attributes:
+        compilers:
+          c: /usr/bin/gcc-15
+          cxx: /usr/bin/g++-15
+          fortran: /usr/bin/gfortran-15
     buildable: false
 
   all:
@@ -104,53 +143,17 @@ repos:
   geosesm: /home/ubuntu/geosesm-spack
 ```
 
-### Building the Buildcache
+### Building the Buildcache (ESMF 9, GCC 15)
 
-#### Create Spack Environment
-
-It turns out, you can't build or push a buildcache unless you are in a Spack environment. So we need to create one:
-
-```
-spack env create geos-buildcache
-spack env activate -p geos-buildcache
-```
-
-#### Add Packages to Environment
-
-```
-spack spec geosgcm-deps ^esmf@8.9.1
-```
-
-Check to make sure that has the right ESMF version. Then:
-
-```
-spack add geosgcm-deps ^esmf@8.9.1
-spack install geosgcm-deps ^esmf@8.9.1
-```
-
-#### Add mirror for buildcache
-
-```
-spack mirror add --oci-username mathomp4 --oci-password-variable GEOS_BUILDCACHE_TOKEN --unsigned geos-buildcache oci://ghcr.io/GEOS-ESM/geos-buildcache
-```
-
-### Pushing the Buildcache
-
-```
-spack buildcache push --update-index oci://ghcr.io/GEOS-ESM/geos-buildcache
-```
-
-## ESMF 9
+#### ESMF 9
 
 There is now a need to have ESMF 9 in a buildcache. But, testing shows that you
 can't really have two versions of ESMF in the same Spack environment. You should, but
-the fact that ESMF v9.0.0b03 is not a "real" release but a git commit makes it tricky.
+the fact that ESMF v9.0.0b11 is not a "real" release but a git commit makes it tricky.
 
 So, let's make a *new* Spack environment and buildcache just for ESMF 9.
 
-### Add ESMF 9 to Spack
-
-First, I did `spack edit esmf` and added the 9.0.0b03 version to the package.py file (see below).
+First, I did `spack edit esmf` and added the 9.0.0b11 version to the package.py file (see below).
 
 ```diff
 diff --git a/repos/spack_repo/builtin/packages/esmf/package.py b/repos/spack_repo/builtin/packages/esmf/package.py
@@ -165,6 +168,40 @@ index 295f2c42de..1b20392bdc 100644
      version("8.9.1", sha256="e3fafd0c057bf1c3b4c41c997b392016d621b1f1a7c601355c325a7f58425d78")
      version("8.9.0", sha256="586e0101d76ff9842d9ad43567fae50317ee794d80293430d9f1847dec0eefa5")
      version("8.8.1", sha256="b0acb59d4f000bfbdfddc121a24819bd2a50997c7b257b0db2ceb96f3111b173")
+```
+
+#### Create Spack Environment
+
+It turns out, you can't build or push a buildcache unless you are in a Spack environment. So we need to create one:
+
+```
+spack env create geos-buildcache-esmf9-gcc15
+spack env activate -p geos-buildcache-esmf9-gcc15
+```
+
+#### Add Packages to Environment
+
+```
+spack spec geosgcm-deps %gcc-gfortran-15 ^esmf@9.0.0b11
+```
+
+Check to make sure that has the right ESMF version. Then:
+
+```
+spack add geosgcm-deps %gcc-gfortran-15 ^esmf@9.0.0b11
+spack install geosgcm-deps %gcc-gfortran-15 ^esmf@9.0.0b11
+```
+
+#### Add mirror for buildcache
+
+```
+spack mirror add --oci-username mathomp4 --oci-password-variable GEOS_BUILDCACHE_TOKEN --unsigned geos-buildcache oci://ghcr.io/GEOS-ESM/geos-buildcache-esmf9-gcc15
+```
+
+### Pushing the Buildcache
+
+```
+spack buildcache push --update-index oci://ghcr.io/GEOS-ESM/geos-buildcache-esmf9-gcc15
 ```
 
 ### Create New Spack Environment
@@ -185,4 +222,3 @@ spack install geosgcm-deps ^esmf@9.0.0b11
 spack mirror add --oci-username mathomp4 --oci-password-variable GEOS_BUILDCACHE_TOKEN --unsigned geos-buildcache-esmf9 oci://ghcr.io/GEOS-ESM/geos-buildcache-esmf9
 spack buildcache push --update-index oci://ghcr.io/GEOS-ESM/geos-buildcache-esmf9
 ```
-
