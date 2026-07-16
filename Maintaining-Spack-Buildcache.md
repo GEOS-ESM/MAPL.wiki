@@ -203,22 +203,3 @@ spack mirror add --oci-username mathomp4 --oci-password-variable GEOS_BUILDCACHE
 ```
 spack buildcache push --update-index oci://ghcr.io/GEOS-ESM/geos-buildcache-esmf9-gcc15
 ```
-
-### Create New Spack Environment
-
-```
-spack env deactivate
-spack env create geos-buildcache-esmf9
-spack env activate -p geos-buildcache-esmf9
-```
-
-### Add ESMF 9 to Environment and make Buildcache
-
-```
-spack spec geosgcm-deps ^esmf@9.0.0b11
-spack add geosgcm-deps ^esmf@9.0.0b11
-spack install geosgcm-deps ^esmf@9.0.0b11
-
-spack mirror add --oci-username mathomp4 --oci-password-variable GEOS_BUILDCACHE_TOKEN --unsigned geos-buildcache-esmf9 oci://ghcr.io/GEOS-ESM/geos-buildcache-esmf9
-spack buildcache push --update-index oci://ghcr.io/GEOS-ESM/geos-buildcache-esmf9
-```
