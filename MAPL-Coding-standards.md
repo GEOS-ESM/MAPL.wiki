@@ -63,11 +63,11 @@ The names of derived types should be singular nouns and generally be written in 
 
 ## 1.4 Module names
 
-Module names should generally have a package-indicator prefix and _not_ have a suffix.   E.g., ```MAPL_HistoryGridComp```.    The major exception to this is for the top module for a package which usually just consists of a set of USE statements.   These module names should just be the package name.  E.g.,  ```MAPL```.
+Module names should generally have a package-indicator prefix and a `_mod` suffix.   E.g., ```MAPL_HistoryGridComp_mod```.    The major exception to this is for the top module for a package which usually just consists of a set of USE statements.   These module names should just be the package name.  E.g.,  ```MAPL```.
 
 Multiword module names should use CamelCase.
 
-In the common case where a module declares a single public derived type, the module name should correspond to the name of that derived type.   Note: module names have a package prefix but derived type names do not.  E.g., the module.  E.g., the module ```pf_DirectoryService``` provides the derived type ```DirectoryService```.
+In the common case where a module declares a single public derived type, the module name should correspond to the name of that derived type.   Note: module names have a package prefix but derived type names do not.  E.g., the module.  E.g., the module ```pf_DirectoryService_mod``` provides the derived type ```DirectoryService```.
 
 
 ## 1.4 File names
