@@ -106,15 +106,15 @@ end type
 
 ## 3.1 Implicit typing
 
-**Implicit typing is not allowed. Modules must use ```IMPLICIT NONE```.**
+**Implicit typing is not allowed. Modules must use ```implicit none```, and preferably use `implicit none(type,external).**
 
 ## 3.2 Public/private
-Module entities should use the ```PRIVATE``` statement to make all contained entities private by default.    Data components of derived types should also be default private with public overrides on rare occasions where it is necessary.   Procedure declarations in a derived type (type-bound procedures) should generally be default public to allow extensions in other modules.
+Module entities should use the ```private``` statement to make all contained entities private by default.    Data components of derived types should also be default private with public overrides on rare occasions where it is necessary.   Procedure declarations in a derived type (type-bound procedures) should generally be default public to allow extensions in other modules.
 
 Public entities for a module should be declared just after the PRIVATE statement: 
 ```f90
-module  FTL_MyModule
-   implicit none
+module  FTL_MyModule_mod
+   implicit none(type,external)
    private
  
    public :: MyType
