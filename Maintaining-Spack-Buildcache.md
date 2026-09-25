@@ -170,36 +170,71 @@ index 295f2c42de..1b20392bdc 100644
      version("8.8.1", sha256="b0acb59d4f000bfbdfddc121a24819bd2a50997c7b257b0db2ceb96f3111b173")
 ```
 
-#### Create Spack Environment
+#### Create Spack Environment - FMS2024
 
 It turns out, you can't build or push a buildcache unless you are in a Spack environment. So we need to create one:
 
 ```
-spack env create geos-buildcache-esmf9-gcc15
-spack env activate -p geos-buildcache-esmf9-gcc15
+spack env create geos-buildcache-esmf9-gcc15-fms2024
+spack env activate -p geos-buildcache-esmf9-gcc15-fms2024
 ```
 
-#### Add Packages to Environment
+#### Add Packages to Environment - FMS2024
 
 ```
-spack spec geosgcm-deps %gcc-gfortran-15 ^esmf@9.0.0b18
+spack spec geosgcm-deps@11.10.2 %gcc-gfortran-15 ^esmf@9.0.0b18
 ```
 
 Check to make sure that has the right ESMF version. Then:
 
 ```
-spack add geosgcm-deps %gcc-gfortran-15 ^esmf@9.0.0b18
-spack install geosgcm-deps %gcc-gfortran-15 ^esmf@9.0.0b18
+spack add geosgcm-deps@11.10.2 %gcc-gfortran-15 ^esmf@9.0.0b18
+spack install geosgcm-deps@11.10.2 %gcc-gfortran-15 ^esmf@9.0.0b18
 ```
 
-#### Add mirror for buildcache
+#### Add mirror for buildcache - FMS2024
 
 ```
-spack mirror add --oci-username mathomp4 --oci-password-variable GEOS_BUILDCACHE_TOKEN --unsigned geos-buildcache oci://ghcr.io/GEOS-ESM/geos-buildcache-esmf9-gcc15
+spack mirror add --oci-username mathomp4 --oci-password-variable GEOS_BUILDCACHE_TOKEN --unsigned geos-buildcache oci://ghcr.io/GEOS-ESM/geos-buildcache-esmf9-gcc15-fms2024
 ```
 
-### Pushing the Buildcache
+#### Pushing the Buildcache - FMS2024
 
 ```
-spack buildcache push --update-index oci://ghcr.io/GEOS-ESM/geos-buildcache-esmf9-gcc15
+spack buildcache push --update-index oci://ghcr.io/GEOS-ESM/geos-buildcache-esmf9-gcc15-fms2024
 ```
+
+#### Create Spack Environment - FMS2026
+
+It turns out, you can't build or push a buildcache unless you are in a Spack environment. So we need to create one:
+
+```
+spack env create geos-buildcache-esmf9-gcc15-fms2026
+spack env activate -p geos-buildcache-esmf9-gcc15-fms2026
+```
+
+#### Add Packages to Environment - FMS2026
+
+```
+spack spec geosgcm-deps@12.1.0 %gcc-gfortran-15 ^esmf@9.0.0b18
+```
+
+Check to make sure that has the right ESMF version. Then:
+
+```
+spack add geosgcm-deps@12.1.0 %gcc-gfortran-15 ^esmf@9.0.0b18
+spack install geosgcm-deps@12.1.0 %gcc-gfortran-15 ^esmf@9.0.0b18
+```
+
+#### Add mirror for buildcache - FMS2026
+
+```
+spack mirror add --oci-username mathomp4 --oci-password-variable GEOS_BUILDCACHE_TOKEN --unsigned geos-buildcache oci://ghcr.io/GEOS-ESM/geos-buildcache-esmf9-gcc15-fms2026
+```
+
+#### Pushing the Buildcache - FMS2026
+
+```
+spack buildcache push --update-index oci://ghcr.io/GEOS-ESM/geos-buildcache-esmf9-gcc15-fms2026
+```
+
