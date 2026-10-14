@@ -185,7 +185,7 @@ spack env activate -p geos-buildcache-esmf9-gcc15-fms2024
 spack spec geosgcm-deps@11.10.2 %gcc-gfortran-15 ^esmf@9.0.0b18
 ```
 
-Check to make sure that has the right ESMF version. Then:
+Check to make sure that has the right ESMF and FMS version. Then:
 
 ```
 spack add geosgcm-deps@11.10.2 %gcc-gfortran-15 ^esmf@9.0.0b18
@@ -204,6 +204,12 @@ spack mirror add --oci-username mathomp4 --oci-password-variable GEOS_BUILDCACHE
 spack buildcache push --update-index oci://ghcr.io/GEOS-ESM/geos-buildcache-esmf9-gcc15-fms2024
 ```
 
+#### Deactivating Spack Environment - FMS2024
+
+```
+spack env deactivate
+```
+
 #### Create Spack Environment - FMS2026
 
 It turns out, you can't build or push a buildcache unless you are in a Spack environment. So we need to create one:
@@ -219,7 +225,7 @@ spack env activate -p geos-buildcache-esmf9-gcc15-fms2026
 spack spec geosgcm-deps@12.1.0 %gcc-gfortran-15 ^esmf@9.0.0b18
 ```
 
-Check to make sure that has the right ESMF version. Then:
+Check to make sure that has the right ESMF and FMS version. Then:
 
 ```
 spack add geosgcm-deps@12.1.0 %gcc-gfortran-15 ^esmf@9.0.0b18
