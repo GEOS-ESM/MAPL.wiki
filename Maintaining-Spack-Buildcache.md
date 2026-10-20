@@ -244,3 +244,19 @@ spack mirror add --oci-username mathomp4 --oci-password-variable GEOS_BUILDCACHE
 spack buildcache push --update-index oci://ghcr.io/GEOS-ESM/geos-buildcache-esmf9-gcc15-fms2026
 ```
 
+
+### Pinning Spack in CI
+
+Package hashes depend on the exact Spack and spack-packages commits, so CI must
+use the same ones the buildcache was built with. After (re)building the
+buildcache, record both commits on the build machine:
+
+```
+git -C $(spack location -r) rev-parse HEAD   # Spack core
+git -C $(spack location -P) rev-parse HEAD   # spack-packages
+```
+
+Then update the defaults in `spack_gcc_build.yml` in the CI-workflows repo:
+
+- `spack-ref` <- Spack core commit
+- `spack-packages-ref` <- spack-packages commit
