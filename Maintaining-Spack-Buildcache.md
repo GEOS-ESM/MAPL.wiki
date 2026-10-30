@@ -80,7 +80,7 @@ packages:
         flags: {}
         environment: {}
         extra_rpaths: []
-    - spec: gcc@15.2.0 languages:='c,c++,fortran'
+    - spec: gcc@15.2.0 languages='c,c++,fortran'
       prefix: /usr
       extra_attributes:
         compilers:
@@ -96,8 +96,6 @@ packages:
       blas: [openblas, intel-oneapi-mkl]
       lapack: [openblas, intel-oneapi-mkl]
 
-  gcc:
-    buildable: false
   openmpi:
     require:
     - any_of: ['%gcc']
