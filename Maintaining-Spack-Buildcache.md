@@ -19,6 +19,8 @@ install tree. This is what I ran:
 spack config add config:install_tree:padded_length:256
 ```
 
+> **Note:** `padded_length: 256` is now **strictly required** for relocating buildcache binaries onto CI runners after Spack removed `patchelf` longer-prefix relocation (`spack/spack#53423`). On Spack ≥ 1.3 (`spack/spack#52468`), user-scope config files (`config.yaml`, `toolchains.yaml`, `packages.yaml`, `repos.yaml`) live in `~/.config/spack/` rather than `~/.spack/`.
+
 #### Installing GCC 15
 
 I need to move the build cache to gcc 15. So I need to install it on ubuntu:
@@ -167,6 +169,15 @@ index 295f2c42de..1b20392bdc 100644
      version("8.9.0", sha256="586e0101d76ff9842d9ad43567fae50317ee794d80293430d9f1847dec0eefa5")
      version("8.8.1", sha256="b0acb59d4f000bfbdfddc121a24819bd2a50997c7b257b0db2ceb96f3111b173")
 ```
+
+> [!IMPORTANT]
+> **Spack XDG Layout Transition Reminder (one-time when pulling Spack past `0f598ff5ee` / #52468)**
+>
+> Before creating a new buildcache after updating Spack `develop` on AWS:
+> 1. **User config moved to `~/.config/spack/`:** On your first `spack` run after pulling, Spack auto-copies `~/.spack/*.yaml` to `~/.config/spack/`. Make any future config edits in **`~/.config/spack/`** (if `~/.spack` is a git repo, move it to `~/.config/spack`—see [migration notes](https://gist.github.com/mathomp4/942521ea76dd13119e6f4a312be4d0d5)).
+> 2. **Environment migration prompt:** Spack will ask interactively whether to move existing environments from `$spack/var/spack/environments` to `~/.local/share/spack/environments` (either `y` or `n` is fine; existing installs stay in `$spack/opt/spack` via `$spack/etc/spack/layout/config.yaml`).
+> 3. **Verify `padded_length: 256`:** Run `spack config get config` and confirm `install_tree.padded_length: 256` is still active (`patchelf` longer-prefix relocation was removed in `spack/spack#53423`, so padding is mandatory).
+> 4. **Clean up `~/.spack` once verified:** Run `spack migrate cleanup-old --dry-run` and then `spack migrate cleanup-old` so you don't accidentally edit stale files in `~/.spack/`.
 
 #### Create Spack Environment - FMS2024
 
