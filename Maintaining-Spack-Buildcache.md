@@ -143,32 +143,13 @@ repos:
   geosesm: /home/ubuntu/geosesm-spack
 ```
 
-### Building the Buildcache (ESMF 9, GCC 15)
+### Building the Buildcache (ESMF 9.0.0, GCC 15)
 
-#### ESMF 9
+#### ESMF 9.0.0
 
-There is now a need to have ESMF 9 in a buildcache. But, testing shows that you
-can't really have two versions of ESMF in the same Spack environment. You should, but
-the fact that ESMF v9.0.0b18 is not a "real" release but a git commit makes it tricky.
-
-So, let's make a *new* Spack environment and buildcache just for ESMF 9.
-
-First, I did `spack edit esmf` and added the 9.0.0b11 version to the package.py file (see below).
-
-```diff
-diff --git a/repos/spack_repo/builtin/packages/esmf/package.py b/repos/spack_repo/builtin/packages/esmf/package.py
-index 295f2c42de..1b20392bdc 100644
---- a/repos/spack_repo/builtin/packages/esmf/package.py
-+++ b/repos/spack_repo/builtin/packages/esmf/package.py
-@@ -33,6 +33,7 @@ class Esmf(MakefilePackage, PythonExtension):
-     # Develop is a special name for spack and is always considered the newest version
-     version("develop", branch="develop")
-     # generate chksum with 'spack checksum esmf x.y.z'
-+    version("9.0.0b18", commit="c12f7f42f7c6e95ede1a19c0b596f36d714620c3")
-     version("8.9.1", sha256="e3fafd0c057bf1c3b4c41c997b392016d621b1f1a7c601355c325a7f58425d78")
-     version("8.9.0", sha256="586e0101d76ff9842d9ad43567fae50317ee794d80293430d9f1847dec0eefa5")
-     version("8.8.1", sha256="b0acb59d4f000bfbdfddc121a24819bd2a50997c7b257b0db2ceb96f3111b173")
-```
+ESMF 9.0.0 is now a stable version in Spack, so there is no need to add a
+prerelease commit to the ESMF package recipe. The specs below select the stable
+release explicitly with `^esmf@9.0.0`.
 
 > [!IMPORTANT]
 > **Spack XDG Layout Transition Reminder (one-time when pulling Spack past `0f598ff5ee` / #52468)**
@@ -191,14 +172,14 @@ spack env activate -p geos-buildcache-esmf9-gcc15-fms2024
 #### Add Packages to Environment - FMS2024
 
 ```
-spack spec geosgcm-deps@11.10.2 %gcc-gfortran-15 ^esmf@9.0.0b18
+spack spec geosgcm-deps@11.10.2 %gcc-gfortran-15 ^esmf@9.0.0
 ```
 
 Check to make sure that has the right ESMF and FMS version. Then:
 
 ```
-spack add geosgcm-deps@11.10.2 %gcc-gfortran-15 ^esmf@9.0.0b18
-spack install geosgcm-deps@11.10.2 %gcc-gfortran-15 ^esmf@9.0.0b18
+spack add geosgcm-deps@11.10.2 %gcc-gfortran-15 ^esmf@9.0.0
+spack install geosgcm-deps@11.10.2 %gcc-gfortran-15 ^esmf@9.0.0
 ```
 
 #### Add mirror for buildcache - FMS2024
@@ -231,14 +212,14 @@ spack env activate -p geos-buildcache-esmf9-gcc15-fms2026
 #### Add Packages to Environment - FMS2026
 
 ```
-spack spec geosgcm-deps@12.1.0 %gcc-gfortran-15 ^esmf@9.0.0b18
+spack spec geosgcm-deps@12.1.0 %gcc-gfortran-15 ^esmf@9.0.0
 ```
 
 Check to make sure that has the right ESMF and FMS version. Then:
 
 ```
-spack add geosgcm-deps@12.1.0 %gcc-gfortran-15 ^esmf@9.0.0b18
-spack install geosgcm-deps@12.1.0 %gcc-gfortran-15 ^esmf@9.0.0b18
+spack add geosgcm-deps@12.1.0 %gcc-gfortran-15 ^esmf@9.0.0
+spack install geosgcm-deps@12.1.0 %gcc-gfortran-15 ^esmf@9.0.0
 ```
 
 #### Add mirror for buildcache - FMS2026
